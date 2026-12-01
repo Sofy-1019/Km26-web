@@ -9410,9 +9410,8 @@ function renderDashboardAhora() {
     const elAtencion = document.getElementById("dashAtencion");
     const filas = [];
 
-    if (presuPendientesDecision.length > 0) {
-        filas.push({ texto: "Presupuestos pendientes de aprobación", badge: presuPendientesDecision.length, tab: "presupuestos" });
-    }
+    // (Se quitaron de "Requiere atención": presupuestos pendientes de aprobación,
+    // repuestos con stock bajo y vehículos en taller sin presupuesto.)
 
     if (presuAprobadosSinCobrar.length > 0) {
         filas.push({ texto: "Presupuestos aprobados sin cobrar", badge: presuAprobadosSinCobrar.length, tab: "presupuestos" });
@@ -9430,9 +9429,6 @@ function renderDashboardAhora() {
         filas.push({ texto: "Cuentas con saldo pendiente", badge: cuentasConSaldo.length, tab: "cuentas" });
     }
 
-    if (stockBajo.length > 0 && configuracionActual.alertaStockDashboard !== false) {
-        filas.push({ texto: "Repuestos con stock bajo", badge: stockBajo.length, tab: "stock" });
-    }
 
     const turnosSinConfirmar = turnosHoy.filter(t => t.estado === "Pendiente");
     if (turnosSinConfirmar.length > 0) {
@@ -9440,9 +9436,6 @@ function renderDashboardAhora() {
     }
 
     const vehiculosSinPresupuesto = vehiculosEnTaller.filter(v => !presupuestosCache.some(p => p.vehiculoId === v.id));
-    if (vehiculosSinPresupuesto.length > 0) {
-        filas.push({ texto: "Vehículos en taller sin presupuesto", badge: vehiculosSinPresupuesto.length, tab: "clientes" });
-    }
 
     // VTV vencida o por vencer dentro de 30 días (dato real, calculado con la
     // fecha que se carga en la ficha de cada vehículo).
@@ -11785,6 +11778,14 @@ window.confirmarCobroCC = async function (boton) {
             monto, medioPago,
             fecha: serverTimestamp()
         });
+
+        // Si con este cobro la cuenta quedó saldada, el vehículo sale del taller.
+        try {
+            const vSaldada = nuevoSaldo <= 0.5 && cuenta.vehiculoId ? vehiculosCache.find(x => x.id === cuenta.vehiculoId) : null;
+            if (vSaldada && vSaldada.estadoTaller) {
+                await Promise.race([window.cambiarEstadoTaller(vSaldada.id, ""), new Promise(r => setTimeout(r, 4000))]);
+            }
+        } catch (e) { console.warn(e); }
 
         estado.textContent = "✅ ¡Cobro registrado!";
         estado.style.color = "#5fd98a";
