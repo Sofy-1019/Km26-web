@@ -12219,7 +12219,8 @@ function renderHistorialVehiculo(vehiculoId) {
             icono: "🔧",
             texto: h.descripcion,
             monto: h.costo || null,
-            onclick: null
+            onclick: null,
+            historialId: h.id
         });
     });
 
@@ -12271,11 +12272,57 @@ function renderHistorialVehiculo(vehiculoId) {
         return `<div class="ficha-historial-item"${clickeable}>
             <span class="ficha-historial-fecha">${fechaTexto}${horaTexto ? " · " + horaTexto + "hs" : ""}</span><br>
             ${e.icono} ${escapar(e.texto)}${monto}
+            ${e.historialId ? `<button class="btn-carpeta" style="float:right;color:#ff6b6b;width:auto;padding:2px 8px;" title="Borrar este registro (por ejemplo si quedó duplicado)" onclick="event.stopPropagation(); borrarRegistroHistorial('${e.historialId}')">🗑 Borrar</button>` : ""}
         </div>`;
 
     }).join("");
 
 }
+
+// Borra un trabajo del historial (ej: cobro cargado dos veces). También lo saca
+// de la página pública del QR y, si querés, el ingreso duplicado de Caja.
+window.borrarRegistroHistorial = async function (historialId) {
+
+    const h = historialCache.find(x => x.id === historialId);
+    if (!h) return;
+    if (!confirm(`¿Borrar este registro del historial?\n\n${h.descripcion}${h.costo ? " · " + formatoPlata(h.costo) : ""}`)) return;
+
+    try {
+        await deleteDoc(doc(db, "historial", historialId));
+
+        // Sacarlo del historial público (QR): mismo texto y mismo día
+        const veh = vehiculosCache.find(v => v.id === h.vehiculoId);
+        const fechaH = toDateSegura(h.fecha);
+        if (veh && (veh.historialResumen || []).length) {
+            const dia = fechaH ? fechaH.toDateString() : null;
+            let quitado = false;
+            const nuevo = veh.historialResumen.filter(r => {
+                if (!quitado && r.descripcion && (r.descripcion === h.descripcion || String(r.descripcion).includes(h.descripcion)) && dia && new Date(r.fecha).toDateString() === dia) { quitado = true; return false; }
+                return true;
+            });
+            if (quitado) await updateDoc(doc(db, "vehiculos", h.vehiculoId), { historialResumen: nuevo });
+        }
+
+        // ¿Hay un ingreso de Caja del mismo cobro (mismo cliente, misma hora)?
+        const cliente = veh ? clientesCache.find(c => c.id === veh.clienteId) : null;
+        const candidatos = (typeof cajaCache !== "undefined" ? cajaCache : []).filter(m => {
+            if (m.tipo !== "Ingreso" || !cliente || m.clienteId !== cliente.id) return false;
+            if (!String(m.descripcion || "").includes(h.descripcion)) return false;
+            const fm = toDateSegura(m.fecha);
+            return fm && fechaH && Math.abs(fm - fechaH) < 3 * 60 * 1000;
+        });
+        if (candidatos.length > 0) {
+            const m = candidatos[0];
+            if (confirm(`Este cobro también está en Caja: ${formatoPlata(m.monto)}.\n¿Borrar también ese ingreso de Caja? (Aceptá solo si el cobro estaba duplicado.)`)) {
+                await deleteDoc(doc(db, "caja", m.id));
+            }
+        }
+
+        window.mostrarToastExito("Registro borrado");
+    } catch (err) {
+        alert("No se pudo borrar: " + err.message);
+    }
+};
 
 // Antes abría un modal aparte, solo con el historial. Ahora abre la ficha
 // completa del vehículo (que ya incluye el historial adentro, punto 2 del
