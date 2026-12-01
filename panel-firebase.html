@@ -7367,7 +7367,7 @@ body.vista-compacta .turnos-stat-card{ padding:11px; }
         <select id="cuentaVehiculo"></select>
 
         <div style="margin-top:16px;padding-top:16px;border-top:1px solid #262626;">
-            <p style="font-size:12px;color:#999;margin-bottom:10px;">Agregar reparación</p>
+            <p style="font-size:12px;color:#999;margin-bottom:10px;">Cobro rápido: escribí el monto y apretá COBRAR</p>
 
             <label style="font-size:11.5px;">Descripción</label>
             <input type="text" id="itemDescripcion" placeholder="Ej: cambio de rótulas">
@@ -15794,8 +15794,24 @@ window.cobrarCuenta = function (boton) {
     const vehiculoId = document.getElementById("cuentaVehiculo").value;
     const estado = document.getElementById("mensajeEstadoCuenta");
 
+    // Cobro rápido: si escribiste un monto y no tocaste "+ Agregar ítem",
+    // se agrega solo (sin descripción queda como "Reparación").
+    const montoSuelto = parseFloat(document.getElementById("itemMonto").value);
+    if (montoSuelto > 0) {
+        cuentaItems.push({
+            tipo: "manual",
+            descripcion: document.getElementById("itemDescripcion").value.trim() || "Reparación",
+            monto: montoSuelto,
+            servicioId: servicioIdParaProximoItem || null
+        });
+        servicioIdParaProximoItem = null;
+        document.getElementById("itemDescripcion").value = "";
+        document.getElementById("itemMonto").value = "";
+        renderListaCuentaItems();
+    }
+
     if (cuentaItems.length === 0) {
-        estado.textContent = "Agregá al menos un ítem.";
+        estado.textContent = "Escribí el monto a cobrar.";
         estado.style.color = "#ff6b6b";
         return;
     }
@@ -15868,16 +15884,24 @@ async function ejecutarCobroCuenta(clienteId, vehiculoId, cliente, estado, boton
             await updateDoc(doc(db, "presupuestos", presupuestoOrigenCuentaId), { estado: "Convertido" });
         }
 
-        // Cobrado: la orden de trabajo asociada queda "Listo" y el vehículo pasa
-        // a "Terminado" (listo para entregar), así deja de figurar "En reparación".
-        if (ordenOrigenCuentaId) {
-            await updateDoc(doc(db, "ordenesTrabajo", ordenOrigenCuentaId), { cobrada: true, estado: "Listo", fechaFinalizacion: new Date().toISOString().slice(0, 10) });
-        }
-        if (vehiculoId) {
-            const vehCobrado = vehiculosCache.find(x => x.id === vehiculoId);
-            if (vehCobrado && vehCobrado.estadoTaller && vehCobrado.estadoTaller !== "Terminado") {
-                await window.cambiarEstadoTaller(vehiculoId, "Terminado");
+        // Cobrado: la orden queda "Entregado" y el vehículo sale del taller
+        // (deja de aparecer en el dashboard). Si algo de esto falla o tarda,
+        // el cobro ya quedó registrado: nunca se debe quedar trabado el botón.
+        const ordenIdCobrada = ordenOrigenCuentaId;
+        const conTope = (promesa) => Promise.race([promesa, new Promise(r => setTimeout(r, 4000))]);
+        try {
+            if (ordenIdCobrada) {
+                await conTope(updateDoc(doc(db, "ordenesTrabajo", ordenIdCobrada), { cobrada: true, estado: "Entregado", fechaFinalizacion: new Date().toISOString().slice(0, 10) }));
             }
+            if (vehiculoId) {
+                const vehCobrado = vehiculosCache.find(x => x.id === vehiculoId);
+                if (vehCobrado && vehCobrado.estadoTaller) {
+                    // Cobrado = entregado: sale del taller y del dashboard.
+                    await conTope(window.cambiarEstadoTaller(vehiculoId, ""));
+                }
+            }
+        } catch (errEstado) {
+            console.warn("Cobro registrado, pero no se pudo actualizar el estado:", errEstado);
         }
 
         estado.textContent = "✅ ¡Cuenta cobrada! Total: " + formatoPlata(totalFinal);
@@ -15888,7 +15912,7 @@ async function ejecutarCobroCuenta(clienteId, vehiculoId, cliente, estado, boton
             presupuestoOrigenCuentaId = null;
             ordenOrigenCuentaId = null;
             document.getElementById("modalCuenta").classList.remove("abierto");
-        }, 1200);
+        }, 500);
 
     } catch (err) {
         estado.textContent = "Error: " + err.message;
