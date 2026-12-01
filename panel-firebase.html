@@ -5054,6 +5054,7 @@ body.vista-compacta .turnos-stat-card{ padding:11px; }
                         <div class="caja-acceso-item" onclick="abrirModalArqueoCaja()" title="Contá el efectivo real que tenés en el cajón y compará contra lo que dice el sistema"><div class="caja-acceso-icono ambar">🧮</div>Arqueo de caja</div>
                         <div class="caja-acceso-item" onclick="cambiarTab('cuentas')" title="Cuentas de clientes con saldo pendiente, para cobrar más tarde"><div class="caja-acceso-icono violeta">👤</div>Cuentas/Cobros</div>
                         <div class="caja-acceso-item" onclick="cambiarTab('reportes')" title="Estadísticas y gráficos de facturación"><div class="caja-acceso-icono gris">📊</div>Reportes</div>
+                        <div class="caja-acceso-item" onclick="limpiarCajaDeClientesBorrados()" title="Borra los ingresos de clientes que ya eliminaste (ej: clientes de prueba)"><div class="caja-acceso-icono rojo">🧹</div>Limpiar clientes borrados</div>
                     </div>
                 </div>
 
@@ -12134,6 +12135,46 @@ async function ejecutarGuardarMovimiento(id, descripcion, contraparte, categoria
         estado.textContent = "Error: " + err.message;
         estado.style.color = "#ff6b6b";
         desbloquearBoton(boton);
+    }
+
+};
+
+// Busca ingresos de Caja que NO pertenecen a ningún cliente que exista hoy
+// (por ejemplo cobros de clientes de prueba que ya borraste) y, previa
+// confirmación con la lista completa, los elimina. Los egresos no se tocan.
+window.limpiarCajaDeClientesBorrados = async function () {
+
+    const normal = (t) => String(t || "").toLowerCase();
+    const clientes = clientesCache.map(c => ({ id: c.id, nombre: normal(c.nombre).trim(), apellido: normal(c.apellido).trim() }));
+
+    const pertenece = (m) => {
+        if (m.clienteId && clientes.some(c => c.id === m.clienteId)) return true;
+        const texto = normal(m.descripcion) + " " + normal(m.contraparte);
+        return clientes.some(c => c.nombre && c.apellido && texto.includes(c.nombre) && texto.includes(c.apellido));
+    };
+
+    const candidatos = cajaCache.filter(m => m.tipo === "Ingreso" && !pertenece(m));
+
+    if (candidatos.length === 0) {
+        alert("No hay ingresos de clientes que ya no existan. Todo está al día.");
+        return;
+    }
+
+    const total = candidatos.reduce((s, m) => s + (Number(m.monto) || 0), 0);
+    const lista = candidatos.slice(0, 20).map(m => {
+        const f = toDateSegura(m.fecha);
+        return `• ${f ? f.toLocaleDateString("es-AR") : ""} — ${String(m.descripcion || "").slice(0, 50)} — ${formatoPlata(m.monto)}`;
+    }).join("\n");
+
+    const clientesQueQuedan = clientesCache.map(c => `${c.nombre} ${c.apellido}`).join(", ");
+
+    if (!confirm(`Se van a BORRAR ${candidatos.length} ingresos (${formatoPlata(total)}) que no son de los clientes actuales (${clientesQueQuedan}):\n\n${lista}${candidatos.length > 20 ? "\n... y " + (candidatos.length - 20) + " más" : ""}\n\nEsto no se puede deshacer. ¿Continuar?`)) return;
+
+    try {
+        for (const m of candidatos) await deleteDoc(doc(db, "caja", m.id));
+        window.mostrarToastExito(`${candidatos.length} ingresos borrados.`);
+    } catch (err) {
+        alert("No se pudo borrar: " + err.message);
     }
 
 };
