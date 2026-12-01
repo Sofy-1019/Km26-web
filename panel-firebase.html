@@ -4584,6 +4584,18 @@ body.vista-compacta .turnos-stat-card{ padding:11px; }
 
         <div id="vistaPreviaBusqueda" style="display:none;"></div>
 
+        <div onclick="cambiarTab('caja')" style="cursor:pointer;background:linear-gradient(135deg,#0f3d22,#14532d);border:1px solid #1f8a4c;border-radius:16px;padding:20px 26px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+            <div>
+                <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#8be9b0;text-transform:uppercase;">💰 Dinero en caja</div>
+                <div id="dashDineroCaja" style="font-family:'Montserrat',sans-serif;font-size:42px;font-weight:800;color:#fff;line-height:1.1;margin-top:4px;">$0</div>
+            </div>
+            <div style="text-align:right;">
+                <div style="font-size:12px;color:#8be9b0;">Efectivo en mano</div>
+                <div id="dashEfectivoCaja" style="font-size:22px;font-weight:700;color:#fff;">$0</div>
+                <div style="font-size:11px;color:#8be9b0;margin-top:2px;">Tocá para ver movimientos ›</div>
+            </div>
+        </div>
+
         <div class="dash-seccion-label">Resumen general</div>
 
         <div class="dash-hoy-grid">
@@ -10792,6 +10804,11 @@ function renderCaja() {
         // Transferencia no suma ni resta del total: solo cambia el medio, no el balance real
     });
     document.getElementById("cajaSaldoActual").textContent = formatoPlata(saldoActual);
+    const elDashCaja = document.getElementById("dashDineroCaja");
+    if (elDashCaja) {
+        elDashCaja.textContent = formatoPlata(saldoActual);
+        document.getElementById("dashEfectivoCaja").textContent = formatoPlata(efectivoDisponible);
+    }
     // Antes acá se mostraba el saldo total, no el efectivo real: si cobrabas
     // por transferencia, decía que tenías esa plata en efectivo y el arqueo
     // de caja daba siempre mal.
