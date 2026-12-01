@@ -153,7 +153,7 @@ body{
         <img src="images/icon-192.png" alt="KM26" onerror="this.style.display='none'">
         <div>
             <div class="logo-texto">KM26 PERFORMANCE</div>
-            <div class="logo-sub">Historial del vehículo</div>
+            <div class="logo-sub">Historial de reparaciones</div>
         </div>
     </div>
 
@@ -227,11 +227,11 @@ async function cargar() {
                 ${v.proximoServiceFecha ? `<div class="dato-fila"><span>Próximo service</span><span>${new Date(v.proximoServiceFecha + "T00:00:00").toLocaleDateString("es-AR")}</span></div>` : ""}
                 ${v.proximoServiceKm ? `<div class="dato-fila"><span>Próximo service</span><span>${Number(v.proximoServiceKm).toLocaleString("es-AR")} km</span></div>` : ""}
             </div>
-            <div class="seccion-titulo">Últimos servicios</div>
+            <div class="seccion-titulo">Reparaciones realizadas</div>
         `;
 
         if (resumen.length === 0) {
-            html += '<div class="vacio">Todavía no hay servicios registrados.</div>';
+            html += '<div class="vacio">Todavía no hay reparaciones registradas.</div>';
         } else {
             html += resumen.map(h => {
                 const f = h.fecha ? new Date(h.fecha) : null;

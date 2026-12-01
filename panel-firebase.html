@@ -6673,6 +6673,13 @@ body.vista-compacta .turnos-stat-card{ padding:11px; }
             <div id="qrVehiculoCodigo" style="display:flex;justify-content:center;"></div>
         </div>
 
+        <p style="font-size:12px;color:#999;margin-bottom:8px;">Etiqueta redonda 40 mm (impresora Detonger P1)</p>
+        <canvas id="canvasEtiquetaQR" width="320" height="320" style="width:160px;height:160px;border-radius:50%;background:#fff;"></canvas>
+        <div class="modal-botones" style="margin-top:10px;">
+            <button class="btn-red" style="flex:1;" onclick="descargarEtiquetaQR()">⬇ Descargar etiqueta</button>
+        </div>
+        <p style="font-size:11px;color:#777;margin:8px 0 14px;">Después abrí la imagen desde la app "We Printer" en el celular: etiqueta 40x40 → insertar imagen a tamaño completo → imprimir.</p>
+
         <div class="modal-botones">
             <button class="btn-cancelar" onclick="cerrarModales()">Cerrar</button>
             <button class="btn-red" onclick="window.print()">Imprimir</button>
@@ -12277,6 +12284,17 @@ window.abrirHistorialDirecto = function (vehiculoId, patente) {
     window.abrirFichaVehiculo(vehiculoId);
 };
 
+// Resumen público del vehículo (lo que ve el cliente al escanear el QR).
+// SIN costos: solo fecha + trabajo. Se llama cada vez que se carga un trabajo
+// o se cobra una reparación, así la página del QR se actualiza sola.
+window.agregarAResumenPublico = async function (vehiculoId, descripcion) {
+    if (!vehiculoId || !descripcion) return;
+    const vehiculo = vehiculosCache.find(v => v.id === vehiculoId);
+    const anterior = ((vehiculo && vehiculo.historialResumen) || []).map(h => ({ fecha: h.fecha, descripcion: h.descripcion })); // quita costos viejos
+    const nuevo = [{ fecha: new Date().toISOString(), descripcion }, ...anterior].slice(0, 30);
+    await updateDoc(doc(db, "vehiculos", vehiculoId), { historialResumen: nuevo });
+};
+
 window.agregarHistorial = async function (vehiculoId) {
 
     const desc = document.getElementById("hDesc-" + vehiculoId).value.trim();
@@ -12294,14 +12312,7 @@ window.agregarHistorial = async function (vehiculoId) {
     // Además del historial completo (privado), guardamos un resumen corto
     // directo en el vehículo: es lo único que el QR público puede leer,
     // así no hace falta exponer toda la colección "historial".
-    const vehiculo = vehiculosCache.find(v => v.id === vehiculoId);
-    const resumenAnterior = (vehiculo && vehiculo.historialResumen) || [];
-    const nuevoResumen = [
-        { fecha: new Date().toISOString(), descripcion: desc, costo: costo ? parseFloat(costo) : null },
-        ...resumenAnterior
-    ].slice(0, 5);
-
-    await updateDoc(doc(db, "vehiculos", vehiculoId), { historialResumen: nuevoResumen });
+    await window.agregarAResumenPublico(vehiculoId, desc);
 
     document.getElementById("hDesc-" + vehiculoId).value = "";
     document.getElementById("hCosto-" + vehiculoId).value = "";
@@ -12526,7 +12537,7 @@ window.enviarWhatsAppVehiculo = function (tipo) {
 
 let urlQRVehiculoActual = "";
 
-window.mostrarQRVehiculo = function () {
+window.mostrarQRVehiculo = async function () {
 
     const id = document.getElementById("fvId").value;
     if (!id) return;
@@ -12544,6 +12555,75 @@ window.mostrarQRVehiculo = function () {
 
     document.getElementById("modalQRVehiculo").classList.add("abierto");
 
+    try { dibujarEtiquetaQR(urlQRVehiculoActual); } catch (e) { console.warn("Etiqueta:", e); }
+
+    // Sincroniza el historial público con TODO lo ya cargado en el vehículo
+    // (sin costos), para que el QR muestre también los trabajos anteriores.
+    try {
+        const trabajos = historialCache
+            .filter(h => h.vehiculoId === id && h.descripcion)
+            .map(h => ({ fecha: (h.fecha && h.fecha.toDate ? h.fecha.toDate() : new Date()).toISOString(), descripcion: h.descripcion }))
+            .sort((x, y) => y.fecha.localeCompare(x.fecha))
+            .slice(0, 30);
+        const veh = vehiculosCache.find(v => v.id === id);
+        const actual = (veh && veh.historialResumen) || [];
+        const hayCostos = actual.some(h => h.costo !== undefined);
+        if (trabajos.length > actual.length || hayCostos) {
+            const mezcla = [...trabajos];
+            actual.forEach(h => { if (!mezcla.some(m => m.descripcion === h.descripcion && m.fecha.slice(0, 10) === String(h.fecha).slice(0, 10))) mezcla.push({ fecha: h.fecha, descripcion: h.descripcion }); });
+            mezcla.sort((x, y) => String(y.fecha).localeCompare(String(x.fecha)));
+            await updateDoc(doc(db, "vehiculos", id), { historialResumen: mezcla.slice(0, 30) });
+        }
+    } catch (e) { console.warn("Sync historial público:", e); }
+
+};
+
+// Etiqueta redonda de 40 mm a 203 dpi (320x320 px), solo blanco y negro
+// (la P1 imprime únicamente en negro). Cada vehículo imprime SIEMPRE el mismo
+// QR (el link usa el ID único del vehículo), así que se puede reimprimir
+// cuando el cliente pierde la etiqueta.
+function dibujarEtiquetaQR(url) {
+
+    const cv = document.getElementById("canvasEtiquetaQR");
+    const ctx = cv.getContext("2d");
+    const N = 320;
+
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, N, N);
+    ctx.fillStyle = "#000"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+
+    ctx.font = "italic 900 17px Montserrat, Arial, sans-serif";
+    ctx.fillText("KM26 PERFORMANCE", N / 2, 36);
+
+    const tmp = document.createElement("div");
+    const q = new QRCode(tmp, { text: url, width: 64, height: 64, correctLevel: QRCode.CorrectLevel.M });
+    const modelo = q._oQRCode;
+    const n = modelo.getModuleCount();
+    const px = Math.max(2, Math.floor(184 / n));
+    const lado = px * n;
+    const x0 = Math.round((N - lado) / 2), y0 = 58;
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+        if (modelo.isDark(r, c)) ctx.fillRect(x0 + c * px, y0 + r * px, px, px);
+    }
+
+    ctx.font = "800 11px Montserrat, Arial, sans-serif";
+    ctx.fillText("HISTORIAL DE MANTENIMIENTO", N / 2, y0 + lado + 22);
+
+    // Pasa todo a negro puro / blanco puro (sin grises) para la impresora térmica
+    const img = ctx.getImageData(0, 0, N, N);
+    for (let i = 0; i < img.data.length; i += 4) {
+        const v = img.data[i] < 140 ? 0 : 255;
+        img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+}
+
+window.descargarEtiquetaQR = function () {
+    const cv = document.getElementById("canvasEtiquetaQR");
+    const patente = (document.getElementById("fvId").dataset.patente || "vehiculo").replace(/\s/g, "");
+    const a = document.createElement("a");
+    a.href = cv.toDataURL("image/png");
+    a.download = `etiqueta-QR-${patente}.png`;
+    a.click();
 };
 
 // ---------- Firma digital de conformidad al entregar ----------
@@ -15884,6 +15964,13 @@ async function ejecutarCobroCuenta(clienteId, vehiculoId, cliente, estado, boton
         if (presupuestoOrigenCuentaId) {
             await updateDoc(doc(db, "presupuestos", presupuestoOrigenCuentaId), { estado: "Convertido" });
         }
+
+        // La reparación cobrada queda en el historial público del QR (sin costos).
+        try {
+            if (vehiculoId) {
+                await Promise.race([window.agregarAResumenPublico(vehiculoId, cuentaItems.map(i => i.descripcion).join(" + ")), new Promise(r => setTimeout(r, 4000))]);
+            }
+        } catch (e) { console.warn("No se pudo actualizar el historial público:", e); }
 
         // Cobrado: la orden queda "Entregado" y el vehículo sale del taller
         // (deja de aparecer en el dashboard). Si algo de esto falla o tarda,
