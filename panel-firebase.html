@@ -4520,13 +4520,9 @@ body.vista-compacta .turnos-stat-card{ padding:11px; }
                     </button>
                     <div class="notif-dropdown" id="menuEmailDropdown">
                         <div class="notif-dropdown-titulo">Elegí una cuenta</div>
-                        <a class="dash-atencion-fila" style="text-decoration:none;color:inherit;" href="https://mail.zoho.com" target="_blank" rel="noopener" onclick="cerrarMenuEmail()">
-                            <span>💲 ventas@km26.com.ar</span>
+                        <a class="dash-atencion-fila" style="text-decoration:none;color:inherit;" href="https://mail.google.com/mail/u/km26performance@gmail.com" target="_blank" rel="noopener" onclick="cerrarMenuEmail()">
+                            <span>✉️ km26performance@gmail.com</span>
                             <span class="dash-atencion-badge" id="emailBadgeVentas" style="display:none;">0</span>
-                        </a>
-                        <a class="dash-atencion-fila" style="text-decoration:none;color:inherit;" href="https://mail.zoho.com" target="_blank" rel="noopener" onclick="cerrarMenuEmail()">
-                            <span>🚚 proveedores@km26.com.ar</span>
-                            <span class="dash-atencion-badge" id="emailBadgeProveedores" style="display:none;">0</span>
                         </a>
                     </div>
                 </div>
@@ -5999,7 +5995,7 @@ body.vista-compacta .turnos-stat-card{ padding:11px; }
                     <label>Teléfono (opcional)</label>
                     <input type="text" id="cfgTelefono" placeholder="11 5555-1234">
                     <label>Email (opcional)</label>
-                    <input type="text" id="cfgEmail" placeholder="ventas@km26.com.ar">
+                    <input type="text" id="cfgEmail" placeholder="km26performance@gmail.com">
                     <label>Web / Redes (opcional)</label>
                     <input type="text" id="cfgWeb" placeholder="www.tutaller.com.ar / @tutaller">
                     <label>CUIT / Razón social (opcional)</label>
@@ -9230,6 +9226,8 @@ document.addEventListener("click", function (e) {
 // todavía no está desplegada, o falla por cualquier motivo, no rompe nada
 // del resto del panel — el botón simplemente se queda sin numerito.
 async function revisarMailsSinLeer() {
+
+    return; // El correo ahora es Gmail (sin contador de no leídos); se dejó de consultar Zoho.
 
     try {
 
