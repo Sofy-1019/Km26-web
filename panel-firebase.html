@@ -7978,7 +7978,14 @@ function renderClientes(lista) {
     // ni editar/borrar clientes (solo admin y recepción tienen esas acciones).
     const puedeGestionarClientes = rolActual === "admin" || rolActual === "recepcion";
 
-    let html = '<div class="lista-cards">';
+    let html = puedeGestionarClientes ? `<div id="barraSeleccionClientes" style="display:${clientesSeleccionados.size ? "flex" : "none"};position:sticky;top:0;z-index:5;gap:10px;align-items:center;justify-content:space-between;background:#1a1a1d;border:1px solid #e10600;border-radius:10px;padding:10px 14px;margin-bottom:10px;">
+        <span id="txtSeleccionClientes" style="font-size:14px;">${clientesSeleccionados.size} seleccionado(s)</span>
+        <span style="display:flex;gap:8px;">
+            <button class="btn-carpeta" style="width:auto;padding:6px 12px;" onclick="limpiarSeleccionClientes()">Cancelar</button>
+            <button class="btn-carpeta" style="width:auto;padding:6px 12px;background:#e10600;color:#fff;" onclick="borrarClientesSeleccionados()">Borrar seleccionados</button>
+        </span>
+    </div>` : "";
+    html += '<div class="lista-cards">';
 
     lista.forEach(c => {
 
@@ -7986,6 +7993,7 @@ function renderClientes(lista) {
         const vehiculosDelCliente = vehiculosCache.filter(v => v.clienteId === c.id);
 
         html += `<div class="item-card">
+            ${puedeGestionarClientes ? `<input type="checkbox" class="chk-cliente-sel" data-id="${c.id}" ${clientesSeleccionados.has(c.id) ? "checked" : ""} onchange="alternarSeleccionCliente('${c.id}', this.checked)" title="Seleccionar para borrar" style="width:20px;height:20px;accent-color:#e10600;flex-shrink:0;cursor:pointer;">` : ""}
             <div class="item-avatar">${getIniciales(c.nombre, c.apellido)}</div>
             <div class="item-info" ${puedeGestionarClientes ? `onclick="abrirFicha('${c.id}', '${escaparComillas(c.nombre)} ${escaparComillas(c.apellido)}')" style="cursor:pointer;"` : ""}>
                 <div class="item-titulo">${escapar(c.apellido)}, ${escapar(c.nombre)}${c.cuentaCorriente ? ' <span style="font-size:10px;font-weight:700;color:#0a1a0e;background:#5fd98a;padding:2px 7px;border-radius:10px;vertical-align:middle;">💳 Cta. Cte.</span>' : ""}</div>
@@ -8607,6 +8615,21 @@ window.vpCobrar = function (vehiculoId) {
         return;
     }
 
+    // Reutiliza lo ya cargado: si el vehículo tiene una orden de trabajo sin
+    // entregar, o un presupuesto aprobado, trae los trabajos y repuestos solos.
+    const ordenes = ordenesTrabajoCache
+        .filter(o => o.vehiculoId === vehiculoId && o.estado !== "Entregado" && !o.cobrada)
+        .sort((a, b) => (Number(b.numero) || 0) - (Number(a.numero) || 0));
+    if (ordenes.length > 0) {
+        window.finalizarOrdenYGenerarCuenta(ordenes[0].id);
+        return;
+    }
+    const presu = presupuestosCache.find(p => p.vehiculoId === vehiculoId && p.estado === "Aprobado");
+    if (presu) {
+        window.convertirPresupuestoEnCobro(presu.id);
+        return;
+    }
+
     window.abrirModalCuenta();
     window.seleccionarClienteCuenta(v.clienteId);
     document.getElementById("cuentaVehiculo").value = vehiculoId;
@@ -8813,6 +8836,38 @@ window.borrarCliente = async function (id, nombreCompleto) {
 
     await borrarConDeshacer("clientes", id, `Cliente "${nombreCompleto}" borrado.`);
 
+};
+
+// ---------- Selección múltiple de clientes (para borrar datos de prueba) ----------
+const clientesSeleccionados = new Set();
+
+window.alternarSeleccionCliente = function (id, marcado) {
+    if (marcado) clientesSeleccionados.add(id); else clientesSeleccionados.delete(id);
+    const barra = document.getElementById("barraSeleccionClientes");
+    const txt = document.getElementById("txtSeleccionClientes");
+    if (barra) barra.style.display = clientesSeleccionados.size ? "flex" : "none";
+    if (txt) txt.textContent = clientesSeleccionados.size + " seleccionado(s)";
+};
+
+window.limpiarSeleccionClientes = function () {
+    clientesSeleccionados.clear();
+    renderClientes(clientesCache);
+};
+
+window.borrarClientesSeleccionados = async function () {
+    const ids = [...clientesSeleccionados];
+    if (!ids.length) return;
+    const vehs = vehiculosCache.filter(v => ids.includes(v.clienteId));
+    const nombres = ids.map(id => { const c = clientesCache.find(x => x.id === id); return c ? `${c.nombre} ${c.apellido}` : id; });
+    if (!confirm(`¿Borrar DEFINITIVAMENTE ${ids.length} cliente(s) y ${vehs.length} vehículo(s)?\n\n${nombres.join("\n")}\n\nEsto no se puede deshacer.`)) return;
+    try {
+        for (const v of vehs) await deleteDoc(doc(db, "vehiculos", v.id));
+        for (const id of ids) await deleteDoc(doc(db, "clientes", id));
+        clientesSeleccionados.clear();
+        mostrarToastExito(`${ids.length} cliente(s) borrado(s).`);
+    } catch (err) {
+        alert("Error al borrar: " + err.message);
+    }
 };
 
 // ---------- Tabs ----------
@@ -12700,6 +12755,7 @@ let stockCache = [];
 let cuentaItems = [];
 let servicioIdParaProximoItem = null;
 let presupuestoOrigenCuentaId = null;
+let ordenOrigenCuentaId = null;
 let presupuestoItemsTemp = [];
 let presupuestoEditandoId = null;
 let modoEscaner = "venta";
@@ -15545,6 +15601,7 @@ window.abrirModalCuenta = function () {
 
     cuentaItems = [];
     presupuestoOrigenCuentaId = null;
+    ordenOrigenCuentaId = null;
 
     document.getElementById("cuentaClienteBuscar").value = "";
     document.getElementById("cuentaCliente").value = "";
@@ -15727,6 +15784,7 @@ window.abrirEscanerDesdeCC = function () {
 
 window.cerrarModalCuenta = function () {
     cuentaItems = [];
+    ordenOrigenCuentaId = null;
     document.getElementById("modalCuenta").classList.remove("abierto");
 };
 
@@ -15810,12 +15868,25 @@ async function ejecutarCobroCuenta(clienteId, vehiculoId, cliente, estado, boton
             await updateDoc(doc(db, "presupuestos", presupuestoOrigenCuentaId), { estado: "Convertido" });
         }
 
+        // Cobrado: la orden de trabajo asociada queda "Listo" y el vehículo pasa
+        // a "Terminado" (listo para entregar), así deja de figurar "En reparación".
+        if (ordenOrigenCuentaId) {
+            await updateDoc(doc(db, "ordenesTrabajo", ordenOrigenCuentaId), { cobrada: true, estado: "Listo", fechaFinalizacion: new Date().toISOString().slice(0, 10) });
+        }
+        if (vehiculoId) {
+            const vehCobrado = vehiculosCache.find(x => x.id === vehiculoId);
+            if (vehCobrado && vehCobrado.estadoTaller && vehCobrado.estadoTaller !== "Terminado") {
+                await window.cambiarEstadoTaller(vehiculoId, "Terminado");
+            }
+        }
+
         estado.textContent = "✅ ¡Cuenta cobrada! Total: " + formatoPlata(totalFinal);
         estado.style.color = "#5fd98a";
 
         setTimeout(() => {
             cuentaItems = [];
             presupuestoOrigenCuentaId = null;
+            ordenOrigenCuentaId = null;
             document.getElementById("modalCuenta").classList.remove("abierto");
         }, 1200);
 
@@ -16235,6 +16306,7 @@ window.finalizarOrdenYGenerarCuenta = function (id) {
         }))
     ];
 
+    ordenOrigenCuentaId = id;
     const cliente = clientesCache.find(c => c.id === o.clienteId);
     document.getElementById("cuentaCliente").value = o.clienteId || "";
     document.getElementById("cuentaClienteBuscar").value = cliente ? `${cliente.apellido}, ${cliente.nombre}` : "";
