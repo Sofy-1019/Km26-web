@@ -4586,7 +4586,11 @@ body.vista-compacta .turnos-stat-card{ padding:11px; }
 
         <div onclick="cambiarTab('caja')" style="cursor:pointer;background:linear-gradient(135deg,#0f3d22,#14532d);border:1px solid #1f8a4c;border-radius:16px;padding:20px 26px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
             <div>
-                <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#8be9b0;text-transform:uppercase;">💰 Dinero en caja</div>
+                <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#8be9b0;text-transform:uppercase;display:flex;align-items:center;gap:10px;">💰 Dinero en caja
+                    <button id="btnOjoCaja" onclick="event.stopPropagation(); alternarVerCaja()" title="Mostrar / ocultar" style="background:rgba(255,255,255,.12);border:none;border-radius:8px;padding:4px 8px;cursor:pointer;color:#fff;line-height:0;">
+                        <svg id="ojoCajaIcono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;"></svg>
+                    </button>
+                </div>
                 <div id="dashDineroCaja" style="font-family:'Montserrat',sans-serif;font-size:42px;font-weight:800;color:#fff;line-height:1.1;margin-top:4px;">$0</div>
             </div>
             <div style="text-align:right;">
@@ -10782,6 +10786,35 @@ function obtenerListaCajaFiltrada() {
 
 }
 
+// Dinero en caja del Dashboard: oculto por defecto (••••) para que nadie lo
+// vea de pasada; el ojito lo muestra. Se recuerda la elección en este navegador.
+let cajaDashValores = { total: "$0", efectivo: "$0" };
+
+function cajaDashVisible() {
+    try { return localStorage.getItem("km26_ver_caja") === "1"; } catch (e) { return false; }
+}
+
+function pintarCajaDashboard() {
+    const ver = cajaDashVisible();
+    const t = document.getElementById("dashDineroCaja");
+    const e = document.getElementById("dashEfectivoCaja");
+    const ico = document.getElementById("ojoCajaIcono");
+    if (!t || !e) return;
+    t.textContent = ver ? cajaDashValores.total : "$ ••••••";
+    e.textContent = ver ? cajaDashValores.efectivo : "$ ••••";
+    if (ico) ico.innerHTML = ver
+        ? '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'
+        : '<path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+}
+
+window.alternarVerCaja = function () {
+    try { localStorage.setItem("km26_ver_caja", cajaDashVisible() ? "0" : "1"); } catch (e) { }
+    pintarCajaDashboard();
+};
+
+document.addEventListener("DOMContentLoaded", pintarCajaDashboard);
+setTimeout(pintarCajaDashboard, 0);
+
 function renderCaja() {
 
     const hoy = new Date();
@@ -10806,8 +10839,8 @@ function renderCaja() {
     document.getElementById("cajaSaldoActual").textContent = formatoPlata(saldoActual);
     const elDashCaja = document.getElementById("dashDineroCaja");
     if (elDashCaja) {
-        elDashCaja.textContent = formatoPlata(saldoActual);
-        document.getElementById("dashEfectivoCaja").textContent = formatoPlata(efectivoDisponible);
+        cajaDashValores = { total: formatoPlata(saldoActual), efectivo: formatoPlata(efectivoDisponible) };
+        pintarCajaDashboard();
     }
     // Antes acá se mostraba el saldo total, no el efectivo real: si cobrabas
     // por transferencia, decía que tenías esa plata en efectivo y el arqueo
