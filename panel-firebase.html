@@ -9652,6 +9652,7 @@ function renderDashboardAhora() {
                         <div class="item-sub">${escapar(v.marca || "")} ${escapar(v.modelo || "")}</div>
                         <div class="dash-vehiculo-taller-estado" style="color:${cfg.color};">${cfg.icono} ${escapar(v.estadoTaller)}</div>
                     </div>
+                    ${v.estadoTaller === "Terminado" ? `<button class="btn-chico" style="color:#5fd98a;font-weight:700;flex-shrink:0;" onclick="event.stopPropagation(); marcarEntregado('${v.id}')">✓ Entregado</button>` : ""}
                 </div>`;
             }).join("");
         }
@@ -9720,6 +9721,16 @@ window.cambiarEstadoTaller = async function (id, nuevoEstado) {
 
     await updateDoc(doc(db, "vehiculos", id), datos);
 
+};
+
+// Un toque: el vehículo ya se retiró, sale del taller y del dashboard.
+window.marcarEntregado = async function (id) {
+    try {
+        await window.cambiarEstadoTaller(id, "");
+        window.mostrarToastExito("Vehículo entregado");
+    } catch (err) {
+        alert("No se pudo actualizar: " + err.message);
+    }
 };
 
 // ---------- "En taller ahora": chips de filtro + tarjetas (calcado del mockup) ----------
@@ -9882,6 +9893,7 @@ function renderTarjetasEnTaller() {
                 ${lineaEstadoTrabajo}
                 <div class="cv-card-acciones">
                     ${telefonoLimpio ? `<a class="btn-whatsapp-lindo" href="https://wa.me/549${telefonoLimpio}" target="_blank" rel="noopener">${ICONO_WHATSAPP_SVG}WhatsApp</a>` : ""}
+                    ${v.estadoTaller === "Terminado" ? `<button class="btn-chico" style="color:#5fd98a;font-weight:700;" onclick="marcarEntregado('${v.id}')">✓ Entregado</button>` : ""}
                     <button class="btn-chico" onclick="abrirFichaVehiculo('${v.id}')">Abrir ficha</button>
                 </div>
             </div>
