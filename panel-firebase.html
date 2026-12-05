@@ -4802,6 +4802,32 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
 .kp-add .km-btn-sec{ flex-direction:row !important; width:auto !important; height:auto !important; min-height:0 !important; padding:8px 14px !important; gap:8px; font-size:16px !important; } .kp-add .km-btn-sec svg{ width:20px; height:20px; }
 .kp-tot-l b,.kp-tot-l span{ white-space:nowrap; } .kp-det{ grid-template-columns:minmax(0,1fr) 300px; } #kpAcciones{ grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); }
 .kp-sub svg{ width:20px; height:20px; }
+
+/* ====== Facturación ====== */
+.kf-chk{ width:24px; height:24px; border:2px solid #9a9aa2; border-radius:6px; flex-shrink:0; }
+.kp-item.sel .kf-chk{ border-color:#fff; }
+.kf-otn{ margin-left:auto; border:1px solid #3a3b41; border-radius:10px; padding:4px 18px; color:#fff; font-size:22px; background:#17181b; }
+.kf-cols{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:12px; align-items:start; }
+.kf-tit{ display:flex; align-items:center; gap:10px; color:#fff; font-size:21px; font-weight:700; padding:6px 6px 10px; } .kf-tit svg{ width:24px; height:24px; }
+.kf-th,.kf-fila{ display:flex; justify-content:space-between; gap:10px; padding:8px 8px; color:#fff; font-size:16px; border-bottom:1px solid #1e1f24; } .kf-th{ color:#cfcfd4; font-size:14px; } .kf-fila b{ white-space:nowrap; } .kf-fila.sub{ margin-top:8px; border-top:1px solid #3a3b41; } .kf-fila b.verde{ color:#4ade80; }
+.kf-campo{ display:grid; grid-template-columns:150px 1fr; gap:8px; align-items:center; padding:4px 6px; color:#fff; font-size:16px; } .kf-campo label{ margin:0; color:#e2e2e6; } .kf-campo select{ width:100% !important; }
+.kf-info{ margin:8px 6px; border:1px solid #1d6fd6; background:#0c1b30; border-radius:10px; padding:8px 12px; color:#cfe3ff; font-size:15px; display:flex; gap:8px; }
+.kf-arca,.kf-reg{ display:flex; align-items:center; justify-content:center; gap:10px; width:calc(100% - 12px); margin:8px 6px 0; padding:14px; border-radius:12px; font-size:21px; font-weight:700; cursor:pointer; font-family:inherit; color:#fff; border:1px solid #3a3b41; }
+.kf-arca{ background:linear-gradient(180deg,#22c55e,#0f7a35); border-color:#4ade80; } .kf-reg{ background:linear-gradient(180deg,#2a2b30,#141517); font-size:18px; } .kf-arca svg,.kf-reg svg{ width:24px; height:24px; }
+.kf-cmp{ display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:4px 6px; } .kf-cmp div{ border:1px solid #2c2d33; border-radius:10px; padding:6px 10px; background:#17181b; min-width:0; } .kf-cmp span{ display:block; color:#bbb; font-size:13px; } .kf-cmp b{ color:#fff; font-size:17px; word-break:break-all; }
+.kf-acc{ display:flex; flex-wrap:wrap; gap:8px; padding:8px 6px 4px; }
+.kf-btn{ display:inline-flex; align-items:center; gap:8px; background:linear-gradient(180deg,#2a2b30,#141517); border:1px solid #3a3b41; color:#fff; border-radius:10px; padding:9px 14px; cursor:pointer; font-size:16px; font-family:inherit; text-decoration:none; } .kf-btn svg{ width:20px; height:20px; } .kf-btn.rojo{ color:#ff8a8a; }
+.kf-arca-panel{ margin-top:12px; }
+.kf-copia{ display:grid; grid-template-columns:minmax(120px,1fr) auto auto; gap:10px; align-items:center; padding:7px 4px; border-bottom:1px solid #1e1f24; color:#fff; } .kf-copia span{ color:#cfcfd4; font-size:15px; } .kf-copia b{ font-size:16px; text-align:right; } .kf-copia button{ background:#1c1d21; border:1px solid #3a3b41; color:#fff; border-radius:8px; padding:5px 12px; cursor:pointer; font-size:14px; font-family:inherit; }
+.kf-barra{ display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; }
+.kf-barra button{ display:flex; align-items:center; justify-content:center; gap:10px; padding:14px 10px; border-radius:12px; border:1px solid #3a3b41; background:linear-gradient(180deg,#2a2b30,#141517); color:#fff; font-size:19px; font-weight:600; cursor:pointer; font-family:inherit; } .kf-barra button svg{ width:24px; height:24px; }
+.kf-cnt{ min-width:30px; height:30px; border-radius:15px; display:inline-flex; align-items:center; justify-content:center; font-weight:700; font-size:16px; color:#fff; padding:0 8px; } .kf-cnt.amb{ background:#d97706; } .kf-cnt.ver{ background:#15a34a; } .kf-cnt.roj{ background:#d11a22; }
+.kp-badge.rev{ background:#7c3aed; }
+.kfh-f{ display:grid; grid-template-columns:1.2fr 1fr 1fr auto; gap:10px; align-items:center; padding:10px 8px; border-bottom:1px solid #1e1f24; color:#fff; font-size:15px; } .kfh-f small{ display:block; color:#bbb; } .kfh-f .kp-badge{ margin-left:8px; } .kfh-acc{ display:flex; gap:6px; }
+@media (max-width:1250px){ .kf-cols{ grid-template-columns:minmax(0,1fr); } }
+@media (max-width:640px){ .kf-campo{ grid-template-columns:1fr; } .kfh-f{ grid-template-columns:1fr; } .kf-copia{ grid-template-columns:1fr auto; } .kf-copia b{ grid-column:1; text-align:left; } .kf-otn{ margin-left:0; } .kf-cmp{ grid-template-columns:1fr; } }
+
+.kf-cmp b{ word-break:normal !important; overflow-wrap:anywhere; } .kf-cmp .kp-badge{ display:inline-block; width:auto; }
 </style>
 </head>
 
@@ -4905,7 +4931,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
             Presupuestos
         </button>
-        <button class="sidebar-nav-btn" data-nav="cuentas" data-roles="admin,recepcion" onclick="cambiarTab('cuentas')">
+        <button class="sidebar-nav-btn" data-nav="facturacion" data-roles="admin,recepcion" onclick="cambiarTab('facturacion')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
             Facturación
         </button>
@@ -4932,6 +4958,11 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
         </button>
 
         <div id="sidebarMasOpciones">
+
+        <button class="sidebar-nav-btn" data-nav="cuentas" data-roles="admin,recepcion" onclick="cambiarTab('cuentas')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+            Cuentas / Cobros
+        </button>
 
         <button class="sidebar-nav-btn" data-nav="proveedores" data-roles="admin,recepcion" onclick="cambiarTab('proveedores')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
@@ -5450,7 +5481,25 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
     </div>
     </section>
 
-    <section class="seccion" id="tab-vehiculos">
+        <section class="seccion" id="tab-facturacion">
+        <div class="km-cl-titulo">Facturación<small>Gestión de comprobantes y facturas (ARCA)</small></div>
+        <div class="km-cl-barra">
+            <button class="km-cl-nuevo" onclick="kfNueva()"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nueva factura</button>
+            <div class="km-cl-buscar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="text" id="kfBuscarIn" placeholder="Buscar por N° de OT, cliente, patente o comprobante..." oninput="kfBuscar(this.value)" autocomplete="off"></div>
+        </div>
+        <div class="kp-grid">
+            <div class="kp-panel">
+                <div class="kp-lh">Órdenes ( <span id="kfTotal">0</span> )
+                    <select class="kp-filtro" id="kfFiltro" onchange="kfFiltrar(this.value)"><option value="para">Para facturar</option><option value="rev">En revisión</option><option value="fact">Facturadas</option><option value="anul">Con anuladas</option><option value="todas">Todas</option></select></div>
+                <div id="kfItems"></div>
+                <div class="kp-pag"><button id="kfPagA" onclick="kfPagina(-1)">‹</button><span id="kfPagTxt">1 / 1</span><button id="kfPagS" onclick="kfPagina(1)">›</button></div>
+            </div>
+            <div class="kp-panel" id="kfDetalle"></div>
+        </div>
+        <div class="kf-barra" id="kfBarra"></div>
+    </section>
+
+<section class="seccion" id="tab-vehiculos">
         <div class="km-cl-titulo">Vehículos<small>Gestión de vehículos, historial y mantenimientos</small></div>
         <div class="km-cl-barra">
             <button class="km-cl-nuevo" onclick="abrirModalIngresarVehiculo()"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nuevo vehículo</button>
@@ -6884,6 +6933,10 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                 Turnos
             </button>
+            <button class="mas-item" data-roles="admin,recepcion" onclick="cerrarOverlayMas(); cambiarTab('facturacion')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+                Facturación
+            </button>
             <button class="mas-item" data-roles="admin,recepcion" onclick="cerrarOverlayMas(); cambiarTab('cuentas')">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
                 Cuentas / Cobros
@@ -7455,6 +7508,58 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
             <button class="btn-red" onclick="kpmGuardar()">Continuar</button>
         </div>
         <p id="kpmMsg" style="font-size:14px;"></p>
+    </div>
+</div>
+
+<div class="overlay" id="modalFacturaKM">
+    <div class="modal" style="max-width:540px;">
+        <button class="modal-cerrar-x" onclick="document.getElementById('modalFacturaKM').classList.remove('abierto')" title="Cerrar" aria-label="Cerrar">✕</button>
+        <h3 id="kfmTitulo">Registrar factura emitida</h3>
+        <p id="kfmOrden" style="margin-top:0;font-size:14px;"></p>
+        <label>Tipo de comprobante</label><select id="kfmTipo" onchange="kfmTipoCambio()"></select>
+        <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:10px;">
+            <div><label>Punto de venta</label><input type="number" id="kfmPv" inputmode="numeric" min="1" placeholder="1"></div>
+            <div><label>Número de comprobante</label><input type="number" id="kfmNro" inputmode="numeric" min="1" placeholder="123"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div><label>Fecha de emisión</label><input type="date" id="kfmFecha"></div>
+            <div><label>Importe total</label><input type="number" id="kfmImporte" inputmode="decimal" step="0.01" min="0"></div>
+        </div>
+        <label id="kfmCuitLab">CUIT o DNI del receptor</label><input type="text" id="kfmCuit" inputmode="numeric" placeholder="20-12345678-9">
+        <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:10px;">
+            <div><label>CAE</label><input type="text" id="kfmCae" inputmode="numeric" maxlength="14" placeholder="14 dígitos"></div>
+            <div><label>Vencimiento del CAE</label><input type="date" id="kfmCaeVto"></div>
+        </div>
+        <label>PDF de la factura</label><input type="file" id="kfmPdf" accept="application/pdf,image/*">
+        <div id="kfmPdfActual" style="font-size:13.5px;margin-top:4px;"></div>
+        <p style="font-size:13px;margin-top:10px;">Si falta el CAE, su vencimiento o el PDF, queda como "Pendiente de revisión" hasta que lo completes.</p>
+        <div class="modal-botones">
+            <button class="btn-cancelar" onclick="document.getElementById('modalFacturaKM').classList.remove('abierto')">Cancelar</button>
+            <button class="btn-red" id="kfmGuardar" onclick="kfmGuardar()">Guardar</button>
+        </div>
+        <p id="kfmMsg" style="font-size:14px;"></p>
+    </div>
+</div>
+
+<div class="overlay" id="modalNuevaFactura">
+    <div class="modal" style="max-width:520px;">
+        <button class="modal-cerrar-x" onclick="document.getElementById('modalNuevaFactura').classList.remove('abierto')" title="Cerrar" aria-label="Cerrar">✕</button>
+        <h3>Nueva factura</h3>
+        <label style="margin-top:0;">Elegí la orden de trabajo</label>
+        <input type="text" id="kfnBuscar" placeholder="N° de OT, cliente o patente" oninput="kfnLista(this.value)" autocomplete="off">
+        <div id="kfnLista" style="margin-top:8px;max-height:280px;overflow:auto;"></div>
+    </div>
+</div>
+
+<div class="overlay" id="modalFacturasHist">
+    <div class="modal" style="max-width:860px;">
+        <button class="modal-cerrar-x" onclick="document.getElementById('modalFacturasHist').classList.remove('abierto')" title="Cerrar" aria-label="Cerrar">✕</button>
+        <h3>Comprobantes</h3>
+        <div style="display:grid;grid-template-columns:1fr 190px;gap:10px;">
+            <input type="text" id="kfhBuscar" placeholder="Buscar por número, cliente o patente" oninput="kfHistSet()" autocomplete="off">
+            <select id="kfhEst" onchange="kfHistSet()"><option value="">Todos</option><option value="Facturada">Facturadas</option><option value="Revision">En revisión</option><option value="Anulada">Anuladas</option></select>
+        </div>
+        <div id="kfhLista" style="margin-top:10px;max-height:60vh;overflow:auto;"></div>
     </div>
 </div>
 
@@ -8675,6 +8780,7 @@ onAuthStateChanged(auth, (user) => {
         escucharStock();
         escucharTurnos();
         escucharPresupuestos();
+        escucharFacturas();
         escucharOrdenesTrabajo();
         escucharInspecciones();
         escucharUsuarios();
@@ -8846,6 +8952,7 @@ function kmClRenderAhora() {
     try { kotRenderSiActiva(); } catch (e) { console.error("KM Órdenes:", e); }
     try { ktRenderSiActiva(); } catch (e) { console.error("KM Turnos:", e); }
     try { kpRenderSiActiva(); } catch (e) { console.error("KM Presupuestos:", e); }
+    try { kfRenderSiActiva(); } catch (e) { console.error("KM Facturación:", e); }
     const elItems = document.getElementById("kmClItems");
     if (!elItems) return;
 
@@ -10523,6 +10630,278 @@ window.kpmGuardar = async function () {
     } catch (e) { err("Error: " + e.message); }
 };
 
+// ====== KM26 · Módulo Facturación (ARCA manual) ======
+// Arquitectura: cada comprobante es un doc en "facturas" con origen:"manual_arca".
+// Para una futura integración WSFEv1 alcanza con crear docs con origen:"wsfe"
+// y los mismos campos (tipo, punto de venta, número, CAE, vencimiento, importe).
+let facturasCache = [];
+function escucharFacturas() {
+    onSnapshot(collection(db, "facturas"), (snap) => {
+        facturasCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        try { kfRenderSiActiva(); } catch (e) { console.error("KM Facturación:", e); }
+    }, (e) => console.warn("facturas:", e.message));
+}
+const KF_TIPOS = ["Factura A", "Factura B", "Factura C"];
+const KF_CONDS = ["Contado", "Cuenta corriente", "Tarjeta de débito", "Tarjeta de crédito", "Transferencia", "Otra"];
+const KF_POR_PAG = 5;
+let kfSel = null, kfQ = "", kfPag = 1, kfFiltro = "para", kfTipo = "Factura B", kfCond = "Contado", kfArca = {}, kfTimer = null, kfEdit = null, kfHistEst = "", kfHistQ = "";
+
+function kfNum(f) { return String(f.puntoVenta || 0).padStart(4, "0") + "-" + String(f.numeroComprobante || 0).padStart(8, "0"); }
+function kfIso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function kfFmtIso(s) { if (!s) return "—"; const q = String(s).split("-"); return q.length === 3 ? q[2] + "/" + q[1] + "/" + q[0] : s; }
+function kfDe(ordenId) { return facturasCache.filter(f => f.ordenId === ordenId); }
+function kfActiva(ordenId) { const l = kfDe(ordenId).filter(f => f.estado !== "Anulada"); return l.find(f => f.estado === "Facturada") || l.find(f => f.estado === "Revision") || null; }
+function kfEstOrden(o) {
+    const f = kfActiva(o.id);
+    if (f && f.estado === "Facturada") return { k: "Facturada", cls: "apr", f };
+    if (f) return { k: "Pendiente de revisión", cls: "rev", f };
+    return { k: "Pendiente de facturación", cls: "pend", f: null };
+}
+function kfEstFactura(f) { return f.estado === "Facturada" ? { k: "Facturada", cls: "apr" } : f.estado === "Anulada" ? { k: "Anulada", cls: "rech" } : { k: "Pendiente de revisión", cls: "rev" }; }
+function kfInfo(o) {
+    const v = vehiculosCache.find(x => x.id === o.vehiculoId) || {};
+    const c = clientesCache.find(x => x.id === (v.clienteId || o.clienteId)) || {};
+    return { v, c };
+}
+function kfLineas(o) {
+    const l = [];
+    (o.trabajos || []).forEach(t => { const c = kotN(t.cantidad) || 1, imp = (kotN(t.precio) + kotN(t.manoObra)) * c; if (t.descripcion || imp) l.push({ descripcion: t.descripcion || "Trabajo", cantidad: c, importe: imp }); });
+    (o.repuestosOrden || []).forEach(r => { const c = kotN(r.cantidad) || 1; l.push({ descripcion: r.descripcion || "Repuesto", cantidad: c, importe: c * kotN(r.precio), producto: true }); });
+    return l;
+}
+function kfFacturable(o) { const e = kotEstado(o); return e !== "Borrador" && e !== "Cancelada"; }
+function kfLista() {
+    const q = kfQ.trim().toLowerCase(), qp = q.replace(/[^a-z0-9]/g, ""), qd = q.replace(/\D/g, "");
+    let l = ordenesTrabajoCache.filter(kfFacturable);
+    if (q) {
+        l = l.filter(o => {
+            const { v, c } = kfInfo(o); const fs = kfDe(o.id);
+            return kotNum(o).toLowerCase().includes(q) || (qd && String(o.numero || "") === qd) || (qp.length >= 2 && kvNormPat(v.patente || o.patente).toLowerCase().includes(qp)) || kmNombreCl(c).toLowerCase().includes(q) || ((v.marca || "") + " " + (v.modelo || "")).toLowerCase().includes(q) || fs.some(f => kfNum(f).includes(q) || (qd.length >= 3 && (kfNum(f).replace(/\D/g, "").includes(qd))));
+        });
+    } else if (kfFiltro === "para") l = l.filter(o => { const e = kotEstado(o), s = kfEstOrden(o); return (e === "Lista para entregar" || e === "Finalizada") && s.cls !== "apr"; });
+    else if (kfFiltro === "fact") l = l.filter(o => kfEstOrden(o).cls === "apr");
+    else if (kfFiltro === "rev") l = l.filter(o => kfEstOrden(o).cls === "rev");
+    else if (kfFiltro === "anul") l = l.filter(o => kfDe(o.id).some(f => f.estado === "Anulada"));
+    return l.sort((a, b) => kotN(b.numero) - kotN(a.numero));
+}
+function kfParaFacturar() { return ordenesTrabajoCache.filter(o => { const e = kotEstado(o); return (e === "Lista para entregar" || e === "Finalizada") && kfEstOrden(o).cls !== "apr"; }); }
+function kfCobro(o, total) {
+    const T = kotTotales(o), pag = T.cobrado;
+    if (total > 0 && pag >= total - 0.5) return { k: "Cobrada", cls: "apr" };
+    if (pag > 0) return { k: "Cobro parcial: " + formatoPlata(pag) + " de " + formatoPlata(total), cls: "pend" };
+    return { k: "Pendiente de cobro", cls: "borr" };
+}
+function kfValCuit(s) {
+    const d = String(s || "").replace(/\D/g, ""); if (d.length !== 11) return false;
+    const w = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2]; let sum = 0; for (let i = 0; i < 10; i++) sum += +d[i] * w[i];
+    let dv = 11 - (sum % 11); if (dv === 11) dv = 0; if (dv === 10) dv = 9; return dv === +d[10];
+}
+function kfLog(f, texto) { return (f.registro || []).concat([{ texto, fecha: new Date().toISOString(), usuario: kotUsuario() }]); }
+
+window.kfBuscar = function (v) { kfQ = v || ""; kfPag = 1; kfRender(); };
+window.kfFiltrar = function (v) { kfFiltro = v; kfPag = 1; kfQ = ""; const i = document.getElementById("kfBuscarIn"); if (i) i.value = ""; kfRender(true); };
+window.kfPagina = function (d) { kfPag += d; kfRender(true); };
+window.kfElegir = function (id) { kfSel = id; kfRender(true); };
+window.kfTipoSet = function (v) { kfTipo = v; kfRender(true); };
+window.kfCondSet = function (v) { kfCond = v; kfRender(true); };
+function kfRender(ahora) { clearTimeout(kfTimer); if (ahora) return kfRenderAhora(); kfTimer = setTimeout(kfRenderAhora, 80); }
+function kfRenderSiActiva() { const t = document.getElementById("tab-facturacion"); if (t && t.classList.contains("activa")) kfRenderAhora(); }
+
+function kfRenderAhora() {
+    const el = document.getElementById("kfItems"); if (!el) return;
+    const l = kfLista(), pags = Math.max(1, Math.ceil(l.length / KF_POR_PAG));
+    if (!kfSel || !ordenesTrabajoCache.some(o => o.id === kfSel)) kfSel = l.length ? l[0].id : null;
+    const idx = l.findIndex(o => o.id === kfSel); if (idx >= 0) kfPag = Math.floor(idx / KF_POR_PAG) + 1;
+    if (kfPag > pags) kfPag = pags; if (kfPag < 1) kfPag = 1;
+    document.getElementById("kfTotal").textContent = l.length;
+    document.getElementById("kfPagTxt").textContent = kfPag + " / " + pags;
+    document.getElementById("kfPagA").disabled = kfPag <= 1; document.getElementById("kfPagS").disabled = kfPag >= pags;
+    document.getElementById("kfFiltro").value = kfFiltro;
+    el.innerHTML = l.slice((kfPag - 1) * KF_POR_PAG, kfPag * KF_POR_PAG).map(o => {
+        const { v, c } = kfInfo(o), e = kfEstOrden(o), T = kotTotales(o);
+        return `<div class="kp-item ${o.id === kfSel ? "sel" : ""}" onclick="kfElegir('${o.id}')">
+            <span class="kf-chk"></span><div class="kp-item-txt"><div class="n"><b>${escapar(kotNum(o))}</b>${e.cls !== "pend" ? `<span class="kp-badge ${e.cls === "rev" ? "pend" : e.cls}">${e.k}</span>` : ""}</div>
+            <div class="s">${escapar(((v.marca || "") + " " + (v.modelo || "")).trim() || kmNombreCl(c))}${v.patente || o.patente ? " – " + escapar(v.patente || o.patente) : ""}</div></div>
+            <div class="kp-item-imp">${formatoPlata(T.total)}</div><span class="kp-chev">${KMI.chev}</span></div>`;
+    }).join("") || `<div class="km-vacio" style="padding:24px;text-align:center;">${kfQ ? "No se encontraron órdenes." : kfFiltro === "para" ? "No hay órdenes pendientes de facturar." : "No hay órdenes en este grupo."}</div>`;
+    const pend = kfParaFacturar().length;
+    const cnt = (est) => facturasCache.filter(f => f.estado === est).length;
+    document.getElementById("kfBarra").innerHTML = `
+        <button onclick="kfHistAbrir('Facturada')">${KMI.doc}Facturas emitidas</button>
+        <button onclick="kfFiltrar('para')"><span class="kf-cnt amb">${pend}</span>Pendientes</button>
+        <button onclick="kfHistAbrir('Facturada')"><span class="kf-cnt ver">${cnt("Facturada")}</span>Facturadas</button>
+        <button onclick="kfHistAbrir('Anulada')"><span class="kf-cnt roj">${cnt("Anulada")}</span>Anuladas</button>
+        <button onclick="kfHistAbrir('')">${KMI.list}Ver comprobantes</button>`;
+    kfRenderDetalle(ordenesTrabajoCache.find(o => o.id === kfSel));
+}
+
+function kfRenderDetalle(o) {
+    const det = document.getElementById("kfDetalle");
+    if (!o) { det.innerHTML = `<div class="km-vacio" style="padding:50px;text-align:center;">Elegí una orden de la lista o tocá "Nueva factura".</div>`; return; }
+    const { v, c } = kfInfo(o), T = kotTotales(o), lineas = kfLineas(o), est = kfEstOrden(o), f = est.f;
+    const doc_ = c.cuit || c.dni || "";
+    det.innerHTML = `
+        <div class="kp-cab"><span class="kp-ico g">${KMI.doc}</span><h3 style="font-size:26px">Facturación de Orden de Trabajo</h3><span class="kf-otn">${escapar(kotNum(o))}</span></div>
+        <div class="kp-datos">
+            <div class="kp-card"><div class="kp-card-ico">${KMI.car}</div><div><div class="kp-veh">${escapar(((v.marca || "") + " " + (v.modelo || "")).trim() || "Sin vehículo")}</div><span class="kp-pat">${escapar(v.patente || o.patente || "—")}</span></div>
+                <div class="kp-mini">${o.presupuestoId ? `<div>Presupuesto: <b>${escapar(kfNumPresu(o.presupuestoId))}</b></div>` : ""}<div>Estado OT: <b>${escapar(kotEstado(o))}</b></div></div></div>
+            <div class="kp-card ir" onclick="window.kmClSel='${c.id || ""}'; window.cambiarTab('clientes')"><div class="kp-card-ico">${KMI.user}</div><div><div class="kp-veh">${escapar(kmNombreCl(c) || "Sin cliente")}</div><div class="kp-tel">${c.telefono ? KMI.wa + escapar(c.telefono) : "Sin teléfono"}</div></div><span class="kp-chev">${KMI.chev}</span></div>
+        </div>
+        <div class="kf-cols">
+            <div class="kp-tabla"><div class="kf-tit">${KMI.list}Detalle de la Factura</div>
+                <div class="kf-th"><span>Descripción</span><span>Importe</span></div>
+                ${lineas.map(x => `<div class="kf-fila"><span>${escapar(x.descripcion)}${x.cantidad > 1 ? " x" + x.cantidad : ""}</span><b>${formatoPlata(x.importe)}</b></div>`).join("") || `<div class="km-vacio" style="padding:12px;">La orden no tiene trabajos cargados.</div>`}
+                <div class="kf-fila sub"><span>Subtotal</span><b>${formatoPlata(T.subtotal)}</b></div>
+                <div class="kf-fila"><span>Descuento</span><b class="verde">${T.descuento ? "- " + formatoPlata(T.descuento) : "$0"}</b></div>
+                <div class="kp-total"><span>TOTAL A FACTURAR</span><b>${formatoPlata(T.total)}</b></div></div>
+            <div class="kp-tabla">${f ? kfComprobanteHtml(o, f, T) : kfEmitirHtml(o, c, T)}</div>
+        </div>
+        ${!f && kfArca[o.id] ? kfArcaHtml(o, c, T, lineas, doc_) : ""}`;
+}
+function kfNumPresu(id) { const p = presupuestosCache.find(x => x.id === id); return p ? kpNum(p) : "—"; }
+
+function kfEmitirHtml(o, c, T) {
+    const anul = kfDe(o.id).filter(x => x.estado === "Anulada").length;
+    return `<div class="kf-tit">${KMI.doc}Comprobante a Emitir</div>
+        <div class="kf-campo"><label>Tipo de comprobante</label><select onchange="kfTipoSet(this.value)">${KF_TIPOS.map(t => `<option ${t === kfTipo ? "selected" : ""}>${t}</option>`).join("")}</select></div>
+        <div class="kf-campo"><label>Condición de venta</label><select onchange="kfCondSet(this.value)">${KF_CONDS.map(t => `<option ${t === kfCond ? "selected" : ""}>${t}</option>`).join("")}</select></div>
+        <div class="kf-info"><span>ⓘ</span>La factura se emite en el portal oficial de ARCA (ex AFIP). KM26 no pide ni guarda tu Clave Fiscal.</div>
+        ${anul ? `<div class="kp-nota">Esta orden tiene ${anul} factura(s) anulada(s). Podés emitir una nueva.</div>` : ""}
+        <button class="kf-arca" onclick="kfAbrirArca()">${KMI.chev}FACTURAR EN ARCA</button>
+        <button class="kf-reg" onclick="kfAbrirReg()">${KMI.ok}Registrar Factura Emitida</button>`;
+}
+function kfComprobanteHtml(o, f, T) {
+    const e = kfEstFactura(f), cob = kfCobro(o, kotN(f.importeTotal));
+    const falta = []; if (!f.cae) falta.push("CAE"); if (!f.caeVence) falta.push("vencimiento del CAE"); if (!f.pdfUrl) falta.push("PDF");
+    return `<div class="kf-tit">${KMI.doc}Comprobante registrado</div>
+        <div class="kf-cmp"><div><span>Comprobante</span><b>${escapar(f.tipoComprobante)} ${kfNum(f)}</b></div><div><span>Estado</span><b><span class="kp-badge ${e.cls === "rev" ? "pend" : e.cls}">${e.k}</span></b></div>
+        <div><span>Fecha de emisión</span><b>${kfFmtIso(f.fechaEmision)}</b></div><div><span>Importe</span><b>${formatoPlata(f.importeTotal)}</b></div>
+        ${f.cuitReceptor ? `<div><span>CUIT/DNI receptor</span><b>${escapar(f.cuitReceptor)}</b></div>` : ""}
+        <div><span>CAE</span><b>${escapar(f.cae || "—")}</b></div><div><span>Vto. CAE</span><b>${kfFmtIso(f.caeVence)}</b></div>
+        <div><span>Cobro</span><b><span class="kp-badge ${cob.cls}">${escapar(cob.k)}</span></b></div></div>
+        ${falta.length ? `<div class="kp-nota">Falta completar: ${falta.join(", ")}. Tocá "Editar datos".</div>` : ""}
+        ${Math.abs(kotN(f.importeTotal) - T.total) > 0.5 ? `<div class="kp-nota">El importe facturado difiere del total de la orden (${formatoPlata(T.total)}).</div>` : ""}
+        <div class="kf-acc">${f.pdfUrl ? `<a class="kf-btn" href="${escapar(f.pdfUrl)}" target="_blank" rel="noopener">${KMI.doc}Ver PDF</a>` : ""}
+        <button class="kf-btn" onclick="kfAbrirReg('${f.id}')">${KMI.edit}Editar datos</button>
+        <button class="kf-btn" onclick="kfCobrar('${o.id}')">${KMI.cash}Cobros</button>
+        <button class="kf-btn rojo" onclick="kfAnular('${f.id}')">Anular</button></div>`;
+}
+function kfArcaTexto(o, c, T, lineas, doc_) {
+    return [`Tipo de comprobante: ${kfTipo}`, `Condición de venta: ${kfCond}`, `Receptor: ${kmNombreCl(c)}`, `Documento: ${doc_ || "(completar)"}`, c.email ? `Email: ${c.email}` : "", `Concepto: ${lineas.some(x => x.producto) ? "Productos y servicios" : "Servicios"}`, ...lineas.map(x => `• ${x.descripcion}${x.cantidad > 1 ? " x" + x.cantidad : ""}: ${formatoPlata(x.importe)}`), `Subtotal: ${formatoPlata(T.subtotal)}`, T.descuento ? `Descuento: ${formatoPlata(T.descuento)}` : "", `TOTAL: ${formatoPlata(T.total)}`].filter(Boolean).join("\n");
+}
+function kfArcaHtml(o, c, T, lineas, doc_) {
+    const cp = (txt) => `onclick="kfCopiar(this.dataset.t)" data-t="${escapar(txt)}"`;
+    const fila = (lab, val, txt) => `<div class="kf-copia"><span>${lab}</span><b>${escapar(val)}</b><button ${cp(txt === undefined ? val : txt)}>Copiar</button></div>`;
+    const num = (n) => String(Math.round(n * 100) / 100).replace(".", ",");
+    return `<div class="kp-panel kf-arca-panel"><div class="kf-tit">Datos para cargar en ARCA</div>
+        <div class="kp-nota" style="color:#9ae6b4">ARCA se abrió en otra pestaña. Cargá estos datos allá, emití la factura y volvé a tocar "Registrar Factura Emitida". La factura todavía NO figura como emitida en KM26.</div>
+        ${fila("Receptor", kmNombreCl(c) || "—", kmNombreCl(c))}${fila("CUIT / DNI", doc_ || "Completar en ARCA", doc_)}${c.email ? fila("Email", c.email) : ""}${c.telefono ? fila("Teléfono", c.telefono) : ""}
+        ${fila("Tipo / Condición de venta", kfTipo + " · " + kfCond, kfCond)}
+        ${lineas.map(x => fila(x.descripcion + (x.cantidad > 1 ? " x" + x.cantidad : ""), formatoPlata(x.importe), x.descripcion + (x.cantidad > 1 ? " x" + x.cantidad : ""))).join("")}
+        ${fila("Subtotal", formatoPlata(T.subtotal), num(T.subtotal))}${T.descuento ? fila("Descuento", formatoPlata(T.descuento), num(T.descuento)) : ""}${fila("TOTAL (solo número)", formatoPlata(T.total), num(T.total))}
+        <button class="kf-btn" style="margin-top:8px" ${cp(kfArcaTexto(o, c, T, lineas, doc_))}>${KMI.doc}Copiar todo como texto</button></div>`;
+}
+window.kfCopiar = async function (t) { try { await navigator.clipboard.writeText(t); window.mostrarToastExito("Copiado"); } catch (e) { prompt("Copiá el texto:", t); } };
+window.kfAbrirArca = function () {
+    const o = ordenesTrabajoCache.find(x => x.id === kfSel); if (!o) return;
+    window.open("https://www.arca.gob.ar/", "_blank", "noopener");
+    kfArca[o.id] = true; kfRender(true);
+    setTimeout(() => { const p = document.querySelector(".kf-arca-panel"); if (p) p.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 150);
+};
+window.kfCobrar = function (id) { kotSel = id; window.cambiarTab("ordenes"); };
+
+// ----- registrar / editar comprobante -----
+window.kfAbrirReg = function (fid) {
+    const o = ordenesTrabajoCache.find(x => x.id === kfSel); if (!o) return;
+    const f = fid ? facturasCache.find(x => x.id === fid) : null; kfEdit = f ? f.id : null;
+    const { c } = kfInfo(o), T = kotTotales(o);
+    const ult = facturasCache.slice().sort((a, b) => String(b.fechaEmision || "").localeCompare(String(a.fechaEmision || "")))[0];
+    const set = (id, v) => { document.getElementById(id).value = v === undefined || v === null ? "" : v; };
+    document.getElementById("kfmTitulo").textContent = f ? "Editar comprobante" : "Registrar factura emitida";
+    document.getElementById("kfmOrden").textContent = kotNum(o) + " · " + (kmNombreCl(c) || "Sin cliente");
+    document.getElementById("kfmTipo").innerHTML = KF_TIPOS.map(t => `<option>${t}</option>`).join(""); set("kfmTipo", f ? f.tipoComprobante : kfTipo);
+    set("kfmPv", f ? f.puntoVenta : (ult ? ult.puntoVenta : "")); set("kfmNro", f ? f.numeroComprobante : "");
+    set("kfmFecha", f ? f.fechaEmision : kfIso(new Date()));
+    set("kfmCuit", f ? f.cuitReceptor : (c.cuit || c.dni || ""));
+    set("kfmImporte", f ? f.importeTotal : Math.round(T.total * 100) / 100);
+    set("kfmCae", f ? f.cae : ""); set("kfmCaeVto", f ? f.caeVence : "");
+    document.getElementById("kfmPdf").value = ""; document.getElementById("kfmPdfActual").innerHTML = f && f.pdfUrl ? `PDF actual: <a href="${escapar(f.pdfUrl)}" target="_blank" rel="noopener">${escapar(f.pdfNombre || "ver")}</a> (si subís otro, lo reemplaza)` : "";
+    document.getElementById("kfmMsg").textContent = ""; document.getElementById("kfmGuardar").disabled = false;
+    kfmTipoCambio();
+    document.getElementById("modalFacturaKM").classList.add("abierto");
+};
+window.kfmTipoCambio = function () { const a = document.getElementById("kfmTipo").value === "Factura A"; document.getElementById("kfmCuitLab").textContent = a ? "CUIT del receptor (obligatorio en Factura A)" : "CUIT o DNI del receptor (si corresponde)"; };
+window.kfmGuardar = async function () {
+    const msg = document.getElementById("kfmMsg"), err = m => { msg.textContent = m; msg.style.color = "#ff8a8a"; };
+    const o = ordenesTrabajoCache.find(x => x.id === kfSel); if (!o) return;
+    const g = id => document.getElementById(id).value.trim();
+    const tipo = g("kfmTipo"), pv = parseInt(g("kfmPv"), 10), nro = parseInt(g("kfmNro"), 10), fecha = g("kfmFecha"), imp = parseFloat(String(g("kfmImporte")).replace(",", "."));
+    const cuitRaw = g("kfmCuit"), cuitD = cuitRaw.replace(/\D/g, ""), cae = g("kfmCae").replace(/\D/g, ""), caeVto = g("kfmCaeVto");
+    if (!(pv >= 1 && pv <= 99999)) return err("Punto de venta inválido (1 a 99999).");
+    if (!(nro >= 1 && nro <= 99999999)) return err("Número de comprobante inválido.");
+    if (!fecha) return err("Poné la fecha de emisión.");
+    if (!(imp > 0)) return err("El importe tiene que ser mayor a cero.");
+    if (tipo === "Factura A" && !kfValCuit(cuitD)) return err("En Factura A hace falta un CUIT válido del receptor (11 dígitos).");
+    if (cuitD && !(kfValCuit(cuitD) || (cuitD.length >= 7 && cuitD.length <= 8 && tipo !== "Factura A"))) return err("El CUIT/DNI no es válido. Revisalo (CUIT de 11 dígitos o DNI de 7-8).");
+    if (g("kfmCae") && cae.length !== 14) return err("El CAE tiene 14 dígitos.");
+    if (caeVto && fecha && caeVto < fecha) return err("El vencimiento del CAE no puede ser anterior a la emisión.");
+    if (facturasCache.some(x => x.id !== kfEdit && x.estado !== "Anulada" && x.tipoComprobante === tipo && x.puntoVenta === pv && x.numeroComprobante === nro)) return err("Ya registraste ese comprobante (" + tipo + " " + String(pv).padStart(4, "0") + "-" + String(nro).padStart(8, "0") + ").");
+    const otras = kfDe(o.id).filter(x => x.id !== kfEdit && x.estado !== "Anulada"); if (otras.length) return err("Esta orden ya tiene una factura activa. Anulala antes de registrar otra.");
+    const T = kotTotales(o);
+    if (Math.abs(imp - T.total) > 0.5 && !confirm("El importe (" + formatoPlata(imp) + ") es distinto del total de la orden (" + formatoPlata(T.total) + "). ¿Registrarlo igual?")) return;
+    const btn = document.getElementById("kfmGuardar"); btn.disabled = true; msg.textContent = "Guardando..."; msg.style.color = "#999";
+    try {
+        const prev = kfEdit ? facturasCache.find(x => x.id === kfEdit) : null;
+        let pdfUrl = prev ? prev.pdfUrl || "" : "", pdfNombre = prev ? prev.pdfNombre || "" : "", pdfPath = prev ? prev.pdfPath || "" : "";
+        const file = document.getElementById("kfmPdf").files[0];
+        if (file) {
+            if (file.size > 15 * 1024 * 1024) { btn.disabled = false; return err("El archivo pesa más de 15 MB."); }
+            msg.textContent = "Subiendo PDF...";
+            const path = `facturas/${o.id}/${Date.now()}_${file.name.replace(/[^\w.\-]/g, "_")}`, r = ref(storage, path);
+            await uploadBytes(r, file); pdfUrl = await getDownloadURL(r); pdfNombre = file.name; pdfPath = path;
+        }
+        const completa = !!(cae && caeVto && pdfUrl);
+        const { v, c } = kfInfo(o);
+        const datos = { ordenId: o.id, ordenNumero: o.numero || 0, clienteId: c.id || o.clienteId || null, vehiculoId: v.id || o.vehiculoId || null, patente: v.patente || o.patente || "", clienteNombre: kmNombreCl(c), presupuestoId: o.presupuestoId || null, tipoComprobante: tipo, condicionVenta: kfCond, puntoVenta: pv, numeroComprobante: nro, fechaEmision: fecha, cuitReceptor: cuitD ? (cuitD.length === 11 ? cuitD : cuitD) : "", importeTotal: Math.round(imp * 100) / 100, subtotalOrden: T.subtotal, descuentoOrden: T.descuento, items: kfLineas(o), cae, caeVence: caeVto, pdfUrl, pdfNombre, pdfPath, estado: completa ? "Facturada" : "Revision", origen: "manual_arca" };
+        let id = kfEdit;
+        if (prev) await updateDoc(doc(db, "facturas", prev.id), { ...datos, registro: kfLog(prev, "Datos del comprobante editados") });
+        else { const r = await addDoc(collection(db, "facturas"), { ...datos, creadoPor: kotUsuario(), registro: [{ texto: "Factura registrada manualmente (emitida en ARCA)", fecha: new Date().toISOString(), usuario: kotUsuario() }], creado: serverTimestamp() }); id = r.id; }
+        try { await updateDoc(doc(db, "ordenesTrabajo", o.id), { facturaId: id, facturaNumero: tipo + " " + kfNum(datos) }); } catch (e) { }
+        if (cuitD.length === 11 && c.id && !c.cuit) { try { await updateDoc(doc(db, "clientes", c.id), { cuit: cuitD }); } catch (e) { } }
+        document.getElementById("modalFacturaKM").classList.remove("abierto");
+        window.mostrarToastExito(completa ? "Factura registrada" : "Registrada: queda pendiente de revisión");
+    } catch (e) { btn.disabled = false; err("Error: " + e.message); }
+};
+window.kfAnular = async function (fid) {
+    const f = facturasCache.find(x => x.id === fid); if (!f) return;
+    if (!confirm("¿Anular el comprobante " + f.tipoComprobante + " " + kfNum(f) + " en KM26?\n\nOjo: esto solo lo marca como anulado acá. Si hace falta, la nota de crédito se emite en ARCA.")) return;
+    const motivo = prompt("Motivo de la anulación (obligatorio):", ""); if (!motivo || !motivo.trim()) { alert("Hace falta un motivo."); return; }
+    try {
+        await updateDoc(doc(db, "facturas", fid), { estado: "Anulada", motivoAnulacion: motivo.trim(), fechaAnulacion: new Date().toISOString(), anuladaPor: kotUsuario(), registro: kfLog(f, "Anulada: " + motivo.trim()) });
+        try { await updateDoc(doc(db, "ordenesTrabajo", f.ordenId), { facturaId: null, facturaNumero: null }); } catch (e) { }
+        window.mostrarToastExito("Comprobante anulado");
+    } catch (e) { alert("No se pudo anular: " + e.message); }
+};
+
+// ----- nueva factura (elegir orden) -----
+window.kfNueva = function () { document.getElementById("kfnBuscar").value = ""; kfnLista(""); document.getElementById("modalNuevaFactura").classList.add("abierto"); setTimeout(() => document.getElementById("kfnBuscar").focus(), 100); };
+window.kfnLista = function (q) {
+    q = (q || "").toLowerCase().trim(); const qp = q.replace(/[^a-z0-9]/g, ""), qd = q.replace(/\D/g, "");
+    const l = ordenesTrabajoCache.filter(kfFacturable).filter(o => kfEstOrden(o).cls !== "apr").filter(o => { if (!q) return true; const { v, c } = kfInfo(o); return kotNum(o).toLowerCase().includes(q) || (qd && String(o.numero) === qd) || (qp.length >= 2 && kvNormPat(v.patente || o.patente).toLowerCase().includes(qp)) || kmNombreCl(c).toLowerCase().includes(q); }).sort((a, b) => kotN(b.numero) - kotN(a.numero)).slice(0, 8);
+    document.getElementById("kfnLista").innerHTML = l.map(o => { const { v, c } = kfInfo(o); return `<div class="kv-tit-op" onclick="kfnElegir('${o.id}')"><b>${escapar(kotNum(o))}</b> ${escapar(kmNombreCl(c))} · ${escapar(v.patente || o.patente || "")}<small>${formatoPlata(kotTotales(o).total)}</small></div>`; }).join("") || `<div class="km-vacio">No hay órdenes para facturar con ese dato.</div>`;
+};
+window.kfnElegir = function (id) { document.getElementById("modalNuevaFactura").classList.remove("abierto"); kfFiltro = "todas"; kfQ = ""; const i = document.getElementById("kfBuscarIn"); if (i) i.value = ""; kfSel = id; kfRender(true); };
+
+// ----- historial de comprobantes -----
+window.kfHistAbrir = function (est) { kfHistEst = est || ""; kfHistQ = ""; document.getElementById("kfhBuscar").value = ""; document.getElementById("kfhEst").value = kfHistEst; kfHistRender(); document.getElementById("modalFacturasHist").classList.add("abierto"); };
+window.kfHistSet = function () { kfHistQ = document.getElementById("kfhBuscar").value; kfHistEst = document.getElementById("kfhEst").value; kfHistRender(); };
+function kfHistRender() {
+    const q = kfHistQ.trim().toLowerCase(), qd = q.replace(/\D/g, "");
+    const l = facturasCache.filter(f => (!kfHistEst || f.estado === kfHistEst) && (!q || kfNum(f).includes(q) || (qd.length >= 2 && kfNum(f).replace(/\D/g, "").includes(qd)) || String(f.clienteNombre || "").toLowerCase().includes(q) || String(f.patente || "").toLowerCase().replace(/[^a-z0-9]/g, "").includes(q.replace(/[^a-z0-9]/g, "")))).sort((a, b) => String(b.fechaEmision || "").localeCompare(String(a.fechaEmision || "")) || kotN(b.numeroComprobante) - kotN(a.numeroComprobante));
+    document.getElementById("kfhLista").innerHTML = l.map(f => { const e = kfEstFactura(f); return `<div class="kfh-f"><div><b>${escapar(f.tipoComprobante)} ${kfNum(f)}</b><small>${kfFmtIso(f.fechaEmision)} · OT-${String(f.ordenNumero || 0).padStart(5, "0")}</small></div><div>${escapar(f.clienteNombre || "—")}<small>${escapar(f.patente || "")}</small></div><div><b>${formatoPlata(f.importeTotal)}</b><span class="kp-badge ${e.cls === "rev" ? "pend" : e.cls}">${e.k}</span></div><div class="kfh-acc">${f.pdfUrl ? `<a class="kf-btn" href="${escapar(f.pdfUrl)}" target="_blank" rel="noopener" download>PDF</a>` : ""}<button class="kf-btn" onclick="kfHistIr('${f.ordenId}')">Ver orden</button></div></div>`; }).join("") || `<div class="km-vacio" style="padding:24px;text-align:center;">No hay comprobantes${q || kfHistEst ? " con ese filtro" : " registrados todavía"}.</div>`;
+}
+window.kfHistIr = function (ordenId) { document.getElementById("modalFacturasHist").classList.remove("abierto"); kfFiltro = "todas"; kfQ = ""; kfSel = ordenId; kfRender(true); };
+
 function renderClientes(lista) {
     try { kmClRender(); } catch (e) { console.error("KM Clientes:", e); }
 
@@ -11288,7 +11667,7 @@ window.cerrarModales = function () {
     document.getElementById("modalFichaVehiculo").classList.remove("abierto");
     document.getElementById("modalQRVehiculo").classList.remove("abierto");
     const mct = document.getElementById("modalCambiarTitular"); if (mct) mct.classList.remove("abierto");
-    ["modalNuevaOT", "modalTurnoKM", "modalAjustesAgenda", "modalPresupuestoKM"].forEach(i => { const m = document.getElementById(i); if (m) m.classList.remove("abierto"); });
+    ["modalNuevaOT", "modalTurnoKM", "modalAjustesAgenda", "modalPresupuestoKM", "modalFacturaKM", "modalNuevaFactura", "modalFacturasHist"].forEach(i => { const m = document.getElementById(i); if (m) m.classList.remove("abierto"); });
     document.getElementById("modalFirmaEntrega").classList.remove("abierto");
     document.getElementById("modalIngresarVehiculo").classList.remove("abierto");
     document.getElementById("modalVerPresupuesto").classList.remove("abierto");
@@ -11464,7 +11843,7 @@ window.alternarMasOpcionesSidebar = function () {
 
 window.cambiarTab = function (tab) {
 
-    if (tab === "clientes" || tab === "vehiculos" || tab === "ordenes" || tab === "turnos" || tab === "presupuestos") { try { kmClRender(); } catch (e) { } }
+    if (tab === "clientes" || tab === "vehiculos" || tab === "ordenes" || tab === "turnos" || tab === "presupuestos" || tab === "facturacion") { try { kmClRender(); } catch (e) { } }
 
     // La nav.tabs original (ahora oculta, vive dentro de "Más opciones") solo tiene
     // botones para clientes/vehiculos/turnos/presupuestos/caja/stock/usuarios/reportes.
