@@ -4559,6 +4559,70 @@ header{
     .header-saludo{ font-size:22px !important; }
     .header-acciones{ justify-content:flex-start; }
 }
+
+/* ====== Clientes (lista + ficha) ====== */
+#tab-clientes{ font-family:'Barlow Condensed','Arial Narrow',sans-serif; }
+.km-cl-barra{ display:flex; gap:14px; align-items:center; margin-bottom:16px; flex-wrap:wrap; }
+.km-cl-nuevo{
+    display:flex; align-items:center; gap:10px; padding:13px 26px; border-radius:12px; border:1px solid #ff5a5a; cursor:pointer; color:#fff;
+    font-family:'Barlow Condensed','Arial Narrow',sans-serif; font-size:22px; font-weight:700;
+    background:linear-gradient(180deg,#e0141f,#8d0a12); box-shadow:0 0 18px rgba(215,25,32,.45), inset 0 1px 0 rgba(255,255,255,.3); white-space:nowrap;
+}
+.km-cl-buscar{ flex:1; min-width:220px; display:flex; align-items:center; gap:12px; padding:0 16px; border-radius:12px; border:1px solid #33343a; background:#0e0f11; color:#bbb; }
+.km-cl-buscar input{ flex:1; min-width:0; background:none; border:none; outline:none; color:#fff; font-size:18px; padding:13px 0; font-family:'Barlow Condensed','Arial Narrow',sans-serif; }
+.km-cl-btn-taller{ padding:12px 18px; border-radius:12px; border:1px solid #33343a; background:linear-gradient(180deg,#2a2b30,#141517); color:#fff; font-size:18px; cursor:pointer; display:flex; gap:8px; align-items:center; font-family:'Barlow Condensed','Arial Narrow',sans-serif; white-space:nowrap; }
+.km-cl-btn-taller svg{ width:22px; height:22px; }
+.km-cl-grid{ display:grid; grid-template-columns:minmax(250px,320px) minmax(0,1fr); gap:16px; align-items:start; }
+.km-cl-lista,.km-cl-ficha{ background:linear-gradient(180deg,#17181b,#0d0e10); border:1px solid #2a2b31; border-radius:16px; padding:14px; box-shadow:0 8px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06); min-width:0; }
+.km-cl-lista-tit{ display:flex; align-items:center; gap:10px; font-size:26px; font-weight:700; color:#fff; margin:2px 4px 12px; }
+.km-cl-lista-tit svg{ color:#ddd; }
+.km-cl-item{ display:flex; align-items:center; gap:12px; padding:10px 12px; margin-bottom:8px; border-radius:12px; cursor:pointer; border:1px solid #2c2d33; background:linear-gradient(180deg,#25262b,#141517); }
+.km-cl-item.sel{ background:linear-gradient(180deg,#d9121c,#8a0a12); border-color:#ff5a5a; box-shadow:0 0 16px rgba(215,25,32,.45); }
+.km-cl-av{ width:38px; height:38px; flex-shrink:0; color:#eee; } .km-cl-av svg{ width:100%; height:100%; }
+.km-cl-item-txt{ flex:1; min-width:0; } .km-cl-item-txt .n{ font-size:21px; font-weight:700; color:#fff; line-height:1.05; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .km-cl-item-txt .t{ font-size:16px; color:#d4d4d8; }
+.km-cl-chev{ width:20px; height:20px; color:#fff; } .km-cl-chev svg{ width:100%; height:100%; }
+.km-cl-pag{ display:flex; justify-content:center; align-items:center; gap:16px; margin-top:10px; color:#ddd; font-size:18px; }
+.km-cl-pag button{ width:44px; height:38px; border-radius:10px; border:1px solid #3a3b41; background:#202125; color:#fff; font-size:22px; cursor:pointer; } .km-cl-pag button:disabled{ opacity:.35; cursor:default; }
+.km-f-cab{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+.km-f-nombre{ display:flex; align-items:center; gap:12px; font-size:34px; font-weight:700; color:#fff; min-width:0; } .km-f-nombre svg{ width:34px; height:34px; flex-shrink:0; }
+.km-f-nombre span{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .km-f-nombre em{ font-style:normal; font-size:14px; background:#1f8a4c; color:#fff; border-radius:6px; padding:2px 8px; }
+.km-f-editar{ display:flex; align-items:center; gap:8px; padding:10px 22px; border-radius:10px; border:1px solid #3a3b41; background:linear-gradient(180deg,#2c2d32,#17181b); color:#fff; font-size:19px; cursor:pointer; font-family:inherit; } .km-f-editar svg{ width:20px; height:20px; }
+.km-f-chips{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+.km-chip{ display:flex; align-items:center; gap:10px; padding:9px 16px; border-radius:10px; border:1px solid #33343a; background:#141517; color:#fff; font-size:19px; text-decoration:none; } .km-chip svg{ width:24px; height:24px; flex-shrink:0; } .km-chip.vacio{ color:#77777d; }
+.km-chip.wa{ background:#0f3d22; border-color:#1f8a4c; } .km-chip.wa svg{ color:#2ee06a; }
+.km-f-vtit{ display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:26px; font-weight:700; color:#fff; margin-bottom:10px; flex-wrap:wrap; } .km-f-vtit span{ display:flex; align-items:center; gap:10px; } .km-f-vtit svg{ width:30px; height:30px; }
+.km-f-add{ display:flex; align-items:center; gap:8px; padding:9px 20px; border-radius:10px; border:1px solid #3a3b41; background:linear-gradient(180deg,#2c2d32,#17181b); color:#fff; font-size:19px; cursor:pointer; font-family:inherit; } .km-f-add svg{ width:20px; height:20px; }
+.km-veh{ display:flex; align-items:center; gap:14px; padding:10px 14px; margin-bottom:8px; border-radius:12px; border:1px solid #2c2d33; background:linear-gradient(180deg,#1f2024,#121316); cursor:pointer; flex-wrap:wrap; }
+.km-veh.sel{ border-color:#ff4545; background:linear-gradient(180deg,#5a0c11,#1a0a0c); box-shadow:0 0 16px rgba(215,25,32,.4); }
+.km-veh-ico{ width:46px; height:46px; color:#cfcfd4; flex-shrink:0; } .km-veh-ico svg{ width:100%; height:100%; }
+.km-veh-nom{ min-width:130px; flex:1; } .km-veh-nom .m{ font-size:24px; font-weight:700; color:#fff; line-height:1.05; }
+.km-veh-nom .pat{ display:inline-block; margin-top:3px; background:#fff; color:#111; font-weight:700; font-size:18px; padding:1px 10px; border-radius:4px; letter-spacing:1px; }
+.km-veh-dato{ display:flex; flex-direction:column; line-height:1.1; } .km-veh-dato span{ font-size:13px; color:#aaa; } .km-veh-dato b{ font-size:19px; color:#fff; font-weight:600; }
+.km-veh-estado{ font-size:15px; color:#fff; padding:4px 10px; border-radius:8px; white-space:nowrap; }
+.km-veh-abrir{ width:34px; height:34px; border-radius:8px; border:none; background:rgba(255,255,255,.08); color:#fff; cursor:pointer; padding:7px; margin-left:auto; } .km-veh-abrir svg{ width:100%; height:100%; }
+.km-tabs{ display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 10px; }
+.km-tabs button{ display:flex; align-items:center; gap:8px; padding:10px 18px; border-radius:10px; border:1px solid #3a3b41; background:linear-gradient(180deg,#2a2b30,#141517); color:#fff; font-size:19px; cursor:pointer; font-family:inherit; } .km-tabs button svg{ width:22px; height:22px; }
+.km-tabs button.act{ background:linear-gradient(180deg,#e0141f,#8d0a12); border-color:#ff5a5a; box-shadow:0 0 14px rgba(215,25,32,.45); }
+.km-tab-cont{ border:1px solid #2a2b31; border-radius:12px; background:#0f1012; padding:6px 10px; min-height:90px; }
+.km-hist{ max-height:300px; overflow:auto; }
+.km-hist-h,.km-hist-f{ display:grid; grid-template-columns:30px 110px minmax(0,1fr) 78px 104px 34px; gap:10px; align-items:center; padding:8px 4px; }
+.km-hist-h{ font-size:18px; font-weight:700; color:#fff; border-bottom:1px solid #2a2b31; } .km-hist-f{ font-size:18px; color:#e8e8ea; border-bottom:1px solid #1d1e22; }
+.km-hist-f .ok svg{ width:24px; height:24px; } .km-hist-f .m{ font-weight:700; color:#fff; text-align:right; } .km-hist-h span:nth-child(5){ text-align:right; }
+.km-hist-f button{ background:none; border:none; color:#cfcfd4; cursor:pointer; width:28px; height:28px; padding:0; } .km-hist-f button svg{ width:100%; height:100%; }
+.km-serv{ padding:12px 6px; } .km-serv-estado{ font-size:26px; font-weight:700; margin-bottom:8px; } .km-serv-datos{ display:flex; gap:28px; flex-wrap:wrap; margin-bottom:12px; } .km-serv-datos span{ display:block; font-size:14px; color:#aaa; } .km-serv-datos b{ font-size:22px; color:#fff; }
+.km-docs{ padding:4px 0; } .km-doc-f{ display:flex; align-items:center; gap:12px; padding:9px 4px; border-bottom:1px solid #1d1e22; font-size:19px; color:#fff; } .km-doc-f .e{ color:#bbb; font-size:16px; flex:1; }
+.km-btn-sec{ padding:8px 16px; border-radius:10px; border:1px solid #3a3b41; background:linear-gradient(180deg,#2a2b30,#141517); color:#fff; font-size:17px; cursor:pointer; font-family:inherit; }
+.km-btn-rojo{ padding:11px 20px; border-radius:10px; border:1px solid #ff5a5a; background:linear-gradient(180deg,#e0141f,#8d0a12); color:#fff; font-size:19px; cursor:pointer; font-family:inherit; }
+.km-qr{ display:flex; gap:20px; align-items:center; padding:12px 6px; flex-wrap:wrap; } #kmQrBox{ background:#fff; padding:8px; border-radius:8px; min-width:166px; min-height:166px; } .km-qr-txt{ flex:1; min-width:200px; color:#ddd; font-size:18px; } .km-qr-txt p{ margin-bottom:12px; }
+.km-wa-lista{ display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:8px; padding:8px 2px; }
+.km-btn-wa{ display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:10px; border:1px solid #1f8a4c; background:#0f3d22; color:#fff; font-size:18px; cursor:pointer; font-family:inherit; } .km-btn-wa svg{ width:22px; height:22px; color:#2ee06a; }
+.km-cl-acciones{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-top:16px; }
+.km-cl-acciones button{ display:flex; align-items:center; justify-content:center; gap:10px; padding:15px 12px; border-radius:12px; border:1px solid #33343a; background:linear-gradient(180deg,#2a2b30,#141517); color:#fff; font-size:21px; font-weight:600; cursor:pointer; font-family:inherit; box-shadow:inset 0 1px 0 rgba(255,255,255,.1); }
+.km-cl-acciones button svg{ width:26px; height:26px; } .km-cl-acciones button.verde{ background:linear-gradient(180deg,#1fbf4f,#0e7a2e); border-color:#3be774; } .km-cl-acciones button.verde svg{ color:#fff; }
+@media (max-width:900px){ .km-cl-grid{ grid-template-columns:minmax(0,1fr); } .km-hist-h,.km-hist-f{ grid-template-columns:26px 78px minmax(0,1fr) 90px; } .km-hist-h span:nth-child(4),.km-hist-f span:nth-child(4),.km-hist-h span:nth-child(6),.km-hist-f button{ display:none; } .km-f-nombre{ font-size:26px; } }
+@media (max-width:520px){ .km-cl-nuevo{ width:100%; justify-content:center; } .km-veh-dato b{ font-size:17px; } }
+
+.km-cl-titulo{ font-size:38px; font-weight:700; color:#fff; line-height:1; margin:0 0 14px; } .km-cl-titulo small{ display:block; font-size:17px; font-weight:400; color:#cfcfd4; margin-top:4px; }
 </style>
 </head>
 
@@ -5046,6 +5110,28 @@ header{
 
     <section class="seccion" id="tab-clientes">
 
+    <div id="kmClVista">
+        <div class="km-cl-titulo">Clientes<small>Gestión de clientes y sus vehículos</small></div>
+        <div class="km-cl-barra">
+            <button class="km-cl-nuevo" onclick="abrirModalCliente()"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nuevo cliente</button>
+            <div class="km-cl-buscar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="text" id="kmClBuscar" placeholder="Buscar por nombre, DNI, teléfono o patente..." oninput="kmClBuscarCambio(this.value)" autocomplete="off"></div>
+            <button class="km-cl-btn-taller" onclick="kmClVer('taller')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 01-2-2v-1.4a2 2 0 01.4-1.2L5.5 9a2 2 0 011.6-.8h9.8a2 2 0 011.6.8l2.1 3.4a2 2 0 01.4 1.2V15a2 2 0 01-2 2"/></svg>En taller (<span id="kmClTallerN">0</span>)</button>
+        </div>
+        <div class="km-cl-grid">
+            <aside class="km-cl-lista">
+                <div class="km-cl-lista-tit"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18 14.3c2.2.7 3.5 2.6 3.5 5.7"/></svg>Clientes (<span id="kmClTotal">0</span>)</div>
+                <div id="kmClItems"></div>
+                <div class="km-cl-pag" id="kmClPag"></div>
+            </aside>
+            <section class="km-cl-ficha" id="kmClFicha"></section>
+        </div>
+        <div class="km-cl-acciones" id="kmClAcciones"></div>
+    </div>
+
+    <div id="kmClVistaTaller" style="display:none;">
+        <button class="km-cl-btn-taller" style="margin-bottom:14px;" onclick="kmClVer('clientes')">‹ Volver a Clientes</button>
+
+
         <div class="fila-titulo">
             <h2>Clientes / Vehículos</h2>
         </div>
@@ -5081,6 +5167,7 @@ header{
 
         <div class="fila-titulo" style="margin-top:8px;"><h2 style="font-size:15px;color:#999;text-transform:uppercase;letter-spacing:.5px;">Todos los clientes</h2></div>
         <div id="tablaClientes"></div>
+    </div>
     </section>
 
     <section class="seccion" id="tab-presupuestos">
@@ -6741,22 +6828,24 @@ header{
 
         <input type="hidden" id="cId">
 
-        <label>Nombre</label>
-        <input type="text" id="cNombre" placeholder="Juan">
-
-        <label>Apellido</label>
-        <input type="text" id="cApellido" placeholder="Pérez">
+        <label>Nombre y apellido</label>
+        <input type="text" id="cNombre" placeholder="Juan Pérez" autocomplete="off">
+        <input type="hidden" id="cApellido">
 
         <label>Teléfono</label>
         <input type="tel" id="cTelefono" placeholder="11 5555-1234">
 
+        <label>DNI (opcional)</label>
+        <input type="text" id="cDni" inputmode="numeric" placeholder="23.456.789">
+
         <label>Email (opcional)</label>
         <input type="email" id="cEmail" placeholder="juan@mail.com">
 
-        <label>Fecha de nacimiento (opcional)</label>
-        <input type="date" id="cCumpleanos">
-
-        <div style="background:#161616;border-radius:10px;padding:12px 14px;margin-top:14px;">
+        <details style="margin-top:12px;">
+            <summary style="cursor:pointer;color:#999;font-size:13px;">Más datos (cumpleaños, cuenta corriente)</summary>
+            <label>Fecha de nacimiento (opcional)</label>
+            <input type="date" id="cCumpleanos">
+            <div style="background:#161616;border-radius:10px;padding:12px 14px;margin-top:14px;">
             <label style="display:flex;align-items:center;gap:8px;margin:0;">
                 <input type="checkbox" id="cCuentaCorriente" style="width:auto;" onchange="document.getElementById('cLimiteCreditoWrap').style.display = this.checked ? 'block' : 'none';">
                 💳 Tiene cuenta corriente habilitada
@@ -6766,6 +6855,7 @@ header{
                 <input type="number" id="cLimiteCredito" placeholder="Sin límite">
             </div>
         </div>
+        </details>
 
         <div class="modal-botones">
             <button class="btn-cancelar" onclick="volverAIngresoTrasCrearCliente = false; cerrarModales();">Cancelar</button>
@@ -8305,7 +8395,259 @@ function renderVistosRecientemente() {
 
 }
 
+// ====== KM26 · Módulo Clientes (lista + ficha + vehículos + historial) ======
+window.kmClSel = null;
+let kmVehSel = null, kmClTab = "historial", kmClPagina = 1, kmClFiltro = "";
+const KM_CL_POR_PAG = 7;
+let kmClTimer = null;
+
+const KMI = {
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',
+    chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>',
+    car: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 01-2-2v-1.4a2 2 0 01.4-1.2L5.5 9a2 2 0 011.6-.8h9.8a2 2 0 011.6.8l2.1 3.4a2 2 0 01.4 1.2V15a2 2 0 01-2 2"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>',
+    wa: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15l-1.3 5 5.1-1.3A10 10 0 1012 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.300 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.2 1.400z"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+    id: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.500 1.700-2 3-2s2.500.5 3 2M14 10h4M14 14h4"/></svg>',
+    edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.100 2.100 0 013 3L7 19l-4 1 1-4z"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+    qr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4"/></svg>',
+    list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+    cash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.600"/></svg>',
+    ok: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#22c55e"/><path d="M7.500 12.500l3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+
+function kmNombreCl(c) { return ((c.nombre || "") + " " + (c.apellido || "")).trim(); }
+function kmPuedeGestionar() { return rolActual === "admin" || rolActual === "recepcion"; }
+
+function kmClFiltrados() {
+    const q = kmClFiltro.trim().toLowerCase();
+    const lista = clientesCache.slice().sort((a, b) => kmNombreCl(a).localeCompare(kmNombreCl(b), "es"));
+    if (!q) return lista;
+    const dig = q.replace(/\D/g, "");
+    const qp = q.replace(/\s/g, "");
+    return lista.filter(c => {
+        if (kmNombreCl(c).toLowerCase().includes(q)) return true;
+        if (dig.length >= 3 && String(c.telefono || "").replace(/\D/g, "").includes(dig)) return true;
+        if (dig.length >= 3 && String(c.dni || "").replace(/\D/g, "").includes(dig)) return true;
+        return vehiculosCache.some(v => v.clienteId === c.id && (
+            String(v.patente || "").toLowerCase().replace(/\s/g, "").includes(qp) ||
+            String(v.marca || "").toLowerCase().includes(q) || String(v.modelo || "").toLowerCase().includes(q)));
+    });
+}
+
+window.kmClVer = function (vista) {
+    const a = document.getElementById("kmClVista"), b = document.getElementById("kmClVistaTaller");
+    if (!a || !b) return;
+    a.style.display = vista === "taller" ? "none" : "block";
+    b.style.display = vista === "taller" ? "block" : "none";
+    if (vista !== "taller") kmClRender();
+};
+
+window.kmClBuscarCambio = function (v) {
+    kmClFiltro = v || "";
+    kmClPagina = 1;
+    const l = kmClFiltrados();
+    if (l.length && !l.some(c => c.id === window.kmClSel)) { window.kmClSel = l[0].id; kmVehSel = null; }
+    // si se buscó por patente y coincide un vehículo, lo dejamos elegido
+    const qp = kmClFiltro.toLowerCase().replace(/\s/g, "");
+    if (qp.length >= 3) {
+        const vv = vehiculosCache.find(x => String(x.patente || "").toLowerCase().replace(/\s/g, "") === qp);
+        if (vv && vv.clienteId) { window.kmClSel = vv.clienteId; kmVehSel = vv.id; }
+    }
+    kmClRender(true);
+};
+
+window.kmClElegir = function (id) { window.kmClSel = id; kmVehSel = null; kmClTab = "historial"; kmClRender(true); };
+window.kmClPag = function (d) { kmClPagina += d; kmClRender(true); };
+window.kmClVeh = function (id) { kmVehSel = id; kmClRender(true); };
+window.kmClTabSet = function (t) { kmClTab = t; kmClRender(true); };
+
+function kmClRender(ahora) {
+    if (ahora) { clearTimeout(kmClTimer); return kmClRenderAhora(); }
+    clearTimeout(kmClTimer);
+    kmClTimer = setTimeout(kmClRenderAhora, 60);
+}
+
+function kmClRenderAhora() {
+    const elItems = document.getElementById("kmClItems");
+    if (!elItems) return;
+
+    const nTaller = vehiculosCache.filter(v => v.estadoTaller && CONFIG_ESTADO_TALLER[v.estadoTaller]).length;
+    const eT = document.getElementById("kmClTallerN"); if (eT) eT.textContent = nTaller;
+
+    const lista = kmClFiltrados();
+    document.getElementById("kmClTotal").textContent = lista.length === clientesCache.length ? clientesCache.length : lista.length + " de " + clientesCache.length;
+
+    if (!window.kmClSel || !clientesCache.some(c => c.id === window.kmClSel)) {
+        window.kmClSel = lista.length ? lista[0].id : null; kmVehSel = null;
+    }
+    const paginas = Math.max(1, Math.ceil(lista.length / KM_CL_POR_PAG));
+    // si el seleccionado está en otra página y no se está paginando a mano, llevamos la página ahí
+    if (kmClPagina > paginas) kmClPagina = paginas;
+    if (kmClPagina < 1) kmClPagina = 1;
+    const pagina = lista.slice((kmClPagina - 1) * KM_CL_POR_PAG, kmClPagina * KM_CL_POR_PAG);
+
+    elItems.innerHTML = pagina.length ? pagina.map(c => `
+        <div class="km-cl-item ${c.id === window.kmClSel ? "sel" : ""}" onclick="kmClElegir('${c.id}')">
+            <span class="km-cl-av">${KMI.user}</span>
+            <div class="km-cl-item-txt"><div class="n">${escapar(kmNombreCl(c) || "Sin nombre")}</div><div class="t">${escapar(c.telefono || "Sin teléfono")}</div></div>
+            <span class="km-cl-chev">${KMI.chev}</span>
+        </div>`).join("") : `<div class="km-vacio">No se encontraron clientes.</div>`;
+
+    document.getElementById("kmClPag").innerHTML = paginas > 1 ? `
+        <button onclick="kmClPag(-1)" ${kmClPagina <= 1 ? "disabled" : ""}>‹</button>
+        <span>${kmClPagina} / ${paginas}</span>
+        <button onclick="kmClPag(1)" ${kmClPagina >= paginas ? "disabled" : ""}>›</button>` : "";
+
+    kmClRenderFicha();
+    kmClRenderAcciones();
+}
+
+function kmFechaCorta(d) {
+    if (!d) return "—";
+    return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear();
+}
+
+function kmClRenderFicha() {
+    const el = document.getElementById("kmClFicha");
+    const c = clientesCache.find(x => x.id === window.kmClSel);
+    if (!c) { el.innerHTML = `<div class="km-vacio" style="padding:40px 10px;text-align:center;">Elegí un cliente de la lista o creá uno nuevo con "Nuevo cliente".</div>`; return; }
+
+    const puede = kmPuedeGestionar();
+    const tel = String(c.telefono || "").replace(/\D/g, "");
+    const vehs = vehiculosCache.filter(v => v.clienteId === c.id);
+    if (!kmVehSel || !vehs.some(v => v.id === kmVehSel)) kmVehSel = vehs.length ? vehs[0].id : null;
+
+    let h = `<div class="km-f-cab">
+        <div class="km-f-nombre">${KMI.user}<span>${escapar(kmNombreCl(c))}</span>${c.cuentaCorriente ? '<em>Cta. cte.</em>' : ""}</div>
+        ${puede ? `<button class="km-f-editar" onclick="editarCliente('${c.id}')">${KMI.edit}Editar</button>` : ""}
+    </div>
+    <div class="km-f-chips">
+        ${tel && puede ? `<a class="km-chip wa" href="https://wa.me/549${tel}" target="_blank" rel="noopener">${KMI.wa}${escapar(c.telefono)}</a>` : `<span class="km-chip">${KMI.wa}${escapar(c.telefono || "Sin teléfono")}</span>`}
+        <span class="km-chip ${c.email ? "" : "vacio"}">${KMI.mail}${escapar(c.email || "Sin email")}</span>
+        <span class="km-chip ${c.dni ? "" : "vacio"}">${KMI.id}${c.dni ? "DNI " + escapar(c.dni) : "Sin DNI"}</span>
+    </div>
+    <div class="km-f-vtit"><span>${KMI.car}Vehículos (${vehs.length})</span>
+        ${puede ? `<button class="km-f-add" onclick="abrirFicha('${c.id}', '${escaparComillas(kmNombreCl(c))}')">${KMI.plus}Agregar vehículo</button>` : ""}
+    </div>`;
+
+    if (!vehs.length) h += `<div class="km-vacio">Este cliente todavía no tiene vehículos cargados.</div>`;
+    h += vehs.map(v => {
+        const cfg = v.estadoTaller ? CONFIG_ESTADO_TALLER[v.estadoTaller] : null;
+        return `<div class="km-veh ${v.id === kmVehSel ? "sel" : ""}" onclick="kmClVeh('${v.id}')">
+            <span class="km-veh-ico">${KMI.car}</span>
+            <div class="km-veh-nom"><div class="m">${escapar(((v.marca || "") + " " + (v.modelo || "")).trim() || "Vehículo")}</div><div class="pat">${escapar(v.patente || "")}</div></div>
+            <div class="km-veh-dato"><span>Año</span><b>${escapar(v.anio || "—")}</b></div>
+            ${v.motor ? `<div class="km-veh-dato"><span>Motor</span><b>${escapar(v.motor)}</b></div>` : ""}
+            <div class="km-veh-dato"><span>Km</span><b>${v.kilometraje ? Number(v.kilometraje).toLocaleString("es-AR") : "—"}</b></div>
+            ${cfg ? `<span class="km-veh-estado" style="background:${cfg.color};">${escapar(v.estadoTaller)}</span>` : ""}
+            <button class="km-veh-abrir" title="Abrir ficha completa" onclick="event.stopPropagation(); abrirFichaVehiculo('${v.id}')">${KMI.chev}</button>
+        </div>`;
+    }).join("");
+
+    const tabs = [["historial", "Historial", KMI.list], ["service", "Próximo servicio", KMI.cal], ["docs", "Documentos", KMI.doc], ["qr", "QR", KMI.qr], ["wa", "WhatsApp", KMI.wa]];
+    if (vehs.length) {
+        h += `<div class="km-tabs">${tabs.map(t => `<button class="${kmClTab === t[0] ? "act" : ""}" onclick="kmClTabSet('${t[0]}')">${t[2]}${t[1]}</button>`).join("")}</div>
+        <div class="km-tab-cont" id="kmTabCont">${kmClContenidoTab()}</div>`;
+    }
+    el.innerHTML = h;
+    if (vehs.length && kmClTab === "qr") kmClPintarQR();
+}
+
+function kmClContenidoTab() {
+    const v = vehiculosCache.find(x => x.id === kmVehSel);
+    if (!v) return "";
+    if (kmClTab === "historial") {
+        const filas = historialCache.filter(x => x.vehiculoId === v.id)
+            .sort((a, b) => ((toDateSegura(b.fecha) || 0) - (toDateSegura(a.fecha) || 0))).slice(0, 40);
+        if (!filas.length) return `<div class="km-vacio">Todavía no hay trabajos registrados para este vehículo.</div>`;
+        return `<div class="km-hist"><div class="km-hist-h"><span></span><span>Fecha</span><span>Trabajo realizado</span><span>Km</span><span>Importe</span><span></span></div>` +
+            filas.map(x => `<div class="km-hist-f"><span class="ok">${KMI.ok}</span><span>${kmFechaCorta(toDateSegura(x.fecha))}</span><span class="d">${escapar(x.descripcion || "")}</span><span>${x.kilometraje || x.km ? Number(x.kilometraje || x.km).toLocaleString("es-AR") : "—"}</span><span class="m">${x.costo ? formatoPlata(x.costo) : "—"}</span><button title="Abrir ficha del vehículo" onclick="abrirFichaVehiculo('${v.id}')">${KMI.doc}</button></div>`).join("") + `</div>`;
+    }
+    if (kmClTab === "service") {
+        const info = estadoService(v.proximoServiceFecha, v.proximoServiceKm, v.kilometraje);
+        const f = /^\d{4}-\d{2}-\d{2}$/.test(v.proximoServiceFecha || "") ? v.proximoServiceFecha.split("-").reverse().join("/") : "—";
+        return `<div class="km-serv"><div class="km-serv-estado" style="color:${info ? info.color : "#999"}">${info ? escapar(info.texto) : "Sin cargar"}</div>
+            <div class="km-serv-datos"><div><span>Fecha</span><b>${f}</b></div><div><span>Kilometraje</span><b>${v.proximoServiceKm ? Number(v.proximoServiceKm).toLocaleString("es-AR") : "—"}</b></div><div><span>Km actual</span><b>${v.kilometraje ? Number(v.kilometraje).toLocaleString("es-AR") : "—"}</b></div></div>
+            <button class="km-btn-sec" onclick="abrirFichaVehiculo('${v.id}')">Cargar / cambiar próximo servicio</button></div>`;
+    }
+    if (kmClTab === "docs") {
+        const pres = presupuestosCache.filter(p => p.vehiculoId === v.id);
+        const ords = ordenesTrabajoCache.filter(o => o.vehiculoId === v.id);
+        if (!pres.length && !ords.length) return `<div class="km-vacio">No hay presupuestos ni órdenes de este vehículo.</div>`;
+        return `<div class="km-docs">` +
+            ords.map(o => `<div class="km-doc-f"><span>Orden de trabajo ${o.numero ? "#" + o.numero : ""}</span><span class="e">${escapar(o.estado || "")}</span><button class="km-btn-sec" onclick="verOrdenTrabajo('${o.id}')">Ver</button></div>`).join("") +
+            pres.map(p => `<div class="km-doc-f"><span>Presupuesto ${p.numero ? "#" + p.numero : ""}</span><span class="e">${escapar(p.estado || "")}${p.total ? " · " + formatoPlata(p.total) : ""}</span><button class="km-btn-sec" onclick="verPresupuesto('${p.id}')">Ver</button></div>`).join("") + `</div>`;
+    }
+    if (kmClTab === "qr") {
+        return `<div class="km-qr"><div id="kmQrBox"></div><div class="km-qr-txt"><p>QR único de este vehículo. Al escanearlo, el cliente ve sus reparaciones y fechas, <b>sin costos</b>.</p>
+            <button class="km-btn-rojo" onclick="kmClAbrirQR()">Ver etiqueta de 38 mm y descargar</button></div></div>`;
+    }
+    if (kmClTab === "wa") {
+        const nombres = { confirmacionTurno: "Confirmar turno", turno: "Recordar turno", presupuesto: "Enviar presupuesto", presupuestoAprobado: "Presupuesto aprobado", vehiculoListo: "Vehículo listo", saldoPendiente: "Saldo pendiente", service: "Aviso de service" };
+        return `<div class="km-wa-lista">` + Object.keys(MENSAJES_WHATSAPP_VEHICULO).map(k => `<button class="km-btn-wa" onclick="kmClWA('${k}')">${KMI.wa}${nombres[k] || k}</button>`).join("") + `</div>`;
+    }
+    return "";
+}
+
+function kmClPintarQR() {
+    const box = document.getElementById("kmQrBox");
+    if (!box || !kmVehSel || typeof QRCode === "undefined") return;
+    box.innerHTML = "";
+    const url = `${window.location.origin}${window.location.pathname.replace(/[^/]*$/, "")}historial-publico.html?id=${kmVehSel}`;
+    try { new QRCode(box, { text: url, width: 150, height: 150 }); } catch (e) { }
+}
+
+window.kmClAbrirQR = function () {
+    const v = vehiculosCache.find(x => x.id === kmVehSel); if (!v) return;
+    const f = document.getElementById("fvId"); f.value = v.id; f.dataset.patente = v.patente || "";
+    window.mostrarQRVehiculo();
+};
+window.kmClWA = function (tipo) { fichaVehiculoActual = kmVehSel; window.enviarWhatsAppVehiculo(tipo); };
+
+function kmClRenderAcciones() {
+    const el = document.getElementById("kmClAcciones");
+    const puede = kmPuedeGestionar();
+    const c = clientesCache.find(x => x.id === window.kmClSel);
+    el.innerHTML = `
+        <button onclick="kmAccion('orden')">${KMI.plus}Nueva orden</button>
+        <button onclick="kmAccion('turno')">${KMI.cal}Agendar turno</button>
+        ${puede ? `<button onclick="kmAccion('presu')">${KMI.doc}Nuevo presupuesto</button>
+        <button onclick="kmAccion('cobro')">${KMI.cash}Cobrar</button>
+        <button class="verde" onclick="kmAccion('wa')">${KMI.wa}Enviar por WhatsApp</button>` : ""}`;
+    el.style.display = c ? "grid" : "none";
+}
+
+window.kmAccion = function (tipo) {
+    const c = clientesCache.find(x => x.id === window.kmClSel); if (!c) return;
+    const vid = kmVehSel || "";
+    const setv = (idSel, fn) => { const s = document.getElementById(idSel); if (s) { if (fn) fn(); } };
+    if (tipo === "orden") {
+        if (!vid) { alert("Primero elegí un vehículo del cliente (o agregá uno)."); return; }
+        window.abrirModalOrdenTrabajo(vid);
+    } else if (tipo === "turno") {
+        window.abrirModalTurno();
+        document.getElementById("tCliente").value = c.id; window.actualizarVehiculosTurno();
+        if (vid) document.getElementById("tVehiculo").value = vid;
+    } else if (tipo === "presu") {
+        window.abrirModalPresupuesto();
+        document.getElementById("presuCliente").value = c.id; window.actualizarVehiculosPresupuesto();
+        if (vid) document.getElementById("presuVehiculo").value = vid;
+    } else if (tipo === "cobro") {
+        window.abrirModalCuenta(); window.seleccionarClienteCuenta(c.id);
+        const sv = document.getElementById("cuentaVehiculo"); if (sv && vid) sv.value = vid;
+    } else if (tipo === "wa") {
+        const tel = String(c.telefono || "").replace(/\D/g, "");
+        if (!tel) { alert("Este cliente no tiene teléfono cargado."); return; }
+        const neg = (typeof configuracionActual !== "undefined" && configuracionActual.nombreNegocio) || "KM26 Performance";
+        window.open(`https://wa.me/549${tel}?text=${encodeURIComponent("Hola " + (c.nombre || "") + "! Te escribimos de " + neg + ".")}`, "_blank");
+    }
+};
+
 function renderClientes(lista) {
+    try { kmClRender(); } catch (e) { console.error("KM Clientes:", e); }
 
     const el = document.getElementById("tablaClientes");
 
@@ -8716,6 +9058,7 @@ window.ejecutarBusquedaGlobal = function (texto) {
     if (!texto) return;
 
     cambiarTab("clientes");
+    try { kmClVer("clientes"); document.getElementById("kmClBuscar").value = texto; kmClBuscarCambio(texto); } catch (e) { }
 
     document.getElementById("dashBuscador").value = texto;
     document.getElementById("buscadorClientesVeh").value = texto;
@@ -8996,7 +9339,9 @@ window.abrirModalCliente = function () {
     document.getElementById("modalClienteTitulo").textContent = "Nuevo cliente";
     document.getElementById("cId").value = "";
     document.getElementById("cNombre").value = "";
+    document.getElementById("cNombre").dataset.orig = "";
     document.getElementById("cApellido").value = "";
+    document.getElementById("cDni").value = "";
     document.getElementById("cTelefono").value = "";
     document.getElementById("cEmail").value = "";
     document.getElementById("cCumpleanos").value = "";
@@ -9016,8 +9361,13 @@ window.editarCliente = function (id) {
 
     editandoId = id;
     document.getElementById("modalClienteTitulo").textContent = "Editar cliente";
-    document.getElementById("cNombre").value = c.nombre || "";
+    const combinado = ((c.nombre || "") + " " + (c.apellido || "")).trim();
+    document.getElementById("cNombre").value = combinado;
+    document.getElementById("cNombre").dataset.orig = combinado;
+    document.getElementById("cNombre").dataset.n = c.nombre || "";
+    document.getElementById("cNombre").dataset.a = c.apellido || "";
     document.getElementById("cApellido").value = c.apellido || "";
+    document.getElementById("cDni").value = c.dni || "";
     document.getElementById("cTelefono").value = c.telefono || "";
     document.getElementById("cEmail").value = c.email || "";
     document.getElementById("cCumpleanos").value = c.cumpleanos || "";
@@ -9076,8 +9426,16 @@ window.cerrarModales = function () {
 
 window.guardarCliente = function (boton) {
 
-    const nombre = document.getElementById("cNombre").value.trim();
-    const apellido = document.getElementById("cApellido").value.trim();
+    const inNombre = document.getElementById("cNombre");
+    const completo = inNombre.value.trim().replace(/\s+/g, " ");
+    let nombre, apellido;
+    if (editandoId && completo && completo === (inNombre.dataset.orig || "")) {
+        nombre = inNombre.dataset.n || ""; apellido = inNombre.dataset.a || "";
+    } else {
+        const partes = completo.split(" ").filter(Boolean);
+        apellido = partes.length > 1 ? partes.pop() : "";
+        nombre = partes.join(" ");
+    }
     const telefono = document.getElementById("cTelefono").value.trim();
     const email = document.getElementById("cEmail").value.trim();
     const cumpleanos = document.getElementById("cCumpleanos").value;
@@ -9086,7 +9444,12 @@ window.guardarCliente = function (boton) {
     const estado = document.getElementById("mensajeEstado");
 
     if (!nombre || !apellido) {
-        estado.textContent = "Nombre y apellido son obligatorios.";
+        estado.textContent = "Escribí nombre y apellido (por ejemplo: Juan Pérez).";
+        estado.style.color = "#ff6b6b";
+        return;
+    }
+    if (!telefono) {
+        estado.textContent = "El teléfono es obligatorio.";
         estado.style.color = "#ff6b6b";
         return;
     }
@@ -9108,13 +9471,15 @@ async function ejecutarGuardarCliente(nombre, apellido, telefono, email, cumplea
         if (editandoId) {
 
             await updateDoc(doc(db, "clientes", editandoId), {
-                nombre, apellido, telefono, email, cumpleanos, cuentaCorriente, limiteCredito
+                nombre, apellido, telefono, email, cumpleanos, cuentaCorriente, limiteCredito,
+                dni: (document.getElementById("cDni").value || "").trim()
             });
 
         } else {
 
             const refNuevo = await addDoc(collection(db, "clientes"), {
                 nombre, apellido, telefono, email, cumpleanos, cuentaCorriente, limiteCredito,
+                dni: (document.getElementById("cDni").value || "").trim(),
                 creado: serverTimestamp()
             });
             idClienteNuevo = refNuevo.id;
@@ -9122,6 +9487,7 @@ async function ejecutarGuardarCliente(nombre, apellido, telefono, email, cumplea
         }
 
         estado.textContent = "¡Listo!";
+        window.kmClSel = idClienteNuevo;
         window.mostrarToastExito("Cliente guardado");
         estado.style.color = "#5fd98a";
 
@@ -9221,6 +9587,8 @@ window.alternarMasOpcionesSidebar = function () {
 };
 
 window.cambiarTab = function (tab) {
+
+    if (tab === "clientes") { try { kmClRender(); } catch (e) { } }
 
     // La nav.tabs original (ahora oculta, vive dentro de "Más opciones") solo tiene
     // botones para clientes/vehiculos/turnos/presupuestos/caja/stock/usuarios/reportes.
@@ -9692,6 +10060,7 @@ function renderDashboard() {
 
 window.kmIrTaller = function (key) {
     window.cambiarTab("clientes");
+    try { kmClVer("taller"); } catch (e) { }
     if (typeof window.filtrarPorEstadoTaller === "function") window.filtrarPorEstadoTaller(key);
 };
 
@@ -10085,6 +10454,7 @@ function escucharVehiculos() {
     onSnapshot(q, (snapshot) => {
 
         vehiculosCache = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        try { kmClRender(); } catch (e) { }
 
         // Mismo criterio que el dashboard (punto 16): la lista de clientes y
         // el tablero del taller son pesados de redibujar, así que si llegan
@@ -12679,6 +13049,7 @@ function escucharHistorial() {
     onSnapshot(q, (snapshot) => {
 
         historialCache = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        try { kmClRender(); } catch (e) { }
 
         // Si hay una ficha abierta, se refresca sola
         if (fichaClienteActual) {
