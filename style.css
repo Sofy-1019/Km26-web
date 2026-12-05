@@ -1528,3 +1528,17 @@ RESPONSIVE
     }
 
 }
+
+/* ====== Reserva de turnos (agenda única con el panel) ====== */
+.ktw{ display:flex; flex-direction:column; gap:14px; padding:6px; position:relative; }
+.ktw h3{ margin:0; font-size:22px; color:#fff; }
+.ktw label,.ktw-lbl{ display:flex; flex-direction:column; gap:6px; font-size:16px; font-weight:600; color:#fff; }
+.ktw input,.ktw select,.ktw textarea{ background:#0c0c0c; border:1px solid #3a3a3a; color:#fff; padding:13px 14px; border-radius:12px; font-size:16px; font-family:inherit; width:100%; box-sizing:border-box; }
+.ktw input:focus,.ktw select:focus,.ktw textarea:focus{ outline:2px solid #d71920; border-color:#d71920; }
+.ktw-fila{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.ktw-horas{ display:flex; flex-wrap:wrap; gap:8px; } .ktw-nota{ color:#c9c9c9; font-size:15px; }
+.ktw-hora{ background:#0c0c0c; border:1px solid #4a4a4a; color:#fff; padding:11px 16px; border-radius:50px; font-size:16px; font-weight:700; cursor:pointer; font-family:inherit; }
+.ktw-hora:hover{ border-color:#d71920; } .ktw-hora.sel{ background:#d71920; border-color:#d71920; }
+.ktw-enviar{ background:#d71920; border:none; color:#fff; justify-content:center; cursor:pointer; font-family:inherit; } .ktw-enviar:hover{ background:#b3141a; color:#fff; } .ktw-enviar:disabled{ opacity:.5; cursor:not-allowed; transform:none; box-shadow:none; }
+#ktwMsg{ margin:0; font-size:16px; color:#e4e4e8; } #ktwMsg.ok{ color:#2fdb6e; font-weight:700; } #ktwMsg.err{ color:#ff8a8a; }
+@media (max-width:640px){ .ktw-fila{ grid-template-columns:1fr; } }
