@@ -207,9 +207,14 @@ async function cargar() {
 
         // Esta es una lectura de UN SOLO documento por su ID exacto (no una lista),
         // así que no expone al resto de los clientes ni vehículos del taller.
-        const snap = await getDoc(doc(db, "vehiculos", id));
-
+        // Se lee el documento PÚBLICO del vehículo (solo datos autorizados, sin datos personales).
+        let snap = await getDoc(doc(db, "vehiculosPublicos", id));
         if (!snap.exists()) {
+            // Compatibilidad mientras se completa la migración de los vehículos existentes.
+            try { snap = await getDoc(doc(db, "vehiculos", id)); } catch (e) { /* sin permiso: el vehículo todavía no fue publicado */ }
+        }
+
+        if (!snap || !snap.exists()) {
             el.innerHTML = '<div class="vacio">No se encontró este vehículo. Puede que el link esté vencido o mal escrito.</div>';
             return;
         }

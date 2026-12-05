@@ -239,7 +239,7 @@ const db = getFirestore(app);
 
 // Número de WhatsApp del taller al que le llega el aviso de aprobación o
 // rechazo. Poné tu número con código de país, sin espacios ni guiones
-// (ej: 5491151270218). A propósito NO se lee de Configuración: esa
+// (ej: 5491155551234). A propósito NO se lee de Configuración: esa
 // colección tiene datos más sensibles (como tu alias de Mercado Pago) que
 // no conviene abrir al público solo por esto.
 const WHATSAPP_TALLER = "5491155551234";
@@ -288,9 +288,11 @@ async function cargar() {
         const numeroTexto = p.numero ? "#" + String(p.numero).padStart(5, "0") : "";
         const fecha = p.fecha && p.fecha.toDate ? p.fecha.toDate().toLocaleDateString("es-AR") : "";
 
-        const filasItems = (p.items || []).map(i => `
-            <div class="item-fila"><span>${escapar(i.descripcion)}${i.cantidad > 1 ? " x" + i.cantidad : ""}${i.cantidad > 1 && i.precio ? " <small style='color:#999'>(" + formatoPlata(i.precio) + " c/u)</small>" : ""}</span><span>${formatoPlata(i.monto)}</span></div>
-        `).join("");
+        const _venc = p.vencimiento ? (() => { const q = String(p.vencimiento).split("-"); const d = new Date(+q[0], +q[1] - 1, +q[2]); const h = new Date(); h.setHours(0, 0, 0, 0); return d < h; })() : false;
+        const puedeElegir = (p.estado === "Borrador" || p.estado === "Enviado") && !_venc && (p.items || []).length > 1;
+        const filasItems = (p.items || []).map((i, idx) => `
+            <div class="item-fila"><span>${puedeElegir ? `<input type="checkbox" class="chk-it" data-i="${idx}" data-m="${Number(i.monto) || 0}" checked onchange="window.recalcSel()" style="width:20px;height:20px;margin-right:10px;vertical-align:middle;accent-color:#e0141f">` : ""}${escapar(i.descripcion)}${i.cantidad > 1 ? " x" + i.cantidad : ""}${i.cantidad > 1 && i.precio ? " <small style='color:#999'>(" + formatoPlata(i.precio) + " c/u)</small>" : ""}</span><span>${formatoPlata(i.monto)}</span></div>
+        `).join("") + (puedeElegir ? `<div id="selResumen" style="margin-top:10px;font-size:15px;color:#ddd"></div>` : "");
         let vencTxt = "", vencido = false;
         if (p.vencimiento) { const q = String(p.vencimiento).split("-"); const dv = new Date(+q[0], +q[1] - 1, +q[2]); const hoy = new Date(); hoy.setHours(0, 0, 0, 0); vencido = dv < hoy; vencTxt = dv.toLocaleDateString("es-AR"); }
         const estadoTxt = p.ordenId ? "Convertido en orden de trabajo" : (vencido && (p.estado === "Borrador" || p.estado === "Enviado")) ? "Vencido" : p.estado === "Enviado" ? "Pendiente de aprobación" : p.estado;
@@ -316,13 +318,14 @@ async function cargar() {
         if ((p.estado === "Borrador" || p.estado === "Enviado") && !vencido) {
             html += `
                 <div class="botones-accion" id="botonesAccion">
-                    <button class="btn-accion btn-aprobar" onclick="window.avisarDecision('aprobar')">✅ Quiero aprobar este presupuesto</button>
+                    <button class="btn-accion btn-aprobar" onclick="window.avisarDecision('aprobar')">✅ ${puedeElegir ? "Aprobar lo seleccionado" : "Quiero aprobar este presupuesto"}</button>
                     <button class="btn-accion btn-rechazar" onclick="window.avisarDecision('rechazar')">No estoy de acuerdo, quiero hablar</button>
                 </div>
             `;
         }
 
         el.innerHTML = html;
+        if (puedeElegir) window.recalcSel();
 
     } catch (err) {
         el.innerHTML = '<div class="vacio">No se pudo cargar el presupuesto. Probá de nuevo más tarde.</div>';
@@ -334,21 +337,38 @@ async function cargar() {
 // registro. Las reglas de Firestore no le permiten tocar importes ni
 // ítems. Si por algún motivo no se puede guardar (reglas sin actualizar),
 // se arma un WhatsApp al taller como antes.
+// Aprobación parcial: el cliente puede dejar afuera ítems; se calcula el total proporcional.
+function totalSeleccion() {
+    const p = presupuestoActual, cks = [...document.querySelectorAll(".chk-it")];
+    const suma = cks.filter(c => c.checked).reduce((t, c) => t + (Number(c.dataset.m) || 0), 0);
+    const sub = (p.items || []).reduce((t, i) => t + (Number(i.monto) || 0), 0);
+    const ratio = sub > 0 && p.total ? p.total / sub : 1;
+    return { cks, marcados: cks.filter(c => c.checked), total: Math.round(suma * ratio) };
+}
+window.recalcSel = function () {
+    const r = document.getElementById("selResumen"); if (!r) return;
+    const t = totalSeleccion();
+    r.innerHTML = t.marcados.length === t.cks.length ? "Aprobás todos los ítems." : "Aprobás <b>" + t.marcados.length + " de " + t.cks.length + "</b> ítems · Total aprobado: <b>" + formatoPlata(t.total) + "</b>";
+};
 window.avisarDecision = async function (tipo) {
 
     if (!presupuestoActual) return;
     const aprobar = tipo === "aprobar";
+    const sel = document.querySelector(".chk-it") ? totalSeleccion() : null;
+    if (aprobar && sel && !sel.marcados.length) { alert("Elegí al menos un ítem para aprobar."); return; }
+    const parcial = !!(aprobar && sel && sel.marcados.length < sel.cks.length);
     const numeroTexto = presupuestoActual.numero ? "#" + String(presupuestoActual.numero).padStart(5, "0") : "";
-    if (!confirm(aprobar ? "¿Confirmás que aprobás este presupuesto?" : "¿Confirmás que no estás de acuerdo con este presupuesto?")) return;
+    if (!confirm(parcial ? "¿Confirmás que aprobás solo los ítems elegidos (" + sel.marcados.length + " de " + sel.cks.length + ", " + formatoPlata(sel.total) + ")?" : aprobar ? "¿Confirmás que aprobás este presupuesto?" : "¿Confirmás que no estás de acuerdo con este presupuesto?")) return;
 
     const cont = document.getElementById("botonesAccion");
     try {
         const ahora = new Date().toISOString();
         await updateDoc(doc(db, "presupuestos", idActual), {
             estado: aprobar ? "Aprobado" : "Rechazado",
-            respuestaCliente: aprobar ? "aprobado" : "rechazado",
+            respuestaCliente: parcial ? "parcial" : aprobar ? "aprobado" : "rechazado",
+            ...(parcial ? { itemsAprobados: sel.marcados.map(c => Number(c.dataset.i)), totalAprobado: sel.total } : {}),
             fechaRespuesta: ahora,
-            registro: (presupuestoActual.registro || []).concat([{ texto: aprobar ? "El cliente aprobó el presupuesto desde el enlace" : "El cliente rechazó el presupuesto desde el enlace", fecha: ahora, usuario: "Cliente (enlace)" }])
+            registro: (presupuestoActual.registro || []).concat([{ texto: parcial ? "El cliente aprobó PARCIALMENTE desde el enlace: " + sel.marcados.map(c => (presupuestoActual.items[Number(c.dataset.i)] || {}).descripcion).join(", ") + " (total aprobado " + formatoPlata(sel.total) + ")" : aprobar ? "El cliente aprobó el presupuesto desde el enlace" : "El cliente rechazó el presupuesto desde el enlace", fecha: ahora, usuario: "Cliente (enlace)" }])
         });
         cont.innerHTML = aprobar
             ? '<div class="aviso-enviado">✅ ¡Gracias! Registramos tu aprobación. El taller se pone en contacto con vos.</div>'
