@@ -4623,6 +4623,28 @@ header{
 @media (max-width:520px){ .km-cl-nuevo{ width:100%; justify-content:center; } .km-veh-dato b{ font-size:17px; } }
 
 .km-cl-titulo{ font-size:38px; font-weight:700; color:#fff; line-height:1; margin:0 0 14px; } .km-cl-titulo small{ display:block; font-size:17px; font-weight:400; color:#cfcfd4; margin-top:4px; }
+
+/* ====== Vehículos ====== */
+.km-cl-item-txt .km-veh-nom{ min-width:0; } .km-cl-item .pat{ display:inline-block; background:#fff; color:#111; font-weight:700; font-size:16px; padding:0 9px; border-radius:4px; letter-spacing:1px; margin-top:2px; }
+.kv-head{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:10px; padding:6px 4px; }
+.kv-foto{ width:110px; height:70px; display:flex; align-items:center; justify-content:center; border-radius:12px; background:linear-gradient(180deg,#26272c,#121316); border:1px solid #2c2d33; color:#cfcfd4; } .kv-foto svg{ width:62px; height:62px; }
+.kv-head-nom{ min-width:160px; } .kv-head-nom .m{ font-size:34px; font-weight:700; color:#fff; line-height:1; }
+.kv-pat{ display:inline-flex; align-items:center; margin-top:6px; background:#fff; color:#111; font-size:24px; font-weight:700; border-radius:6px; overflow:hidden; letter-spacing:1px; padding-right:12px; } .kv-pat .ar{ background:#1d4ed8; color:#fff; font-size:11px; padding:8px 7px; margin-right:10px; letter-spacing:0; }
+.kv-head-datos{ display:flex; gap:26px; flex-wrap:wrap; margin-left:auto; } .kv-head-datos span{ display:block; font-size:14px; color:#aaa; } .kv-head-datos b{ font-size:24px; color:#fff; font-weight:600; }
+.kv-titular{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:10px 14px; border-radius:12px; border:1px solid #2c2d33; background:#111214; margin-bottom:12px; }
+.kv-tit-nom{ display:flex; align-items:center; gap:10px; font-size:23px; color:#fff; font-weight:600; flex:1; min-width:160px; } .kv-tit-nom svg{ width:30px; height:30px; flex-shrink:0; }
+.kv-tit-tel{ display:flex; align-items:center; gap:8px; font-size:21px; color:#fff; text-decoration:none; } .kv-tit-tel svg{ width:28px; height:28px; color:#2ee06a; } .kv-tit-tel.sin{ color:#ccc; }
+.kv-form{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; padding:12px 6px; }
+.kv-campo label{ display:block; font-size:14px; color:#aaa; margin:0 0 4px; } .kv-campo input{ width:100%; padding:10px 12px; border-radius:10px; border:1px solid #33343a; background:#0b0c0e; color:#fff; font-size:18px; font-family:inherit; }
+.kv-form-pie{ grid-column:1/-1; display:flex; align-items:center; gap:14px; flex-wrap:wrap; } .kv-nota{ font-size:15px; color:#aaa; }
+.kv-abajo{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:14px; margin-top:12px; }
+.kv-card{ padding:12px 14px !important; } .kv-serv-fila{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border-radius:10px; background:#141517; border:1px solid #2c2d33; font-size:20px; color:#fff; }
+.kv-serv-fila b{ font-size:16px; padding:3px 12px; border-radius:8px; color:#fff; font-weight:600; } .kv-serv-sub{ font-size:16px; color:#bbb; margin-top:8px; }
+.kv-qrcard{ display:flex; align-items:center; gap:14px; } .kv-qrtxt{ flex:1; min-width:0; } .kv-qrtxt p{ font-size:16px; color:#ccc; margin-bottom:10px; } .kv-btns{ display:flex; gap:8px; flex-wrap:wrap; }
+img.kv-etq{ border-radius:50%; background:#fff; flex-shrink:0; box-shadow:0 0 0 3px #d71920; }
+#modalCambiarTitular .kv-tit-op{ padding:10px 12px; border-radius:10px; border:1px solid #2c2d33; margin-bottom:6px; cursor:pointer; display:flex; justify-content:space-between; gap:10px; } #modalCambiarTitular .kv-tit-op.sel{ border-color:#ff4545; background:#3a0d10; } #modalCambiarTitular small{ color:#999; }
+@media (max-width:900px){ .kv-abajo{ grid-template-columns:minmax(0,1fr); } .kv-head-datos{ margin-left:0; } }
+
 </style>
 </head>
 
@@ -4710,7 +4732,7 @@ header{
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18 14.3c2.2.7 3.5 2.6 3.5 5.7"/></svg>
             Clientes
         </button>
-        <button class="sidebar-nav-btn" data-roles="admin,recepcion,mecanico" onclick="cambiarTab('clientes')">
+        <button class="sidebar-nav-btn" data-nav="vehiculos" data-roles="admin,recepcion,mecanico" onclick="cambiarTab('vehiculos')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 01-2-2v-1.4a2 2 0 01.4-1.2L5.5 9a2 2 0 011.6-.8h9.8a2 2 0 011.6.8l2.1 3.4a2 2 0 01.4 1.2V15a2 2 0 01-2 2"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
             Vehículos
         </button>
@@ -5124,6 +5146,7 @@ header{
                 <div class="km-cl-pag" id="kmClPag"></div>
             </aside>
             <section class="km-cl-ficha" id="kmClFicha"></section>
+
         </div>
         <div class="km-cl-acciones" id="kmClAcciones"></div>
     </div>
@@ -5250,6 +5273,23 @@ header{
             </div>
         </div>
 
+    </section>
+
+    <section class="seccion" id="tab-vehiculos">
+        <div class="km-cl-titulo">Vehículos<small>Gestión de vehículos, historial y mantenimientos</small></div>
+        <div class="km-cl-barra">
+            <button class="km-cl-nuevo" onclick="abrirModalIngresarVehiculo()"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nuevo vehículo</button>
+            <div class="km-cl-buscar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="text" id="kvBuscar" placeholder="Buscar por patente, marca, modelo, cliente o DNI..." oninput="kvBuscarCambio(this.value)" autocomplete="off"></div>
+        </div>
+        <div class="km-cl-grid">
+            <aside class="km-cl-lista">
+                <div class="km-cl-lista-tit"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 01-2-2v-1.4a2 2 0 01.4-1.2L5.5 9a2 2 0 011.6-.8h9.8a2 2 0 011.6.8l2.1 3.4a2 2 0 01.4 1.2V15a2 2 0 01-2 2"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>Vehículos (<span id="kvTotal">0</span>)</div>
+                <div id="kvItems"></div>
+                <div class="km-cl-pag" id="kvPag"></div>
+            </aside>
+            <section class="km-cl-ficha" id="kvFicha"></section>
+        </div>
+        <div class="km-cl-acciones" id="kvAcciones"></div>
     </section>
 
     <section class="seccion" id="tab-turnos">
@@ -7087,6 +7127,22 @@ header{
 </div>
 
 <!-- ---------- Modal: QR de historial para el cliente ---------- -->
+<div class="overlay" id="modalCambiarTitular">
+    <div class="modal" style="max-width:480px;">
+        <button class="modal-cerrar-x" onclick="document.getElementById('modalCambiarTitular').classList.remove('abierto')" title="Cerrar" aria-label="Cerrar">✕</button>
+        <h3>Cambiar titular</h3>
+        <p id="kvTitularVeh" style="color:#bbb;font-size:14px;margin-bottom:10px;"></p>
+        <input type="text" id="kvTitularBuscar" placeholder="Buscar cliente por nombre, teléfono o DNI" oninput="kvTitularLista(this.value)" autocomplete="off">
+        <div id="kvTitularLista" style="margin-top:10px;max-height:260px;overflow:auto;"></div>
+        <p style="font-size:12px;color:#888;margin-top:10px;">El historial del vehículo se mantiene y queda registrado el cambio.</p>
+        <div class="modal-botones">
+            <button class="btn-cancelar" onclick="document.getElementById('modalCambiarTitular').classList.remove('abierto')">Cancelar</button>
+            <button class="btn-red" onclick="kvConfirmarTitular()">Confirmar cambio</button>
+        </div>
+        <p id="kvTitularMsg"></p>
+    </div>
+</div>
+
 <div class="overlay" id="modalQRVehiculo">
     <div class="modal" style="text-align:center;">
         <button class="modal-cerrar-x" onclick="cerrarModales()" title="Cerrar" aria-label="Cerrar">✕</button>
@@ -8471,6 +8527,7 @@ function kmClRender(ahora) {
 }
 
 function kmClRenderAhora() {
+    try { kvRenderSiActiva(); } catch (e) { console.error("KM Vehículos:", e); }
     const elItems = document.getElementById("kmClItems");
     if (!elItems) return;
 
@@ -8643,6 +8700,318 @@ window.kmAccion = function (tipo) {
         if (!tel) { alert("Este cliente no tiene teléfono cargado."); return; }
         const neg = (typeof configuracionActual !== "undefined" && configuracionActual.nombreNegocio) || "KM26 Performance";
         window.open(`https://wa.me/549${tel}?text=${encodeURIComponent("Hola " + (c.nombre || "") + "! Te escribimos de " + neg + ".")}`, "_blank");
+    }
+};
+
+// ====== KM26 · Módulo Vehículos ======
+let kvSel = null, kvTab = "historial", kvPagina = 1, kvFiltro = "", kvTimer = null, kvNuevoTitular = null;
+const KV_POR_PAG = 6;
+
+function kvNormPat(p) { return String(p || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+function kvClienteDe(v) { return clientesCache.find(c => c.id === v.clienteId) || null; }
+
+function kvFiltrados() {
+    const q = kvFiltro.trim().toLowerCase();
+    const lista = vehiculosCache.slice().sort((a, b) => kvNormPat(a.patente).localeCompare(kvNormPat(b.patente)));
+    if (!q) return lista;
+    const qp = q.replace(/[^a-z0-9]/g, "");
+    const dig = q.replace(/\D/g, "");
+    return lista.filter(v => {
+        if (qp && kvNormPat(v.patente).toLowerCase().includes(qp)) return true;
+        if (String(v.marca || "").toLowerCase().includes(q) || String(v.modelo || "").toLowerCase().includes(q)) return true;
+        const c = kvClienteDe(v);
+        if (!c) return false;
+        if (kmNombreCl(c).toLowerCase().includes(q)) return true;
+        return dig.length >= 3 && String(c.dni || "").replace(/\D/g, "").includes(dig);
+    });
+}
+
+window.kvBuscarCambio = function (v) {
+    kvFiltro = v || ""; kvPagina = 1;
+    const l = kvFiltrados();
+    if (l.length && !l.some(x => x.id === kvSel)) kvSel = l[0].id;
+    kvRender(true);
+};
+window.kvElegir = function (id) { kvSel = id; kvTab = "historial"; kvRender(true); };
+window.kvPag = function (d) { kvPagina += d; kvRender(true); };
+window.kvTabSet = function (t) { kvTab = t; kvRender(true); };
+
+function kvRender(ahora) {
+    clearTimeout(kvTimer);
+    if (ahora) return kvRenderAhora();
+    kvTimer = setTimeout(kvRenderAhora, 60);
+}
+
+function kvRenderSiActiva() {
+    const t = document.getElementById("tab-vehiculos");
+    if (t && t.classList.contains("activa")) kvRenderAhora();
+}
+
+function kvRenderAhora() {
+    const elItems = document.getElementById("kvItems");
+    if (!elItems) return;
+    const lista = kvFiltrados();
+    document.getElementById("kvTotal").textContent = lista.length === vehiculosCache.length ? vehiculosCache.length : lista.length + " de " + vehiculosCache.length;
+    if (!kvSel || !vehiculosCache.some(v => v.id === kvSel)) kvSel = lista.length ? lista[0].id : null;
+    const paginas = Math.max(1, Math.ceil(lista.length / KV_POR_PAG));
+    if (kvPagina > paginas) kvPagina = paginas;
+    if (kvPagina < 1) kvPagina = 1;
+    const pag = lista.slice((kvPagina - 1) * KV_POR_PAG, kvPagina * KV_POR_PAG);
+    elItems.innerHTML = pag.length ? pag.map(v => `
+        <div class="km-cl-item ${v.id === kvSel ? "sel" : ""}" onclick="kvElegir('${v.id}')">
+            <span class="km-cl-av">${KMI.car}</span>
+            <div class="km-cl-item-txt"><div class="n">${escapar(((v.marca || "") + " " + (v.modelo || "")).trim() || "Vehículo")}</div><div class="km-veh-nom"><span class="pat">${escapar(v.patente || "")}</span></div></div>
+            <span class="km-cl-chev">${KMI.chev}</span>
+        </div>`).join("") : `<div class="km-vacio">No se encontraron vehículos.</div>`;
+    document.getElementById("kvPag").innerHTML = paginas > 1 ? `
+        <button onclick="kvPag(-1)" ${kvPagina <= 1 ? "disabled" : ""}>‹</button><span>${kvPagina} / ${paginas}</span><button onclick="kvPag(1)" ${kvPagina >= paginas ? "disabled" : ""}>›</button>` : "";
+    kvRenderFicha();
+    kvRenderAcciones();
+}
+
+// reutiliza las tablas del módulo Clientes para un vehículo puntual
+function kvTablaDe(tab, id) {
+    const prev = [kmVehSel, kmClTab];
+    kmVehSel = id; kmClTab = tab;
+    let h = "";
+    try { h = kmClContenidoTab(); } finally { kmVehSel = prev[0]; kmClTab = prev[1]; }
+    return h;
+}
+
+function kvUrlHistorial(id) {
+    return `${window.location.origin}${window.location.pathname.replace(/[^/]*$/, "")}historial-publico.html?id=${id}`;
+}
+
+function kvCampo(id, label, valor, tipo) {
+    return `<div class="kv-campo"><label>${label}</label><input id="kvd-${id}" type="${tipo || "text"}" value="${escapar(valor == null ? "" : valor)}"></div>`;
+}
+
+function kvTarjetaService(v) {
+    const info = estadoService(v.proximoServiceFecha, v.proximoServiceKm, v.kilometraje);
+    const f = /^\d{4}-\d{2}-\d{2}$/.test(v.proximoServiceFecha || "") ? v.proximoServiceFecha.split("-").reverse().join("/") : "";
+    return `<div class="km-panel kv-card"><div class="km-panel-tit" style="font-size:22px;">${KMI.cal}Próximo servicio recomendado</div>
+        <div class="kv-serv-fila"><span>${escapar(v.proximoServiceTipo || "Service general")}</span><b style="background:${info ? info.color : "#555"}">${info ? escapar(info.texto) : "Sin cargar"}</b></div>
+        <div class="kv-serv-sub">${f ? "Fecha sugerida: " + f : ""}${f && v.proximoServiceKm ? " · " : ""}${v.proximoServiceKm ? "Km: " + Number(v.proximoServiceKm).toLocaleString("es-AR") : ""}${!f && !v.proximoServiceKm ? "Cargalo en la pestaña Próximo servicio." : ""}</div></div>`;
+}
+
+function kvTarjetaQR(v) {
+    return `<div class="km-panel kv-card kv-qrcard"><div class="kv-qrtxt"><div class="km-panel-tit" style="font-size:22px;">${KMI.qr}QR · Historial de mantenimiento</div>
+        <p>QR único de este vehículo: muestra reparaciones y fechas, sin costos.</p>
+        <div class="kv-btns"><button class="km-btn-sec" onclick="kvDescargarPNG()">⬇ Descargar PNG</button><button class="km-btn-sec" onclick="kvDescargarPDF()">⬇ Descargar PDF</button></div></div>
+        <img class="kv-etq" alt="Etiqueta QR" width="150" height="150"></div>`;
+}
+
+function kvRenderFicha() {
+    const el = document.getElementById("kvFicha");
+    const v = vehiculosCache.find(x => x.id === kvSel);
+    if (!v) { el.innerHTML = `<div class="km-vacio" style="padding:40px 10px;text-align:center;">No hay vehículos para mostrar. Cargá uno con "Nuevo vehículo".</div>`; return; }
+    const c = kvClienteDe(v);
+    const tel = c ? String(c.telefono || "").replace(/\D/g, "") : "";
+    const puede = kmPuedeGestionar();
+    const cfg = v.estadoTaller ? CONFIG_ESTADO_TALLER[v.estadoTaller] : null;
+
+    let h = `<div class="kv-head">
+        <div class="kv-foto">${KMI.car}</div>
+        <div class="kv-head-nom"><div class="m">${escapar(((v.marca || "") + " " + (v.modelo || "")).trim() || "Vehículo")}</div><div class="kv-pat"><span class="ar">AR</span>${escapar(v.patente || "")}</div></div>
+        <div class="kv-head-datos">
+            <div><span>Año</span><b>${escapar(v.anio || "—")}</b></div>
+            <div><span>Motor</span><b>${escapar(v.motor || "—")}</b></div>
+            <div><span>Km</span><b>${v.kilometraje ? Number(v.kilometraje).toLocaleString("es-AR") : "—"}</b></div>
+            ${cfg ? `<div><span>Estado</span><b style="color:${cfg.color}">${escapar(v.estadoTaller)}</b></div>` : ""}
+        </div></div>
+    <div class="kv-titular">
+        <span class="kv-tit-nom">${KMI.user}<span>Titular: ${c ? escapar(kmNombreCl(c)) : "Sin titular"}</span></span>
+        ${c && tel && puede ? `<a class="kv-tit-tel" href="https://wa.me/549${tel}" target="_blank" rel="noopener">${KMI.wa}${escapar(c.telefono)}</a>` : (c && c.telefono ? `<span class="kv-tit-tel sin">${escapar(c.telefono)}</span>` : "")}
+        ${puede ? `<button class="km-f-editar" onclick="kvAbrirTitular()">⇄ Cambiar titular</button>` : ""}
+    </div>`;
+
+    const tabs = [["historial", "Historial", KMI.list], ["service", "Próximo servicio", KMI.cal], ["datos", "Datos del vehículo", KMI.car], ["qr", "QR", KMI.qr], ["docs", "Documentos", KMI.doc]];
+    h += `<div class="km-tabs">${tabs.map(t => `<button class="${kvTab === t[0] ? "act" : ""}" onclick="kvTabSet('${t[0]}')">${t[2]}${t[1]}</button>`).join("")}</div>`;
+
+    let cont = "";
+    if (kvTab === "historial") cont = kvTablaDe("historial", v.id);
+    else if (kvTab === "docs") cont = kvTablaDe("docs", v.id);
+    else if (kvTab === "service") {
+        cont = `<div class="kv-form">
+            ${kvCampo("proximoServiceTipo", "Mantenimiento recomendado", v.proximoServiceTipo, "text")}
+            ${kvCampo("proximoServiceFecha", "Fecha sugerida", /^\d{4}-\d{2}-\d{2}$/.test(v.proximoServiceFecha || "") ? v.proximoServiceFecha : "", "date")}
+            ${kvCampo("proximoServiceKm", "Kilometraje estimado", v.proximoServiceKm, "number")}
+            <div class="kv-form-pie"><button class="km-btn-rojo" onclick="kvGuardarService()">Guardar</button><span class="kv-nota">El panel te avisa solo cuando se acerca la fecha o el kilometraje.</span></div></div>`;
+    } else if (kvTab === "datos") {
+        cont = `<div class="kv-form">
+            ${kvCampo("marca", "Marca", v.marca)}${kvCampo("modelo", "Modelo", v.modelo)}${kvCampo("version", "Versión", v.version)}
+            ${kvCampo("anio", "Año", v.anio, "number")}${kvCampo("motor", "Motor", v.motor)}${kvCampo("combustible", "Combustible", v.combustible)}
+            ${kvCampo("transmision", "Transmisión", v.transmision)}${kvCampo("patente", "Patente", v.patente)}${kvCampo("kilometraje", "Kilometraje", v.kilometraje, "number")}
+            <div class="kv-form-pie"><button class="km-btn-rojo" onclick="kvGuardarDatos()">Guardar cambios</button><span class="kv-nota" id="kvMsg"></span></div></div>`;
+    } else if (kvTab === "qr") {
+        cont = `<div class="km-qr"><img class="kv-etq" alt="Etiqueta QR" width="220" height="220"><div class="km-qr-txt"><p>Etiqueta circular de 38 mm: logo arriba, QR limpio y el texto <b>HISTORIAL DE MANTENIMIENTO</b>. Blanco y negro puro para la impresora térmica.</p>
+            <div class="kv-btns"><button class="km-btn-rojo" onclick="kvDescargarPNG()">⬇ Descargar PNG</button><button class="km-btn-sec" onclick="kvDescargarPDF()">⬇ Descargar PDF (38 × 38 mm)</button></div>
+            <p style="margin-top:12px;font-size:15px;color:#aaa;">Bajala al celular y abrila desde la app de la impresora (Bluetooth).</p></div></div>`;
+    }
+    h += `<div class="km-tab-cont">${cont}</div>`;
+    if (kvTab !== "service" && kvTab !== "qr") h += `<div class="kv-abajo">${kvTarjetaService(v)}${kvTarjetaQR(v)}</div>`;
+    el.innerHTML = h;
+    kvPintarEtiqueta(v.id);
+}
+
+let kvEtqImg = { id: null, url: null };
+function kvPintarEtiqueta(id) {
+    try {
+        const url = kvUrlHistorial(id);
+        dibujarEtiquetaQR(url);
+        setTimeout(() => {
+            const cv = document.getElementById("canvasEtiquetaQR");
+            if (!cv) return;
+            const d = cv.toDataURL("image/png");
+            document.querySelectorAll("img.kv-etq").forEach(i => { i.src = d; });
+        }, 350);
+    } catch (e) { console.warn("Etiqueta vehículo:", e); }
+}
+
+window.kvDescargarPNG = function () {
+    const v = vehiculosCache.find(x => x.id === kvSel); if (!v) return;
+    dibujarEtiquetaQR(kvUrlHistorial(v.id));
+    setTimeout(() => {
+        const a = document.createElement("a");
+        a.href = document.getElementById("canvasEtiquetaQR").toDataURL("image/png");
+        a.download = `etiqueta-QR-${kvNormPat(v.patente) || "vehiculo"}.png`; a.click();
+    }, 350);
+};
+
+function kvPdfDesdeCanvas(cv, mm) {
+    const jpg = cv.toDataURL("image/jpeg", 1.0);
+    const raw = atob(jpg.split(",")[1]);
+    const img = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) img[i] = raw.charCodeAt(i);
+    const pt = (mm * 72 / 25.4).toFixed(3);
+    const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+    const push = x => { const b = typeof x === "string" ? enc.encode(x) : x; parts.push(b); len += b.length; };
+    push("%PDF-1.4\n");
+    offs[1] = len; push("1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n");
+    offs[2] = len; push("2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n");
+    offs[3] = len; push(`3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${pt} ${pt}]/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R>>endobj\n`);
+    offs[4] = len; push(`4 0 obj<</Type/XObject/Subtype/Image/Width ${cv.width}/Height ${cv.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${img.length}>>stream\n`); push(img); push("\nendstream endobj\n");
+    const cont = `q ${pt} 0 0 ${pt} 0 0 cm /Im0 Do Q`;
+    offs[5] = len; push(`5 0 obj<</Length ${cont.length}>>stream\n${cont}\nendstream endobj\n`);
+    const xref = len; let x = "xref\n0 6\n0000000000 65535 f \n";
+    for (let i = 1; i <= 5; i++) x += String(offs[i]).padStart(10, "0") + " 00000 n \n";
+    push(x + `trailer<</Size 6/Root 1 0 R>>\nstartxref\n${xref}\n%%EOF`);
+    return new Blob(parts, { type: "application/pdf" });
+}
+window.kvPdfDesdeCanvas = kvPdfDesdeCanvas;
+
+window.kvDescargarPDF = function () {
+    const v = vehiculosCache.find(x => x.id === kvSel); if (!v) return;
+    dibujarEtiquetaQR(kvUrlHistorial(v.id));
+    setTimeout(() => {
+        const blob = kvPdfDesdeCanvas(document.getElementById("canvasEtiquetaQR"), 38);
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = `etiqueta-QR-${kvNormPat(v.patente) || "vehiculo"}.pdf`; a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    }, 350);
+};
+
+window.kvGuardarService = async function () {
+    const v = vehiculosCache.find(x => x.id === kvSel); if (!v) return;
+    const val = id => (document.getElementById("kvd-" + id) || {}).value || "";
+    try {
+        await updateDoc(doc(db, "vehiculos", v.id), {
+            proximoServiceTipo: val("proximoServiceTipo").trim(),
+            proximoServiceFecha: val("proximoServiceFecha"),
+            proximoServiceKm: parseInt(val("proximoServiceKm"), 10) || null
+        });
+        window.mostrarToastExito("Próximo servicio guardado");
+    } catch (e) { alert("No se pudo guardar: " + e.message); }
+};
+
+window.kvGuardarDatos = async function () {
+    const v = vehiculosCache.find(x => x.id === kvSel); if (!v) return;
+    const val = id => (document.getElementById("kvd-" + id) || {}).value || "";
+    const msg = document.getElementById("kvMsg");
+    const patente = val("patente").trim().toUpperCase();
+    if (!patente) { msg.textContent = "La patente es obligatoria."; msg.style.color = "#ff6b6b"; return; }
+    const repetido = vehiculosCache.find(x => x.id !== v.id && kvNormPat(x.patente) === kvNormPat(patente));
+    if (repetido) {
+        const dueno = clientesCache.find(c => c.id === repetido.clienteId);
+        msg.textContent = `Esa patente ya está cargada${dueno ? " (" + kmNombreCl(dueno) + ")" : ""}. No se guardó.`; msg.style.color = "#ff6b6b"; return;
+    }
+    if (kvNormPat(patente) !== kvNormPat(v.patente) && !confirm(`¿Cambiar la patente de ${v.patente} a ${patente}?`)) return;
+    try {
+        await updateDoc(doc(db, "vehiculos", v.id), {
+            marca: val("marca").trim(), modelo: val("modelo").trim(), version: val("version").trim(),
+            anio: parseInt(val("anio"), 10) || null, motor: val("motor").trim(), combustible: val("combustible").trim(),
+            transmision: val("transmision").trim(), patente, kilometraje: parseInt(val("kilometraje"), 10) || null
+        });
+        msg.textContent = "¡Guardado!"; msg.style.color = "#5fd98a";
+        window.mostrarToastExito("Datos del vehículo guardados");
+    } catch (e) { msg.textContent = "Error: " + e.message; msg.style.color = "#ff6b6b"; }
+};
+
+// ---------- Cambiar titular ----------
+window.kvAbrirTitular = function () {
+    const v = vehiculosCache.find(x => x.id === kvSel); if (!v) return;
+    kvNuevoTitular = null;
+    document.getElementById("kvTitularBuscar").value = "";
+    document.getElementById("kvTitularMsg").textContent = "";
+    document.getElementById("kvTitularVeh").textContent = `${v.patente || ""} · ${((v.marca || "") + " " + (v.modelo || "")).trim()}`;
+    kvTitularLista("");
+    document.getElementById("modalCambiarTitular").classList.add("abierto");
+    setTimeout(() => document.getElementById("kvTitularBuscar").focus(), 100);
+};
+window.kvTitularLista = function (q) {
+    q = (q || "").toLowerCase().trim();
+    const v = vehiculosCache.find(x => x.id === kvSel);
+    const dig = q.replace(/\D/g, "");
+    const l = clientesCache.filter(c => c.id !== (v && v.clienteId) && (!q || kmNombreCl(c).toLowerCase().includes(q) || (dig.length >= 3 && String(c.telefono || "").replace(/\D/g, "").includes(dig)) || (dig.length >= 3 && String(c.dni || "").replace(/\D/g, "").includes(dig))))
+        .sort((a, b) => kmNombreCl(a).localeCompare(kmNombreCl(b), "es")).slice(0, 8);
+    document.getElementById("kvTitularLista").innerHTML = l.map(c => `<div class="kv-tit-op ${c.id === kvNuevoTitular ? "sel" : ""}" onclick="kvTitularElegir('${c.id}')">${escapar(kmNombreCl(c))}<small>${escapar(c.telefono || "")}</small></div>`).join("") || `<div class="km-vacio">Sin resultados. Creá el cliente primero desde Clientes.</div>`;
+};
+window.kvTitularElegir = function (id) { kvNuevoTitular = id; kvTitularLista(document.getElementById("kvTitularBuscar").value); };
+window.kvConfirmarTitular = async function () {
+    const v = vehiculosCache.find(x => x.id === kvSel);
+    const nuevo = clientesCache.find(c => c.id === kvNuevoTitular);
+    const msg = document.getElementById("kvTitularMsg");
+    if (!v || !nuevo) { msg.textContent = "Elegí el nuevo titular."; msg.style.color = "#ff6b6b"; return; }
+    const viejo = kvClienteDe(v);
+    if (!confirm(`¿Pasar ${v.patente} de ${viejo ? kmNombreCl(viejo) : "sin titular"} a ${kmNombreCl(nuevo)}?\n\nEl historial del vehículo se mantiene.`)) return;
+    try {
+        const anteriores = (v.titularesAnteriores || []).concat([{ clienteId: v.clienteId || null, nombre: viejo ? kmNombreCl(viejo) : "", hasta: new Date().toISOString() }]);
+        await updateDoc(doc(db, "vehiculos", v.id), { clienteId: nuevo.id, titularesAnteriores: anteriores });
+        await addDoc(collection(db, "historial"), { vehiculoId: v.id, descripcion: `Cambio de titular: ${viejo ? kmNombreCl(viejo) : "—"} → ${kmNombreCl(nuevo)}`, costo: null, tipo: "cambioTitular", fecha: serverTimestamp() });
+        window.mostrarToastExito("Titular actualizado");
+        document.getElementById("modalCambiarTitular").classList.remove("abierto");
+    } catch (e) { msg.textContent = "Error: " + e.message; msg.style.color = "#ff6b6b"; }
+};
+
+function kvRenderAcciones() {
+    const el = document.getElementById("kvAcciones");
+    const v = vehiculosCache.find(x => x.id === kvSel);
+    const puede = kmPuedeGestionar();
+    el.style.display = v ? "grid" : "none";
+    el.innerHTML = `
+        <button onclick="kvAccion('orden')">${KMI.plus}Nueva orden</button>
+        <button onclick="kvAccion('turno')">${KMI.cal}Agendar turno</button>
+        ${puede ? `<button onclick="kvAccion('presu')">${KMI.doc}Nuevo presupuesto</button>
+        <button onclick="kvAccion('cobro')">${KMI.cash}Cobrar</button>
+        <button class="verde" onclick="kvAccion('wa')">${KMI.wa}Enviar por WhatsApp</button>` : ""}`;
+}
+
+window.kvAccion = function (tipo) {
+    const v = vehiculosCache.find(x => x.id === kvSel); if (!v) return;
+    const c = kvClienteDe(v);
+    if (tipo === "orden") { window.abrirModalOrdenTrabajo(v.id); return; }
+    if (!c && tipo !== "orden") { alert("Este vehículo no tiene titular. Usá Cambiar titular primero."); return; }
+    if (tipo === "turno") {
+        window.abrirModalTurno(); document.getElementById("tCliente").value = c.id; window.actualizarVehiculosTurno(); document.getElementById("tVehiculo").value = v.id;
+    } else if (tipo === "presu") {
+        window.abrirModalPresupuesto(); document.getElementById("presuCliente").value = c.id; window.actualizarVehiculosPresupuesto(); document.getElementById("presuVehiculo").value = v.id;
+    } else if (tipo === "cobro") {
+        window.abrirModalCuenta(); window.seleccionarClienteCuenta(c.id); const sv = document.getElementById("cuentaVehiculo"); if (sv) sv.value = v.id;
+    } else if (tipo === "wa") {
+        const tel = String(c.telefono || "").replace(/\D/g, "");
+        if (!tel) { alert("El titular no tiene teléfono cargado."); return; }
+        const neg = (typeof configuracionActual !== "undefined" && configuracionActual.nombreNegocio) || "KM26 Performance";
+        window.open(`https://wa.me/549${tel}?text=${encodeURIComponent("Hola " + (c.nombre || "") + "! Te escribimos de " + neg + " por tu " + ((v.marca || "") + " " + (v.modelo || "")).trim() + " (" + (v.patente || "") + ").")}`, "_blank");
     }
 };
 
@@ -9413,6 +9782,7 @@ window.cerrarModales = function () {
     document.getElementById("modalServicio").classList.remove("abierto");
     document.getElementById("modalFichaVehiculo").classList.remove("abierto");
     document.getElementById("modalQRVehiculo").classList.remove("abierto");
+    const mct = document.getElementById("modalCambiarTitular"); if (mct) mct.classList.remove("abierto");
     document.getElementById("modalFirmaEntrega").classList.remove("abierto");
     document.getElementById("modalIngresarVehiculo").classList.remove("abierto");
     document.getElementById("modalVerPresupuesto").classList.remove("abierto");
@@ -9588,7 +9958,7 @@ window.alternarMasOpcionesSidebar = function () {
 
 window.cambiarTab = function (tab) {
 
-    if (tab === "clientes") { try { kmClRender(); } catch (e) { } }
+    if (tab === "clientes" || tab === "vehiculos") { try { kmClRender(); } catch (e) { } }
 
     // La nav.tabs original (ahora oculta, vive dentro de "Más opciones") solo tiene
     // botones para clientes/vehiculos/turnos/presupuestos/caja/stock/usuarios/reportes.
@@ -13483,7 +13853,7 @@ window.mostrarQRVehiculo = async function () {
     // (sin costos), para que el QR muestre también los trabajos anteriores.
     try {
         const trabajos = historialCache
-            .filter(h => h.vehiculoId === id && h.descripcion)
+            .filter(h => h.vehiculoId === id && h.descripcion && h.tipo !== "cambioTitular")
             .map(h => ({ fecha: (h.fecha && h.fecha.toDate ? h.fecha.toDate() : new Date()).toISOString(), descripcion: h.descripcion }))
             .sort((x, y) => y.fecha.localeCompare(x.fecha))
             .slice(0, 30);
