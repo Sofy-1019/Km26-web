@@ -4645,6 +4645,71 @@ img.kv-etq{ border-radius:50%; background:#fff; flex-shrink:0; box-shadow:0 0 0 
 #modalCambiarTitular .kv-tit-op{ padding:10px 12px; border-radius:10px; border:1px solid #2c2d33; margin-bottom:6px; cursor:pointer; display:flex; justify-content:space-between; gap:10px; } #modalCambiarTitular .kv-tit-op.sel{ border-color:#ff4545; background:#3a0d10; } #modalCambiarTitular small{ color:#999; }
 @media (max-width:900px){ .kv-abajo{ grid-template-columns:minmax(0,1fr); } .kv-head-datos{ margin-left:0; } }
 
+
+/* ====== Órdenes de Trabajo ====== */
+.kot-badge{ display:inline-block; font-size:14px; font-weight:700; color:#fff; padding:2px 10px; border-radius:7px; vertical-align:middle; margin-left:4px; }
+.kot-cab{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:10px; }
+.kot-num{ display:flex; align-items:center; gap:10px; font-size:38px; font-weight:700; color:#fff; } .kot-num svg{ width:36px; height:36px; color:#ddd; }
+.kot-estado{ appearance:auto; -webkit-appearance:auto; color:#fff !important; font-weight:700 !important; font-size:18px !important; border-radius:10px !important; border:1px solid rgba(255,255,255,.35) !important; padding:8px 12px !important; width:auto !important; cursor:pointer; }
+.kot-estado option{ background:#1b1c1f; color:#fff; }
+.kot-ingreso{ margin-left:auto; font-size:19px; color:#e8e8ea; }
+.kot-datos{ display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:12px; margin-bottom:12px; }
+.kot-veh,.kot-cli{ display:flex; align-items:center; gap:14px; padding:10px 14px; border-radius:12px; border:1px solid #2c2d33; background:#111214; flex-wrap:wrap; min-width:0; }
+.kot-vn{ font-size:26px; font-weight:700; color:#fff; line-height:1.05; } .kot-vd{ margin-left:auto; font-size:18px; color:#fff; } .kot-vd span{ color:#aaa; font-size:14px; margin-right:6px; }
+.kot-cli svg{ width:36px; height:36px; color:#ddd; } .kot-cn{ font-size:24px; font-weight:700; color:#fff; } .kot-tel{ display:flex; align-items:center; gap:8px; color:#fff; text-decoration:none; font-size:19px; } .kot-tel svg{ width:24px; height:24px; color:#2ee06a; }
+.kot-cont{ padding:10px !important; }
+.kot-2col{ display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:12px; align-items:start; } .kot-col2{ display:flex; flex-direction:column; gap:12px; min-width:0; }
+.kot-box{ border:1px solid #2a2b31; border-radius:12px; padding:10px 12px; background:#131416; min-width:0; }
+.kot-box-tit{ font-size:22px; font-weight:700; color:#fff; margin-bottom:8px; }
+.kot-fila{ display:flex; align-items:flex-end; gap:8px; padding:6px 0; border-bottom:1px solid #1f2024; flex-wrap:wrap; }
+.kot-chk{ width:22px !important; height:22px; accent-color:#22c55e; margin-bottom:10px; padding:0 !important; flex-shrink:0; }
+.kot-in{ padding:9px 10px !important; font-size:16px !important; } .kot-in.d{ flex:1; min-width:150px; width:auto !important; } .kot-in.n{ width:100px !important; }
+.kot-mini{ display:flex; flex-direction:column; font-size:12px !important; color:#bbb !important; margin:0 !important; }
+.kot-del{ background:#3a1014; border:1px solid #7f1d1d; color:#fff; border-radius:8px; width:36px; height:38px; cursor:pointer; font-size:16px; }
+.kot-add{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; } .kot-add select{ flex:1; min-width:180px; width:auto !important; }
+.kot-subt{ text-align:right; font-size:20px; color:#fff; margin-top:10px; }
+.kot-fotos{ display:flex; gap:8px; flex-wrap:wrap; } .kot-foto{ position:relative; width:84px; height:68px; } .kot-foto img{ width:100%; height:100%; object-fit:cover; border-radius:8px; border:1px solid #33343a; }
+.kot-foto button{ position:absolute; top:2px; right:2px; background:rgba(0,0,0,.75); color:#fff; border:none; border-radius:6px; width:22px; height:22px; cursor:pointer; font-size:12px; }
+.kot-foto-add{ width:84px; height:68px; border:2px dashed #666; border-radius:8px; display:flex !important; align-items:center; justify-content:center; font-size:30px !important; color:#fff !important; cursor:pointer; margin:0 !important; }
+.kot-diag{ display:flex; flex-direction:column; gap:10px; padding:6px; } .kot-diag textarea{ font-size:16px !important; } .kot-diag-fila{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; }
+.kot-res{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:7px 4px; border-bottom:1px solid #1f2024; font-size:19px; color:#fff; } .kot-res b{ font-weight:700; }
+.kot-res.tot{ font-size:24px; } .kot-res.deuda b{ color:#ff8a8a; } .kot-res .kot-in{ width:130px !important; }
+.kot-pago,.kot-hist{ display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:6px 2px; border-bottom:1px solid #1f2024; font-size:17px; color:#fff; } .kot-hist span{ color:#bbb; font-size:15px; }
+.kot-pagoform{ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; margin-top:10px; } .kot-au{ font-size:17px; color:#fff; }
+.kot-totales{ display:grid; grid-template-columns:1fr 1fr 1.4fr; gap:10px; margin-top:12px; }
+.kot-totales > div{ display:flex; justify-content:space-between; align-items:center; gap:8px; padding:12px 16px; border-radius:12px; border:1px solid #3a3b41; background:linear-gradient(180deg,#2a2b30,#141517); font-size:21px; color:#fff; } .kot-totales b{ font-size:24px; }
+.kot-totales .tot{ background:linear-gradient(180deg,#e0141f,#8d0a12); border-color:#ff5a5a; box-shadow:0 0 16px rgba(215,25,32,.45); font-size:23px; font-weight:700; } .kot-totales .tot b{ font-size:30px; }
+#kotAcciones{ grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); }
+.kn-res{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; padding:10px; border:1px solid #3a3b41; border-radius:10px; background:#101113; margin:10px 0; } .kn-res span{ display:block; font-size:12px; color:#aaa; } .kn-res b{ color:#fff; font-size:16px; }
+@media (max-width:900px){ .kot-datos,.kot-2col{ grid-template-columns:minmax(0,1fr); } .kot-ingreso{ margin-left:0; } .kot-num{ font-size:30px; } .kot-totales{ grid-template-columns:1fr; } }
+
+/* ====== Legibilidad (letras y colores) ====== */
+h1,h2,h3,.marca-nombre,nav.tabs button,.fila-titulo h2{ font-family:'Montserrat','Segoe UI',Arial,sans-serif !important; font-weight:800; color:#fff; letter-spacing:0; }
+.fila-titulo h2{ font-size:24px; }
+.modal{ background:#1c1d21 !important; border:1px solid #3d3e45; box-shadow:0 20px 60px rgba(0,0,0,.7); -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+.overlay{ background:rgba(0,0,0,.82) !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+.modal h3{ font-size:23px !important; font-weight:800; color:#fff !important; margin-bottom:16px; padding-bottom:10px; border-bottom:2px solid #d71920; }
+label,.modal label{ font-size:14.5px !important; font-weight:600; color:#ececef !important; }
+input[type="text"],input[type="number"],input[type="date"],input[type="time"],input[type="email"],input[type="tel"],input[type="password"],input[type="search"],input:not([type]),select,textarea,.modal input{
+    background:#0c0d0f !important; border:1px solid #6a6b73 !important; font-size:16px !important; color:#fff !important; }
+input:focus,select:focus,textarea:focus{ border-color:#ff3b3b !important; box-shadow:0 0 0 2px rgba(255,59,59,.25); }
+::placeholder{ color:#a9a9b1 !important; opacity:1; }
+select option{ background:#1c1d21; color:#fff; }
+.modal p,.modal li{ color:#dcdce0; }
+.btn-cancelar{ color:#fff !important; border-color:#6a6b73 !important; }
+.vacio,.km-vacio{ color:#c4c4ca !important; }
+
+
+/* ajustes OT */
+select.kot-estado.kot-e0{ background:#52525b !important; }
+select.kot-estado.kot-e1{ background:#1d6fd6 !important; }
+select.kot-estado.kot-e2{ background:#b86e00 !important; }
+select.kot-estado.kot-e3{ background:#c2410c !important; }
+select.kot-estado.kot-e4{ background:#15803d !important; }
+select.kot-estado.kot-e5{ background:#0f766e !important; }
+select.kot-estado.kot-e6{ background:#7f1d1d !important; }
+.kot-item .km-cl-item-txt .n{ white-space:normal !important; overflow:visible !important; } .kot-item .kot-badge{ display:inline-block; margin:3px 0 0 0; } .kot-item .km-cl-item-txt .t{ font-size:15px; }
+.kot-fila .kot-in.d{ flex:1 1 calc(100% - 40px); }
 </style>
 </head>
 
@@ -4736,7 +4801,7 @@ img.kv-etq{ border-radius:50%; background:#fff; flex-shrink:0; box-shadow:0 0 0 
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 01-2-2v-1.4a2 2 0 01.4-1.2L5.5 9a2 2 0 011.6-.8h9.8a2 2 0 011.6.8l2.1 3.4a2 2 0 01.4 1.2V15a2 2 0 01-2 2"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
             Vehículos
         </button>
-        <button class="sidebar-nav-btn" data-roles="admin,recepcion,mecanico" onclick="cambiarTab('clientes')">
+        <button class="sidebar-nav-btn" data-nav="ordenes" data-roles="admin,recepcion,mecanico" onclick="cambiarTab('ordenes')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h6"/></svg>
             Órdenes de Trabajo
         </button>
@@ -5290,6 +5355,23 @@ img.kv-etq{ border-radius:50%; background:#fff; flex-shrink:0; box-shadow:0 0 0 
             <section class="km-cl-ficha" id="kvFicha"></section>
         </div>
         <div class="km-cl-acciones" id="kvAcciones"></div>
+    </section>
+
+    <section class="seccion" id="tab-ordenes">
+        <div class="km-cl-titulo">Órdenes de Trabajo<small>Alta, seguimiento y cierre de trabajos</small></div>
+        <div class="km-cl-barra">
+            <button class="km-cl-nuevo" onclick="kotNueva()"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nueva orden</button>
+            <div class="km-cl-buscar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="text" id="kotBuscar" placeholder="Buscar por N° de orden, patente, cliente o vehículo..." oninput="kotBuscarCambio(this.value)" autocomplete="off"></div>
+        </div>
+        <div class="km-cl-grid">
+            <aside class="km-cl-lista">
+                <div class="km-cl-lista-tit"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h6"/></svg>Órdenes (<span id="kotTotal">0</span>)</div>
+                <div id="kotItems"></div>
+                <div class="km-cl-pag" id="kotPag"></div>
+            </aside>
+            <section class="km-cl-ficha" id="kotDetalle"></section>
+        </div>
+        <div class="km-cl-acciones" id="kotAcciones"></div>
     </section>
 
     <section class="seccion" id="tab-turnos">
@@ -7143,6 +7225,25 @@ img.kv-etq{ border-radius:50%; background:#fff; flex-shrink:0; box-shadow:0 0 0 
     </div>
 </div>
 
+<div class="overlay" id="modalNuevaOT">
+    <div class="modal" style="max-width:520px;">
+        <button class="modal-cerrar-x" onclick="document.getElementById('modalNuevaOT').classList.remove('abierto')" title="Cerrar" aria-label="Cerrar">✕</button>
+        <h3>Nueva orden de trabajo</h3>
+        <label style="margin-top:0;">Buscá por patente, cliente, marca o modelo</label>
+        <input type="text" id="knBuscar" placeholder="Ej: AB123CD o Pérez" oninput="knLista(this.value)" autocomplete="off">
+        <div id="knLista" style="margin-top:8px;max-height:200px;overflow:auto;"></div>
+        <div id="knResumen"></div>
+        <div class="kv-campo"><label>Kilometraje de ingreso</label><input type="number" id="knKm" placeholder="Ej: 127450"></div>
+        <div class="kv-campo"><label>¿Qué problema cuenta el cliente? (opcional)</label><textarea id="knProblema" rows="2" placeholder="Ruido al frenar, service, etc."></textarea></div>
+        <p style="font-size:13px;margin-top:10px;">¿Cliente o vehículo nuevo? <a href="#" style="color:#ff8a8a;font-weight:700;" onclick="event.preventDefault(); document.getElementById('modalNuevaOT').classList.remove('abierto'); abrirModalIngresarVehiculo();">Cargalo acá</a> y después creá la orden.</p>
+        <div class="modal-botones">
+            <button class="btn-cancelar" onclick="knCrear(true)">Guardar borrador</button>
+            <button class="btn-red" onclick="knCrear(false)">Crear orden</button>
+        </div>
+        <p id="knMsg" style="font-size:14px;"></p>
+    </div>
+</div>
+
 <div class="overlay" id="modalQRVehiculo">
     <div class="modal" style="text-align:center;">
         <button class="modal-cerrar-x" onclick="cerrarModales()" title="Cerrar" aria-label="Cerrar">✕</button>
@@ -8528,6 +8629,7 @@ function kmClRender(ahora) {
 
 function kmClRenderAhora() {
     try { kvRenderSiActiva(); } catch (e) { console.error("KM Vehículos:", e); }
+    try { kotRenderSiActiva(); } catch (e) { console.error("KM Órdenes:", e); }
     const elItems = document.getElementById("kmClItems");
     if (!elItems) return;
 
@@ -8683,7 +8785,7 @@ window.kmAccion = function (tipo) {
     const setv = (idSel, fn) => { const s = document.getElementById(idSel); if (s) { if (fn) fn(); } };
     if (tipo === "orden") {
         if (!vid) { alert("Primero elegí un vehículo del cliente (o agregá uno)."); return; }
-        window.abrirModalOrdenTrabajo(vid);
+        window.kotNueva(vid);
     } else if (tipo === "turno") {
         window.abrirModalTurno();
         document.getElementById("tCliente").value = c.id; window.actualizarVehiculosTurno();
@@ -8999,7 +9101,7 @@ function kvRenderAcciones() {
 window.kvAccion = function (tipo) {
     const v = vehiculosCache.find(x => x.id === kvSel); if (!v) return;
     const c = kvClienteDe(v);
-    if (tipo === "orden") { window.abrirModalOrdenTrabajo(v.id); return; }
+    if (tipo === "orden") { window.kotNueva(v.id); return; }
     if (!c && tipo !== "orden") { alert("Este vehículo no tiene titular. Usá Cambiar titular primero."); return; }
     if (tipo === "turno") {
         window.abrirModalTurno(); document.getElementById("tCliente").value = c.id; window.actualizarVehiculosTurno(); document.getElementById("tVehiculo").value = v.id;
@@ -9013,6 +9115,447 @@ window.kvAccion = function (tipo) {
         const neg = (typeof configuracionActual !== "undefined" && configuracionActual.nombreNegocio) || "KM26 Performance";
         window.open(`https://wa.me/549${tel}?text=${encodeURIComponent("Hola " + (c.nombre || "") + "! Te escribimos de " + neg + " por tu " + ((v.marca || "") + " " + (v.modelo || "")).trim() + " (" + (v.patente || "") + ").")}`, "_blank");
     }
+};
+
+// ====== KM26 · Módulo Órdenes de Trabajo ======
+const KOT_ESTADOS = ["Borrador", "En diagnóstico", "Esperando autorización", "En reparación", "Lista para entregar", "Finalizada", "Cancelada"];
+const KOT_COLOR = { "Borrador": "#52525b", "En diagnóstico": "#1d6fd6", "Esperando autorización": "#b86e00", "En reparación": "#c2410c", "Lista para entregar": "#15803d", "Finalizada": "#0f766e", "Cancelada": "#7f1d1d" };
+const KOT_LEGACY = { "Pendiente": "Borrador", "Esperando aprobación": "Esperando autorización", "Esperando repuesto": "En reparación", "Listo": "Lista para entregar", "Entregado": "Finalizada" };
+// estado de la orden -> estado del vehículo en el taller (lo que ve el Inicio)
+const KOT_A_TALLER = { "En diagnóstico": "Esperando aprobación", "Esperando autorización": "Esperando aprobación", "En reparación": "En reparación", "Lista para entregar": "Terminado", "Finalizada": "", "Cancelada": "" };
+
+let kotSel = null, kotTab = "trabajo", kotPagina = 1, kotFiltro = "", kotTimer = null, kotNV = null;
+const KOT_POR_PAG = 5;
+
+function kotEstado(o) { return KOT_LEGACY[o.estado] || o.estado || "Borrador"; }
+function kotNum(o) { return "OT-" + String(o.numero || 0).padStart(5, "0"); }
+function kotUsuario() {
+    try { const u = usuariosCache.find(x => x.email === usuarioActual.email); return (u && u.nombre) || (usuarioActual && usuarioActual.email) || ""; } catch (e) { return ""; }
+}
+function kotFechaHora(d) {
+    if (!d) return "—";
+    const p = n => String(n).padStart(2, "0");
+    return p(d.getDate()) + "/" + p(d.getMonth() + 1) + "/" + d.getFullYear() + " - " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+function kotFechaIngreso(o) { return toDateSegura(o.creado) || (o.fechaIngreso ? new Date(o.fechaIngreso + "T12:00:00") : null); }
+function kotN(x) { return Number(x) || 0; }
+
+function kotTotales(o) {
+    let servicios = 0, mano = 0, repuestos = 0;
+    (o.trabajos || []).forEach(t => { const c = kotN(t.cantidad) || 1; servicios += kotN(t.precio) * c; mano += kotN(t.manoObra) * c; });
+    (o.repuestosOrden || []).forEach(r => { repuestos += (kotN(r.cantidad) || 1) * kotN(r.precio); });
+    const subtotal = servicios + mano + repuestos;
+    const descuento = Math.min(kotN(o.descuento), subtotal);
+    const total = subtotal - descuento;
+    const cobrado = (o.pagos || []).reduce((a, p) => a + kotN(p.monto), 0);
+    return { servicios, mano, repuestos, subtotal, descuento, total, cobrado, saldo: total - cobrado };
+}
+
+function kotFiltradas() {
+    const q = kotFiltro.trim().toLowerCase();
+    const lista = ordenesTrabajoCache.slice().sort((a, b) => kotN(b.numero) - kotN(a.numero));
+    if (!q) return lista;
+    const qp = q.replace(/[^a-z0-9]/g, "");
+    return lista.filter(o => {
+        const v = vehiculosCache.find(x => x.id === o.vehiculoId) || {};
+        const c = clientesCache.find(x => x.id === (v.clienteId || o.clienteId)) || {};
+        return kotNum(o).toLowerCase().includes(q) || String(o.numero || "") === q.replace(/\D/g, "") && q.replace(/\D/g, "") !== "" ||
+            (qp && String(v.patente || o.patente || "").toLowerCase().replace(/[^a-z0-9]/g, "").includes(qp)) ||
+            kmNombreCl(c).toLowerCase().includes(q) ||
+            String(v.marca || "").toLowerCase().includes(q) || String(v.modelo || "").toLowerCase().includes(q);
+    });
+}
+
+window.kotBuscarCambio = function (v) {
+    kotFiltro = v || ""; kotPagina = 1;
+    const l = kotFiltradas();
+    if (l.length && !l.some(o => o.id === kotSel)) kotSel = l[0].id;
+    kotRender(true);
+};
+window.kotElegir = function (id) { kotSel = id; kotTab = "trabajo"; kotRender(true); };
+window.kotPag = function (d) { kotPagina += d; kotRender(true); };
+window.kotTabSet = function (t) { kotTab = t; kotRender(true); };
+
+function kotRender(ahora) {
+    clearTimeout(kotTimer);
+    if (ahora) return kotRenderAhora(true);
+    kotTimer = setTimeout(() => kotRenderAhora(false), 80);
+}
+function kotRenderSiActiva() {
+    const t = document.getElementById("tab-ordenes");
+    if (t && t.classList.contains("activa")) kotRenderAhora(false);
+}
+
+function kotRenderAhora(forzar) {
+    const elItems = document.getElementById("kotItems");
+    if (!elItems) return;
+    const lista = kotFiltradas();
+    document.getElementById("kotTotal").textContent = lista.length === ordenesTrabajoCache.length ? ordenesTrabajoCache.length : lista.length + " de " + ordenesTrabajoCache.length;
+    if (!kotSel || !ordenesTrabajoCache.some(o => o.id === kotSel)) kotSel = lista.length ? lista[0].id : null;
+    const paginas = Math.max(1, Math.ceil(lista.length / KOT_POR_PAG));
+    if (kotPagina > paginas) kotPagina = paginas;
+    if (kotPagina < 1) kotPagina = 1;
+    const pag = lista.slice((kotPagina - 1) * KOT_POR_PAG, kotPagina * KOT_POR_PAG);
+    elItems.innerHTML = pag.length ? pag.map(o => {
+        const v = vehiculosCache.find(x => x.id === o.vehiculoId) || {};
+        const e = kotEstado(o);
+        return `<div class="km-cl-item kot-item ${o.id === kotSel ? "sel" : ""}" onclick="kotElegir('${o.id}')">
+            <span class="km-cl-av">${KMI.doc}</span>
+            <div class="km-cl-item-txt"><div class="n">${kotNum(o)} <span class="kot-badge" style="background:${KOT_COLOR[e] || "#52525b"}">${escapar(e)}</span></div>
+            <div class="t">${escapar(v.patente || o.patente || "")} – ${escapar(((v.marca || "") + " " + (v.modelo || "")).trim())}</div></div>
+            <span class="km-cl-chev">${KMI.chev}</span></div>`;
+    }).join("") : `<div class="km-vacio">No hay órdenes. Creá una con "Nueva orden".</div>`;
+    document.getElementById("kotPag").innerHTML = paginas > 1 ? `<button onclick="kotPag(-1)" ${kotPagina <= 1 ? "disabled" : ""}>‹</button><span>${kotPagina} / ${paginas}</span><button onclick="kotPag(1)" ${kotPagina >= paginas ? "disabled" : ""}>›</button>` : "";
+
+    // si el usuario está escribiendo en la ficha, no se la redibuja (se perdería el cursor)
+    const det = document.getElementById("kotDetalle");
+    const ae = document.activeElement;
+    if (!forzar && det && ae && det.contains(ae) && /INPUT|TEXTAREA|SELECT/.test(ae.tagName)) return;
+    kotRenderDetalle();
+}
+
+function kotCampo(label, id, valor, tipo, extra) {
+    return `<div class="kv-campo"><label>${label}</label><input id="${id}" type="${tipo || "text"}" value="${escapar(valor == null ? "" : valor)}" ${extra || ""}></div>`;
+}
+
+function kotRenderDetalle() {
+    const el = document.getElementById("kotDetalle");
+    const o = ordenesTrabajoCache.find(x => x.id === kotSel);
+    const bar = document.getElementById("kotAcciones");
+    if (!o) { el.innerHTML = `<div class="km-vacio" style="padding:40px 10px;text-align:center;">Elegí una orden de la lista o creá una nueva.</div>`; bar.style.display = "none"; return; }
+    bar.style.display = "grid";
+    const v = vehiculosCache.find(x => x.id === o.vehiculoId) || {};
+    const c = clientesCache.find(x => x.id === (v.clienteId || o.clienteId)) || null;
+    const tel = c ? String(c.telefono || "").replace(/\D/g, "") : "";
+    const e = kotEstado(o), T = kotTotales(o);
+    const cerrada = e === "Finalizada" || e === "Cancelada";
+
+    let h = `<div class="kot-cab"><div class="kot-num">${KMI.doc}<span>${kotNum(o)}</span></div>
+        <select class="kot-estado kot-e${KOT_ESTADOS.indexOf(e)}" onchange="kotCambiarEstado(this.value)">${KOT_ESTADOS.map(x => `<option value="${x}" ${x === e ? "selected" : ""}>${x}</option>`).join("")}</select>
+        <div class="kot-ingreso">Ingreso: ${kotFechaHora(kotFechaIngreso(o))}</div></div>
+    <div class="kot-datos">
+        <div class="kot-veh"><div class="kv-foto" style="width:90px;height:60px;">${KMI.car}</div>
+            <div><div class="kot-vn">${escapar(((v.marca || "") + " " + (v.modelo || "")).trim() || "Vehículo")}</div><div class="kv-pat" style="font-size:20px;"><span class="ar">AR</span>${escapar(v.patente || o.patente || "")}</div></div>
+            <div class="kot-vd"><div><span>Año</span> ${escapar(v.anio || "—")}</div><div><span>Motor</span> ${escapar(v.motor || "—")}</div><div><span>Km</span> ${v.kilometraje ? Number(v.kilometraje).toLocaleString("es-AR") : "—"}</div></div></div>
+        <div class="kot-cli">${KMI.user}<div><div class="kot-cn">${c ? escapar(kmNombreCl(c)) : "Sin cliente"}</div>${c && c.telefono ? (tel ? `<a href="https://wa.me/549${tel}" target="_blank" rel="noopener" class="kot-tel">${KMI.wa}${escapar(c.telefono)}</a>` : escapar(c.telefono)) : ""}</div></div>
+    </div>`;
+
+    const tabs = [["trabajo", "Trabajo / Servicios", KMI.list], ["diag", "Diagnóstico", KMI.edit], ["rep", "Repuestos e Insumos", KMI.doc], ["cobro", "Cobro y Cierre", KMI.cash]];
+    h += `<div class="km-tabs">${tabs.map(t => `<button class="${kotTab === t[0] ? "act" : ""}" onclick="kotTabSet('${t[0]}')">${t[2]}${t[1]}</button>`).join("")}</div>`;
+
+    const dis = cerrada ? "disabled" : "";
+    let cont = "";
+    if (kotTab === "trabajo") {
+        const cat = (typeof serviciosCache !== "undefined" ? serviciosCache : []).slice().sort((a, b) => String(a.nombre).localeCompare(String(b.nombre), "es"));
+        cont = `<div class="kot-2col"><div class="kot-box"><div class="kot-box-tit">Servicios del trabajo</div>
+            ${(o.trabajos || []).map((t, i) => `<div class="kot-fila">
+                <input type="checkbox" class="kot-chk" ${t.hecho ? "checked" : ""} ${dis} onchange="kotTrabajoSet(${i},'hecho',this.checked)" title="Hecho">
+                <input class="kot-in d" value="${escapar(t.descripcion || "")}" ${dis} placeholder="Servicio" onchange="kotTrabajoSet(${i},'descripcion',this.value)">
+                <input class="kot-in n" type="number" min="1" value="${kotN(t.cantidad) || 1}" ${dis} title="Cantidad" onchange="kotTrabajoSet(${i},'cantidad',this.value)">
+                <label class="kot-mini">Precio<input class="kot-in n" type="number" value="${t.precio == null ? "" : t.precio}" ${dis} onchange="kotTrabajoSet(${i},'precio',this.value)"></label>
+                <label class="kot-mini">M. obra<input class="kot-in n" type="number" value="${t.manoObra == null ? "" : t.manoObra}" ${dis} onchange="kotTrabajoSet(${i},'manoObra',this.value)"></label>
+                ${cerrada ? "" : `<button class="kot-del" onclick="kotTrabajoDel(${i})" title="Quitar">✕</button>`}</div>`).join("") || `<div class="km-vacio">Todavía no cargaste servicios.</div>`}
+            ${cerrada ? "" : `<div class="kot-add"><select id="kotCat"><option value="">Elegir del catálogo...</option>${cat.map(s => `<option value="${s.id}">${escapar(s.nombre)}${s.precio ? " — " + formatoPlata(s.precio) : ""}</option>`).join("")}</select>
+            <button class="km-btn-sec" onclick="kotAgregarServicio()">＋ Agregar servicio</button></div>`}</div>
+            <div class="kot-col2"><div class="kot-box"><div class="kot-box-tit">Observaciones</div>
+              <textarea id="kotObs" rows="4" ${dis} placeholder="Qué se hace, qué se recomienda..." onchange="kotGuardarCampo('observaciones', this.value)">${escapar(o.observaciones || "")}</textarea></div>
+            <div class="kot-box"><div class="kot-box-tit">Fotos (${(o.fotos || []).length})</div><div class="kot-fotos">
+              ${(o.fotos || []).map((u, i) => `<div class="kot-foto"><a href="${escapar(u)}" target="_blank" rel="noopener"><img src="${escapar(u)}" alt="Foto ${i + 1}"></a>${cerrada ? "" : `<button onclick="kotFotoDel(${i})" title="Quitar">✕</button>`}</div>`).join("")}
+              ${cerrada ? "" : `<label class="kot-foto-add" title="Agregar fotos">＋<input type="file" accept="image/*" multiple style="display:none" onchange="kotFotosSubir(this.files)"></label>`}</div><div id="kotFotoMsg" class="kv-nota"></div></div></div></div>`;
+    } else if (tab_diag()) {
+        const d = o.diagnostico || {};
+        cont = `<div class="kot-diag">
+            <div class="kv-campo"><label>Descripción del problema (lo que cuenta el cliente)</label><textarea id="kd-problema" rows="2" ${dis} onchange="kotDiag('problema',this.value)">${escapar(d.problema || "")}</textarea></div>
+            <div class="kv-campo"><label>Diagnóstico del mecánico</label><textarea id="kd-diagnostico" rows="2" ${dis} onchange="kotDiag('diagnostico',this.value)">${escapar(d.diagnostico || "")}</textarea></div>
+            <div class="kv-campo"><label>Trabajos recomendados</label><textarea id="kd-recomendados" rows="2" ${dis} onchange="kotDiag('recomendados',this.value)">${escapar(d.recomendados || "")}</textarea></div>
+            <div class="kv-campo"><label>Daños preexistentes</label><textarea id="kd-danos" rows="2" ${dis} onchange="kotDiag('danos',this.value)">${escapar(d.danos || "")}</textarea></div>
+            <div class="kot-diag-fila">${kotCampo("Kilometraje de ingreso", "kd-km", o.kilometraje, "number", `${dis} onchange="kotGuardarCampo('kilometraje', parseInt(this.value,10)||null)"`)}
+              <div class="kv-campo"><label>Mecánico</label><select id="kd-mec" ${dis} onchange="kotGuardarCampo('mecanico', this.value||null)"><option value="">Sin asignar</option>${usuariosCache.filter(u => u.rol === "mecanico").map(u => `<option value="${escapar(u.nombre)}" ${o.mecanico === u.nombre ? "selected" : ""}>${escapar(u.nombre)}</option>`).join("")}</select></div></div></div>`;
+    } else if (kotTab === "rep") {
+        cont = `<div class="kot-box"><div class="kot-box-tit">Repuestos e insumos usados (carga manual)</div>
+            ${(o.repuestosOrden || []).map((r, i) => `<div class="kot-fila">
+                <input class="kot-in d" value="${escapar(r.descripcion || "")}" ${dis} placeholder="Descripción" onchange="kotRepSet(${i},'descripcion',this.value)">
+                <input class="kot-in n" type="number" min="1" value="${kotN(r.cantidad) || 1}" ${dis} title="Cantidad" onchange="kotRepSet(${i},'cantidad',this.value)">
+                <label class="kot-mini">Precio<input class="kot-in n" type="number" value="${r.precio == null ? "" : r.precio}" ${dis} onchange="kotRepSet(${i},'precio',this.value)"></label>
+                ${cerrada ? "" : `<button class="kot-del" onclick="kotRepDel(${i})" title="Quitar">✕</button>`}</div>`).join("") || `<div class="km-vacio">No cargaste repuestos ni insumos.</div>`}
+            ${cerrada ? "" : `<div class="kot-add"><button class="km-btn-sec" onclick="kotRepAdd()">＋ Agregar repuesto / insumo</button></div>`}
+            <div class="kot-subt">Total repuestos: <b>${formatoPlata(T.repuestos)}</b></div></div>`;
+    } else {
+        const au = o.autorizacion || null;
+        cont = `<div class="kot-2col"><div class="kot-box"><div class="kot-box-tit">Resumen</div>
+            <div class="kot-res"><span>Servicios</span><b>${formatoPlata(T.servicios)}</b></div><div class="kot-res"><span>Mano de obra</span><b>${formatoPlata(T.mano)}</b></div><div class="kot-res"><span>Repuestos</span><b>${formatoPlata(T.repuestos)}</b></div>
+            <div class="kot-res"><span>Descuento ($)</span><input class="kot-in n" type="number" value="${o.descuento || ""}" ${dis} onchange="kotGuardarCampo('descuento', parseFloat(this.value)||0)"></div>
+            <div class="kot-res tot"><span>Total de la orden</span><b>${formatoPlata(T.total)}</b></div>
+            <div class="kot-res"><span>Cobrado</span><b style="color:#5fe08a">${formatoPlata(T.cobrado)}</b></div>
+            <div class="kot-res ${T.saldo > 0 ? "deuda" : ""}"><span>Saldo pendiente</span><b>${formatoPlata(Math.max(0, T.saldo))}</b></div>
+            <div class="kot-box-tit" style="margin-top:12px;">Próximo service (se aplica al finalizar)</div>
+            <div class="kot-diag-fila">${kotCampo("Fecha", "kp-fecha", (o.proximo || {}).fecha, "date", `${dis} onchange="kotProx()"`)}${kotCampo("Km", "kp-km", (o.proximo || {}).km, "number", `${dis} onchange="kotProx()"`)}</div></div>
+          <div class="kot-col2"><div class="kot-box"><div class="kot-box-tit">Pagos</div>
+            ${(o.pagos || []).map((p, i) => `<div class="kot-pago"><span>${escapar(p.tipo || "Pago")} · ${escapar(p.medio || "")}</span><span>${(p.fecha ? kotFechaHora(new Date(p.fecha)) : "")}</span><b>${formatoPlata(p.monto)}</b></div>`).join("") || `<div class="km-vacio">Todavía no hay pagos.</div>`}
+            ${cerrada ? "" : `<div class="kot-pagoform"><select id="kpMedio"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option></select>
+              <select id="kpTipo"><option>Seña</option><option>Pago parcial</option><option ${T.saldo > 0 ? "selected" : ""}>Pago final</option></select>
+              <input id="kpMonto" type="number" placeholder="Monto" value="${T.saldo > 0 ? T.saldo : ""}"><button class="km-btn-rojo" onclick="kotRegistrarPago()">Registrar pago</button></div>`}</div>
+            <div class="kot-box"><div class="kot-box-tit">Autorización del cliente</div>
+              <div class="kot-au">${au ? `<b>${escapar(au.estado)}</b> · enviado ${au.fechaEnvio ? kotFechaHora(new Date(au.fechaEnvio)) : "—"} por ${formatoPlata(au.importe)}${au.fechaRespuesta ? " · respondió " + kotFechaHora(new Date(au.fechaRespuesta)) : ""}` : "Todavía no se envió el presupuesto."}</div>
+              ${au && au.estado === "Enviado" ? `<div class="kv-btns" style="margin-top:8px;"><button class="km-btn-wa" onclick="kotAutorizar('Aprobado')">El cliente aprobó</button><button class="km-btn-sec" onclick="kotAutorizar('Rechazado')">El cliente rechazó</button></div>` : ""}</div>
+            <div class="kot-box"><div class="kot-box-tit">Historial de estados</div>
+              ${(o.estadoHistorial || []).slice().reverse().map(x => `<div class="kot-hist"><b>${escapar(x.estado)}</b><span>${x.fecha ? kotFechaHora(new Date(x.fecha)) : ""} · ${escapar(x.usuario || "")}</span></div>`).join("") || `<div class="km-vacio">Sin cambios registrados.</div>`}</div></div></div>`;
+    }
+    h += `<div class="km-tab-cont kot-cont">${cont}</div>
+    <div class="kot-totales"><div><span>Subtotal</span><b>${formatoPlata(T.subtotal)}</b></div><div><span>Descuento</span><b>${formatoPlata(T.descuento)}</b></div><div class="tot"><span>TOTAL OT</span><b>${formatoPlata(T.total)}</b></div></div>`;
+    el.innerHTML = h;
+
+    bar.innerHTML = `<button onclick="kotImprimir(false)">${KMI.doc}Imprimir OT</button><button onclick="kotImprimir(true)">${KMI.doc}Exportar PDF</button>
+        <button class="verde" onclick="kotWhatsApp()">${KMI.wa}Enviar por WhatsApp</button>
+        ${cerrada ? "" : `<button class="verde" onclick="kotFinalizar()">✓ Finalizar orden</button>`}`;
+}
+function tab_diag() { return kotTab === "diag"; }
+
+// ---------- escritura ----------
+async function kotUpd(campos) {
+    const o = ordenesTrabajoCache.find(x => x.id === kotSel); if (!o) return;
+    try { await updateDoc(doc(db, "ordenesTrabajo", o.id), campos); }
+    catch (e) { alert("No se pudo guardar: " + e.message); }
+}
+window.kotGuardarCampo = function (campo, valor) { kotUpd({ [campo]: valor }); };
+window.kotDiag = function (campo, valor) { const o = ordenesTrabajoCache.find(x => x.id === kotSel); if (!o) return; kotUpd({ diagnostico: { ...(o.diagnostico || {}), [campo]: valor } }); };
+window.kotProx = function () { kotUpd({ proximo: { fecha: document.getElementById("kp-fecha").value || "", km: parseInt(document.getElementById("kp-km").value, 10) || null } }); };
+
+function kotArr(campo) { const o = ordenesTrabajoCache.find(x => x.id === kotSel); return ((o && o[campo]) || []).map(x => ({ ...x })); }
+window.kotTrabajoSet = function (i, campo, val) {
+    const a = kotArr("trabajos"); if (!a[i]) return;
+    a[i][campo] = ["precio", "manoObra"].includes(campo) ? (val === "" ? null : parseFloat(val) || 0) : campo === "cantidad" ? Math.max(1, parseInt(val, 10) || 1) : val;
+    kotUpd({ trabajos: a }).then(() => kotRender(true));
+};
+window.kotTrabajoDel = function (i) { const a = kotArr("trabajos"); a.splice(i, 1); kotUpd({ trabajos: a }); };
+window.kotAgregarServicio = function () {
+    const a = kotArr("trabajos");
+    const id = document.getElementById("kotCat").value;
+    const s = id ? serviciosCache.find(x => x.id === id) : null;
+    a.push({ descripcion: s ? s.nombre : "", precio: s ? kotN(s.precio) : null, manoObra: null, cantidad: 1, hecho: false });
+    kotUpd({ trabajos: a });
+};
+window.kotRepSet = function (i, campo, val) {
+    const a = kotArr("repuestosOrden"); if (!a[i]) return;
+    a[i][campo] = campo === "precio" ? (val === "" ? null : parseFloat(val) || 0) : campo === "cantidad" ? Math.max(1, parseInt(val, 10) || 1) : val;
+    kotUpd({ repuestosOrden: a }).then(() => kotRender(true));
+};
+window.kotRepDel = function (i) { const a = kotArr("repuestosOrden"); a.splice(i, 1); kotUpd({ repuestosOrden: a }); };
+window.kotRepAdd = function () { const a = kotArr("repuestosOrden"); a.push({ descripcion: "", cantidad: 1, precio: null }); kotUpd({ repuestosOrden: a }); };
+
+// ---------- estados ----------
+async function kotCambiarEstadoDe(o, nuevo) {
+    const hist = (o.estadoHistorial || []).concat([{ estado: nuevo, fecha: new Date().toISOString(), usuario: kotUsuario() }]);
+    const datos = { estado: nuevo, estadoHistorial: hist };
+    if (nuevo === "Finalizada" || nuevo === "Cancelada") datos.fechaFinalizacion = new Date().toISOString().slice(0, 10);
+    await updateDoc(doc(db, "ordenesTrabajo", o.id), datos);
+    if (o.vehiculoId && Object.prototype.hasOwnProperty.call(KOT_A_TALLER, nuevo)) {
+        try { await Promise.race([window.cambiarEstadoTaller(o.vehiculoId, KOT_A_TALLER[nuevo]), new Promise(r => setTimeout(r, 4000))]); } catch (e) { console.warn(e); }
+    }
+}
+window.kotCambiarEstado = async function (nuevo) {
+    const o = ordenesTrabajoCache.find(x => x.id === kotSel); if (!o || kotEstado(o) === nuevo) return;
+    if (nuevo === "Finalizada") { kotRender(true); return window.kotFinalizar(); }
+    if (nuevo === "Cancelada" && !confirm("¿Cancelar esta orden? El vehículo sale de la lista del taller.")) { kotRender(true); return; }
+    try { await kotCambiarEstadoDe(o, nuevo); } catch (e) { alert("No se pudo cambiar el estado: " + e.message); }
+};
+
+// ---------- pagos ----------
+window.kotRegistrarPago = async function () {
+    const o = ordenesTrabajoCache.find(x => x.id === kotSel); if (!o) return;
+    const monto = parseFloat(document.getElementById("kpMonto").value) || 0;
+    if (monto <= 0) { alert("Poné un monto mayor a cero."); return; }
+    const medio = document.getElementById("kpMedio").value, tipo = document.getElementById("kpTipo").value;
+    const T = kotTotales(o);
+    if (T.total > 0 && monto > T.saldo + 0.5 && !confirm(`El pago (${formatoPlata(monto)}) supera el saldo (${formatoPlata(Math.max(0, T.saldo))}). ¿Registrarlo igual?`)) return;
+    const v = vehiculosCache.find(x => x.id === o.vehiculoId) || {};
+    const c = clientesCache.find(x => x.id === (v.clienteId || o.clienteId));
+    try {
+        const pagos = (o.pagos || []).concat([{ monto, medio, tipo, fecha: new Date().toISOString(), usuario: kotUsuario() }]);
+        await updateDoc(doc(db, "ordenesTrabajo", o.id), { pagos });
+        await addDoc(collection(db, "caja"), { tipo: "Ingreso", descripcion: `${tipo} ${kotNum(o)} - ${v.patente || o.patente || ""}${c ? " - " + kmNombreCl(c) : ""}`, monto, medioPago: medio, clienteId: (c && c.id) || null, ordenId: o.id, fecha: serverTimestamp() });
+        window.mostrarToastExito("Pago registrado");
+    } catch (e) { alert("No se pudo registrar el pago: " + e.message); }
+};
+
+// ---------- autorización / WhatsApp ----------
+window.kotAutorizar = async function (res) {
+    const o = ordenesTrabajoCache.find(x => x.id === kotSel); if (!o || !o.autorizacion) return;
+    if (!confirm(`¿Confirmás que el cliente ${res === "Aprobado" ? "APROBÓ" : "RECHAZÓ"} el presupuesto?`)) return;
+    await updateDoc(doc(db, "ordenesTrabajo", o.id), { autorizacion: { ...o.autorizacion, estado: res, fechaRespuesta: new Date().toISOString() } });
+    if (res === "Aprobado" && kotEstado(o) === "Esperando autorización") await kotCambiarEstadoDe({ ...o, autorizacion: undefined }, "En reparación");
+};
+window.kotWhatsApp = async function () {
+    const o = ordenesTrabajoCache.find(x => x.id === kotSel); if (!o) return;
+    const v = vehiculosCache.find(x => x.id === o.vehiculoId) || {};
+    const c = clientesCache.find(x => x.id === (v.clienteId || o.clienteId));
+    const tel = c ? String(c.telefono || "").replace(/\D/g, "") : "";
+    if (!tel) { alert("El cliente no tiene teléfono cargado."); return; }
+    const T = kotTotales(o);
+    const neg = (typeof configuracionActual !== "undefined" && configuracionActual.nombreNegocio) || "KM26 Performance";
+    const lineas = (o.trabajos || []).map(t => `• ${t.descripcion}`).concat((o.repuestosOrden || []).map(r => `• ${r.descripcion} (x${kotN(r.cantidad) || 1})`));
+    const texto = `Hola ${c.nombre || ""}! Te enviamos el presupuesto de tu ${((v.marca || "") + " " + (v.modelo || "")).trim()} (${v.patente || o.patente || ""}) – ${kotNum(o)}:\n\n${lineas.join("\n") || "(sin detalle)"}\n\nTotal: ${formatoPlata(T.total)}\n\n¿Lo autorizás? Respondé a este mensaje. Gracias! ${neg}`;
+    window.open(`https://wa.me/549${tel}?text=${encodeURIComponent(texto)}`, "_blank");
+    // Se registra el ENVÍO. La aprobación se marca a mano cuando el cliente responde.
+    try {
+        await updateDoc(doc(db, "ordenesTrabajo", o.id), { autorizacion: { estado: "Enviado", importe: T.total, fechaEnvio: new Date().toISOString(), usuario: kotUsuario() } });
+        const e = kotEstado(o);
+        if (e === "Borrador" || e === "En diagnóstico") await kotCambiarEstadoDe(o, "Esperando autorización");
+    } catch (er) { console.warn(er); }
+};
+
+// ---------- finalizar ----------
+window.kotFinalizar = async function () {
+    const o = ordenesTrabajoCache.find(x => x.id === kotSel); if (!o) return;
+    const v = vehiculosCache.find(x => x.id === o.vehiculoId);
+    const T = kotTotales(o);
+    const faltan = [];
+    if (!v) faltan.push("el vehículo");
+    if (!(o.trabajos || []).some(t => (t.descripcion || "").trim())) faltan.push("al menos un servicio");
+    if (faltan.length) { alert("Para finalizar falta cargar: " + faltan.join(" y ") + "."); return; }
+    let msg = `¿Finalizar ${kotNum(o)}?\n\nTotal: ${formatoPlata(T.total)}\nCobrado: ${formatoPlata(T.cobrado)}`;
+    if (T.saldo > 0.5) {
+        msg += `\nSALDO PENDIENTE: ${formatoPlata(T.saldo)}`;
+        if (rolActual !== "admin") { alert(`Hay un saldo pendiente de ${formatoPlata(T.saldo)}. Solo el administrador puede finalizar la orden con saldo pendiente.`); return; }
+        msg += "\n\nComo administrador podés autorizar la finalización con saldo pendiente.";
+    }
+    if (!confirm(msg)) return;
+    try {
+        await kotCambiarEstadoDe(o, "Finalizada");
+        const desc = (o.trabajos || []).map(t => t.descripcion).filter(Boolean).join(" + ");
+        if (!o.historialRegistrado) {
+            await addDoc(collection(db, "historial"), { vehiculoId: o.vehiculoId, descripcion: desc, costo: T.total, ordenId: o.id, kilometraje: o.kilometraje || null, fecha: serverTimestamp() });
+            try { await Promise.race([window.agregarAResumenPublico(o.vehiculoId, desc), new Promise(r => setTimeout(r, 4000))]); } catch (e) { }
+        }
+        const cambios = {};
+        if (o.kilometraje && (!v.kilometraje || o.kilometraje > v.kilometraje)) cambios.kilometraje = o.kilometraje;
+        if (o.proximo && (o.proximo.fecha || o.proximo.km)) { cambios.proximoServiceFecha = o.proximo.fecha || ""; cambios.proximoServiceKm = o.proximo.km || null; }
+        if (Object.keys(cambios).length) await updateDoc(doc(db, "vehiculos", o.vehiculoId), cambios);
+        await updateDoc(doc(db, "ordenesTrabajo", o.id), { historialRegistrado: true, saldoAutorizado: T.saldo > 0.5 ? { monto: T.saldo, por: kotUsuario(), fecha: new Date().toISOString() } : null });
+        window.mostrarToastExito("Orden finalizada");
+    } catch (e) { alert("No se pudo finalizar: " + e.message); }
+};
+
+// ---------- fotos ----------
+function kotComprimir(file) {
+    return new Promise((res, rej) => {
+        const img = new Image(), url = URL.createObjectURL(file);
+        img.onload = () => {
+            const max = 1280, k = Math.min(1, max / Math.max(img.width, img.height));
+            const cv = document.createElement("canvas"); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+            cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
+            cv.toBlob(b => b ? res(b) : rej(new Error("No se pudo procesar la foto")), "image/jpeg", 0.8);
+        };
+        img.onerror = () => rej(new Error("Archivo de imagen inválido")); img.src = url;
+    });
+}
+window.kotFotosSubir = async function (files) {
+    const o = ordenesTrabajoCache.find(x => x.id === kotSel); if (!o || !files || !files.length) return;
+    const msg = document.getElementById("kotFotoMsg");
+    const urls = (o.fotos || []).slice();
+    try {
+        for (let i = 0; i < files.length; i++) {
+            if (msg) msg.textContent = `Subiendo foto ${i + 1} de ${files.length}...`;
+            const blob = await kotComprimir(files[i]);
+            const r = ref(storage, `ordenes/${o.id}/${Date.now()}_${i}.jpg`);
+            await uploadBytes(r, blob);
+            urls.push(await getDownloadURL(r));
+        }
+        await updateDoc(doc(db, "ordenesTrabajo", o.id), { fotos: urls });
+    } catch (e) { if (msg) { msg.textContent = "No se pudieron subir las fotos: " + e.message; msg.style.color = "#ff8a8a"; } }
+};
+window.kotFotoDel = async function (i) {
+    const a = kotArr("fotos"); if (!a[i] || !confirm("¿Quitar esta foto?")) return;
+    const url = a[i]; a.splice(i, 1);
+    await kotUpd({ fotos: a });
+    try { await deleteObject(ref(storage, url)); } catch (e) { }
+};
+
+// ---------- imprimir / PDF ----------
+window.kotImprimir = function (esPdf) {
+    const o = ordenesTrabajoCache.find(x => x.id === kotSel); if (!o) return;
+    const v = vehiculosCache.find(x => x.id === o.vehiculoId) || {};
+    const c = clientesCache.find(x => x.id === (v.clienteId || o.clienteId)) || {};
+    const T = kotTotales(o), d = o.diagnostico || {};
+    const fila = (a, b, cc, dd) => `<tr><td>${a}</td><td class="r">${b}</td><td class="r">${cc}</td><td class="r">${dd}</td></tr>`;
+    const trab = (o.trabajos || []).map(t => fila(escapar(t.descripcion || ""), kotN(t.cantidad) || 1, formatoPlata(kotN(t.precio)), formatoPlata((kotN(t.precio) + kotN(t.manoObra)) * (kotN(t.cantidad) || 1)))).join("");
+    const reps = (o.repuestosOrden || []).map(r => fila(escapar(r.descripcion || ""), kotN(r.cantidad) || 1, formatoPlata(kotN(r.precio)), formatoPlata((kotN(r.cantidad) || 1) * kotN(r.precio)))).join("");
+    const pagos = (o.pagos || []).map(p => `<tr><td>${escapar(p.tipo || "Pago")} · ${escapar(p.medio || "")}</td><td></td><td></td><td class="r">${formatoPlata(p.monto)}</td></tr>`).join("");
+    const w = window.open("", "_blank");
+    if (!w) { alert("El navegador bloqueó la ventana. Permití las ventanas emergentes para este sitio."); return; }
+    w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${kotNum(o)}</title><style>
+        body{font-family:Arial,sans-serif;color:#111;margin:24px;font-size:13px} h1{font-size:22px;margin:0} .top{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #d71920;padding-bottom:10px;margin-bottom:12px}
+        .top img{height:54px} table{width:100%;border-collapse:collapse;margin:8px 0} th{background:#eee;text-align:left} td,th{border:1px solid #ccc;padding:6px} .r{text-align:right} h2{font-size:14px;margin:14px 0 4px;border-left:4px solid #d71920;padding-left:6px}
+        .tot{font-size:18px;font-weight:bold;text-align:right;margin-top:10px} .firma{display:flex;justify-content:space-between;margin-top:50px} .firma div{border-top:1px solid #111;width:40%;text-align:center;padding-top:4px}
+        .hint{background:#fff4c2;padding:8px;margin-bottom:10px;border-radius:6px} @media print{.hint{display:none}}</style></head><body>
+        ${esPdf ? `<div class="hint">Para guardar como PDF: en la ventana de impresión elegí "Guardar como PDF" como destino.</div>` : ""}
+        <div class="top"><div><h1>ORDEN DE TRABAJO ${kotNum(o)}</h1><div>Ingreso: ${kotFechaHora(kotFechaIngreso(o))} · Estado: ${escapar(kotEstado(o))}</div></div><img src="${LOGO_KM26_ETIQUETA}" alt="KM26"></div>
+        <h2>Cliente</h2><div>${escapar(kmNombreCl(c) || "—")} · ${escapar(c.telefono || "")}</div>
+        <h2>Vehículo</h2><div>${escapar(((v.marca || "") + " " + (v.modelo || "")).trim())} · Patente ${escapar(v.patente || o.patente || "")} · Año ${escapar(v.anio || "—")} · Km ingreso ${o.kilometraje ? Number(o.kilometraje).toLocaleString("es-AR") : "—"}</div>
+        ${d.problema ? `<h2>Problema informado</h2><div>${escapar(d.problema)}</div>` : ""}${d.diagnostico ? `<h2>Diagnóstico</h2><div>${escapar(d.diagnostico)}</div>` : ""}${d.danos ? `<h2>Daños preexistentes</h2><div>${escapar(d.danos)}</div>` : ""}
+        <h2>Servicios</h2><table><tr><th>Descripción</th><th class="r">Cant.</th><th class="r">Precio</th><th class="r">Importe</th></tr>${trab || '<tr><td colspan="4">—</td></tr>'}</table>
+        ${reps ? `<h2>Repuestos e insumos</h2><table><tr><th>Descripción</th><th class="r">Cant.</th><th class="r">Precio</th><th class="r">Importe</th></tr>${reps}</table>` : ""}
+        ${o.observaciones ? `<h2>Observaciones</h2><div>${escapar(o.observaciones)}</div>` : ""}
+        <div class="tot">Subtotal ${formatoPlata(T.subtotal)}${T.descuento ? " · Descuento " + formatoPlata(T.descuento) : ""} · TOTAL ${formatoPlata(T.total)}</div>
+        ${pagos ? `<h2>Pagos</h2><table>${pagos}</table><div class="tot" style="font-size:14px">Cobrado ${formatoPlata(T.cobrado)} · Saldo ${formatoPlata(Math.max(0, T.saldo))}</div>` : ""}
+        <div class="firma"><div>Firma del cliente</div><div>KM26 Performance</div></div></body></html>`);
+    w.document.close(); w.focus();
+    setTimeout(() => w.print(), 400);
+};
+
+// ---------- nueva orden (corta) ----------
+window.kotNueva = function (vehiculoId) {
+    kotNV = vehiculoId || null;
+    document.getElementById("knBuscar").value = "";
+    document.getElementById("knProblema").value = "";
+    document.getElementById("knMsg").textContent = "";
+    knLista("");
+    knResumen();
+    document.getElementById("modalNuevaOT").classList.add("abierto");
+    setTimeout(() => document.getElementById("knBuscar").focus(), 100);
+};
+window.knLista = function (q) {
+    q = (q || "").toLowerCase().trim();
+    const qp = q.replace(/[^a-z0-9]/g, "");
+    const l = vehiculosCache.filter(v => {
+        if (!q) return true;
+        const c = clientesCache.find(x => x.id === v.clienteId) || {};
+        return (qp && kvNormPat(v.patente).toLowerCase().includes(qp)) || String(v.marca || "").toLowerCase().includes(q) || String(v.modelo || "").toLowerCase().includes(q) || kmNombreCl(c).toLowerCase().includes(q);
+    }).sort((a, b) => kvNormPat(a.patente).localeCompare(kvNormPat(b.patente))).slice(0, 6);
+    document.getElementById("knLista").innerHTML = l.map(v => {
+        const c = clientesCache.find(x => x.id === v.clienteId) || {};
+        return `<div class="kv-tit-op ${v.id === kotNV ? "sel" : ""}" onclick="knElegir('${v.id}')"><span><b>${escapar(v.patente || "")}</b> · ${escapar(((v.marca || "") + " " + (v.modelo || "")).trim())}</span><small>${escapar(kmNombreCl(c) || "Sin titular")}</small></div>`;
+    }).join("") || `<div class="km-vacio">No hay coincidencias. Si es un cliente o vehículo nuevo, cargalo con el botón de abajo.</div>`;
+};
+window.knElegir = function (id) { kotNV = id; const v = vehiculosCache.find(x => x.id === id); document.getElementById("knKm").value = (v && v.kilometraje) || ""; knLista(document.getElementById("knBuscar").value); knResumen(); };
+function knResumen() {
+    const v = vehiculosCache.find(x => x.id === kotNV);
+    const el = document.getElementById("knResumen");
+    if (!v) { el.innerHTML = `<div class="km-vacio">Elegí un vehículo de la lista.</div>`; return; }
+    const c = clientesCache.find(x => x.id === v.clienteId) || {};
+    if (!document.getElementById("knKm").value) document.getElementById("knKm").value = v.kilometraje || "";
+    el.innerHTML = `<div class="kn-res"><div><span>Cliente</span><b>${escapar(kmNombreCl(c) || "Sin titular")}</b></div><div><span>Teléfono</span><b>${escapar(c.telefono || "—")}</b></div>
+        <div><span>Patente</span><b>${escapar(v.patente || "")}</b></div><div><span>Vehículo</span><b>${escapar(((v.marca || "") + " " + (v.modelo || "")).trim())}</b></div><div><span>Año</span><b>${escapar(v.anio || "—")}</b></div></div>`;
+}
+window.knCrear = async function (borrador) {
+    const v = vehiculosCache.find(x => x.id === kotNV), msg = document.getElementById("knMsg");
+    if (!v) { msg.textContent = "Elegí el vehículo."; msg.style.color = "#ff8a8a"; return; }
+    const estado = borrador ? "Borrador" : "En diagnóstico";
+    const km = parseInt(document.getElementById("knKm").value, 10) || null;
+    try {
+        const numero = ordenesTrabajoCache.reduce((m, o) => Math.max(m, kotN(o.numero)), 0) + 1;
+        const ref0 = await addDoc(collection(db, "ordenesTrabajo"), {
+            clienteId: v.clienteId || null, vehiculoId: v.id, patente: v.patente || "", kilometraje: km, trabajos: [], repuestosOrden: [], repuestosUsados: [], fotos: [], pagos: [], descuento: 0,
+            diagnostico: { problema: document.getElementById("knProblema").value.trim() }, observaciones: "", estado, numero,
+            estadoHistorial: [{ estado, fecha: new Date().toISOString(), usuario: kotUsuario() }], fechaIngreso: new Date().toISOString().slice(0, 10), creado: serverTimestamp()
+        });
+        if (km && (!v.kilometraje || km > v.kilometraje)) await updateDoc(doc(db, "vehiculos", v.id), { kilometraje: km });
+        if (KOT_A_TALLER[estado]) { try { await Promise.race([window.cambiarEstadoTaller(v.id, KOT_A_TALLER[estado]), new Promise(r => setTimeout(r, 4000))]); } catch (e) { } }
+        kotSel = ref0.id; kotTab = "trabajo"; kotFiltro = ""; const inp = document.getElementById("kotBuscar"); if (inp) inp.value = "";
+        document.getElementById("modalNuevaOT").classList.remove("abierto");
+        window.cambiarTab("ordenes");
+        window.mostrarToastExito("Orden " + (borrador ? "guardada como borrador" : "creada"));
+    } catch (e) { msg.textContent = "Error: " + e.message; msg.style.color = "#ff8a8a"; }
 };
 
 function renderClientes(lista) {
@@ -9958,7 +10501,7 @@ window.alternarMasOpcionesSidebar = function () {
 
 window.cambiarTab = function (tab) {
 
-    if (tab === "clientes" || tab === "vehiculos") { try { kmClRender(); } catch (e) { } }
+    if (tab === "clientes" || tab === "vehiculos" || tab === "ordenes") { try { kmClRender(); } catch (e) { } }
 
     // La nav.tabs original (ahora oculta, vive dentro de "Más opciones") solo tiene
     // botones para clientes/vehiculos/turnos/presupuestos/caja/stock/usuarios/reportes.
@@ -10449,7 +10992,7 @@ function renderDashboardKM() {
 
     // Órdenes activas: solo las de vehículos que siguen en el taller (así una orden vieja
     // de un auto ya cobrado/entregado no infla el número).
-    const ordenesActivas = ordenesTrabajoCache.filter(o => idsEnTaller.has(o.vehiculoId) && o.estado !== "Listo" && o.estado !== "Entregado" && o.estado !== "Cancelada");
+    const ordenesActivas = ordenesTrabajoCache.filter(o => idsEnTaller.has(o.vehiculoId) && !["Listo", "Entregado", "Cancelada", "Borrador", "Pendiente", "Lista para entregar", "Finalizada"].includes(o.estado));
 
     const hoy0 = new Date(); hoy0.setHours(0, 0, 0, 0);
     const manana0 = new Date(hoy0); manana0.setDate(hoy0.getDate() + 1);
@@ -17341,6 +17884,7 @@ function escucharOrdenesTrabajo() {
     onSnapshot(q, (snapshot) => {
 
         ordenesTrabajoCache = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        try { kmClRender(); } catch (e) { }
 
         // Si hay una ficha de vehículo abierta, se refresca sola la lista
         // de órdenes que se muestra ahí adentro, y también la línea de
