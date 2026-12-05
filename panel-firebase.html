@@ -4710,6 +4710,52 @@ select.kot-estado.kot-e5{ background:#0f766e !important; }
 select.kot-estado.kot-e6{ background:#7f1d1d !important; }
 .kot-item .km-cl-item-txt .n{ white-space:normal !important; overflow:visible !important; } .kot-item .kot-badge{ display:inline-block; margin:3px 0 0 0; } .kot-item .km-cl-item-txt .t{ font-size:15px; }
 .kot-fila .kot-in.d{ flex:1 1 calc(100% - 40px); }
+
+/* ====== Turnos / Agenda ====== */
+.kt-grid{ display:grid; grid-template-columns:minmax(250px,320px) minmax(0,1fr); gap:16px; align-items:start; }
+.kt-izq{ display:flex; flex-direction:column; gap:14px; min-width:0; }
+.kt-panel{ background:linear-gradient(180deg,#17181b,#0d0e10); border:1px solid #2a2b31; border-radius:16px; padding:12px; box-shadow:0 8px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06); min-width:0; }
+.kt-cal-cab{ display:flex; align-items:center; justify-content:space-between; font-size:22px; color:#fff; margin-bottom:8px; } .kt-cal-cab button{ background:none; border:none; color:#fff; font-size:26px; cursor:pointer; width:40px; }
+.kt-cal-g{ display:grid; grid-template-columns:repeat(7,1fr); gap:4px; text-align:center; } .kt-cal-d{ font-size:14px; color:#cfcfd4; padding:2px 0; }
+.kt-cal-n{ aspect-ratio:1/1; border-radius:8px; border:1px solid #2c2d33; background:linear-gradient(180deg,#25262b,#141517); color:#fff; font-size:17px; cursor:pointer; position:relative; font-family:inherit; }
+.kt-cal-n.hoy{ border-color:#ff8a8a; } .kt-cal-n.sel{ background:linear-gradient(180deg,#e0141f,#8d0a12); border-color:#ff5a5a; box-shadow:0 0 12px rgba(215,25,32,.5); font-weight:700; }
+.kt-cal-n.tiene::after{ content:""; position:absolute; bottom:3px; left:50%; width:5px; height:5px; margin-left:-2.5px; border-radius:50%; background:#22c55e; }
+.kt-filtros-tit{ display:flex; align-items:center; gap:10px; font-size:24px; font-weight:700; color:#fff; margin:2px 4px 8px; }
+.kt-filtro{ display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:10px; color:#fff; font-size:18px; cursor:pointer; margin-bottom:4px; border:1px solid transparent; }
+.kt-filtro.act{ background:linear-gradient(180deg,#d9121c,#8a0a12); } .kt-filtro i{ width:20px; height:20px; border-radius:5px; flex-shrink:0; }
+.kt-chk{ width:22px; height:22px; border:2px solid #aaa; border-radius:5px; display:inline-flex; align-items:center; justify-content:center; font-size:15px; font-weight:700; flex-shrink:0; } .kt-filtro.act .kt-chk{ background:#fff; color:#b00; border-color:#fff; }
+.kt-der{ min-width:0; }
+.kt-tabs{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px; }
+.kt-tabs button{ display:flex; align-items:center; justify-content:center; gap:10px; padding:12px; border-radius:12px; border:1px solid #3a3b41; background:linear-gradient(180deg,#2a2b30,#141517); color:#fff; font-size:21px; font-weight:600; cursor:pointer; font-family:inherit; }
+.kt-tabs button.act{ background:linear-gradient(180deg,#e0141f,#8d0a12); border-color:#ff5a5a; box-shadow:0 0 14px rgba(215,25,32,.45); } .kt-tabs svg{ width:24px; height:24px; }
+.kt-nav{ display:flex; align-items:center; gap:12px; padding:8px 12px; border-radius:12px; border:1px solid #2c2d33; background:#111214; margin-bottom:10px; flex-wrap:wrap; }
+.kt-nav button{ background:none; border:none; color:#fff; font-size:30px; cursor:pointer; width:40px; } .kt-nav-t{ flex:1; text-align:center; font-size:26px; font-weight:700; color:#fff; min-width:200px; } .kt-nav-t a{ font-size:15px; color:#ff8a8a; cursor:pointer; margin-left:8px; font-weight:600; }
+.kt-cuenta{ font-size:19px; color:#fff; border:1px solid #3a3b41; border-radius:10px; padding:6px 14px; background:#17181b; }
+.kt-lista{ display:flex; flex-direction:column; gap:6px; max-height:560px; overflow:auto; }
+.kt-fila{ display:grid; grid-template-columns:84px minmax(150px,1.1fr) minmax(0,1.3fr) 150px 34px; gap:12px; align-items:center; padding:8px 10px; border-radius:12px; border:1px solid #2c2d33; border-left:6px solid var(--c); background:linear-gradient(180deg,#1f2024,#121316); cursor:pointer; }
+.kt-fila.sel{ border-color:#ff4545; border-left-color:var(--c); background:linear-gradient(180deg,#4a0b10,#1a0a0c); box-shadow:0 0 14px rgba(215,25,32,.4); }
+.kt-hora{ font-size:26px; font-weight:700; color:#fff; text-align:center; border:1px solid #3a3b41; border-radius:10px; padding:6px 4px; background:#17181b; line-height:1; } .kt-hora small{ display:block; font-size:12px; color:#bbb; font-weight:500; margin-top:3px; }
+.kt-veh .m{ font-size:20px; font-weight:700; color:#fff; line-height:1.05; } .kt-veh .pat{ display:inline-block; margin-top:3px; background:#fff; color:#111; font-weight:700; font-size:16px; padding:0 9px; border-radius:4px; letter-spacing:1px; }
+.kt-serv b{ display:block; font-size:19px; color:#fff; font-weight:600; } .kt-serv small{ color:#c4c4ca; font-size:14px; }
+select.kt-estado{ width:100% !important; padding:8px 10px !important; font-size:16px !important; font-weight:700 !important; color:#fff !important; border-radius:9px !important; border:1px solid rgba(255,255,255,.35) !important; cursor:pointer; }
+select.kt-estado.kt-e0{ background:#b86e00 !important; } select.kt-estado.kt-e1{ background:#15803d !important; } select.kt-estado.kt-e2{ background:#1d6fd6 !important; } select.kt-estado.kt-e3{ background:#52525b !important; } select.kt-estado.kt-e4{ background:#b91c1c !important; } select.kt-estado.kt-e5{ background:#7c3aed !important; }
+.kt-edit{ background:none; border:none; color:#fff; font-size:30px; cursor:pointer; }
+.kt-sem{ display:grid; grid-template-columns:repeat(7,minmax(110px,1fr)); gap:8px; overflow-x:auto; }
+.kt-sem-col{ border:1px solid #2c2d33; border-radius:10px; background:#111214; padding:6px; min-height:220px; } .kt-sem-col.hoy{ border-color:#ff5a5a; }
+.kt-sem-h{ cursor:pointer; color:#fff; font-size:17px; border-bottom:1px solid #2c2d33; padding-bottom:5px; margin-bottom:6px; display:flex; align-items:center; gap:6px; } .kt-sem-h small{ margin-left:auto; background:#2a2b30; border-radius:8px; padding:0 7px; font-size:13px; }
+.kt-chip{ border-left:5px solid var(--c); background:#1c1d21; border-radius:6px; padding:5px 7px; margin-bottom:5px; color:#fff; font-size:15px; cursor:pointer; } .kt-chip small{ display:block; color:#bbb; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.kt-mes{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; } .kt-mes-d{ text-align:center; color:#cfcfd4; font-size:15px; }
+.kt-mes-c{ min-height:92px; border:1px solid #2c2d33; border-radius:8px; background:#111214; padding:4px; cursor:pointer; overflow:hidden; } .kt-mes-c.hoy{ border-color:#ff5a5a; } .kt-mes-c b{ color:#fff; font-size:16px; }
+.kt-mini{ border-left:4px solid var(--c); background:#1c1d21; color:#fff; font-size:12.5px; padding:1px 4px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .kt-mes-c small{ color:#bbb; font-size:12px; }
+#ktAcciones{ grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); } #ktAcciones button:disabled{ opacity:.4; cursor:default; }
+.kt-adv{ margin-top:8px; border:1px solid #b86e00; background:#2e1f05; border-radius:10px; padding:8px 12px; color:#ffd48a; font-size:14.5px; } .kt-adv ul{ margin:4px 0 0 18px; }
+.kaj-dia{ display:inline-flex !important; align-items:center; gap:6px; margin:4px 10px 0 0 !important; } .kaj-dia input{ width:auto !important; }
+.kaj-serv{ display:flex; align-items:center; gap:8px; padding:4px 0; color:#fff; } .kaj-serv span{ flex:1; } .kaj-serv input{ width:90px !important; }
+.kt-btn-aj{ background:none; border:1px solid #3a3b41; color:#fff; border-radius:10px; padding:10px 14px; cursor:pointer; font-family:inherit; font-size:17px; }
+@media (max-width:1100px){ .kt-grid{ grid-template-columns:minmax(0,1fr); } .kt-izq{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); } }
+@media (max-width:760px){ .kt-fila{ grid-template-columns:70px minmax(0,1fr) 130px; } .kt-serv,.kt-edit{ display:none; } .kt-sem{ grid-template-columns:repeat(7,130px); } .kt-nav-t{ font-size:20px; } .kt-hora{ font-size:21px; } }
+
+@media (max-width:560px){ .kt-tabs{gap:6px;} #tab-turnos .kt-tabs button{font-size:14px !important;padding:10px 4px !important;gap:4px;min-width:0 !important;} #tab-turnos .kt-tabs svg{display:none;} .kt-nav-t{font-size:17px;min-width:0;} .kt-cuenta{font-size:15px;} .kt-filtro{font-size:16px;} }
 </style>
 </head>
 
@@ -5375,6 +5421,31 @@ select.kot-estado.kot-e6{ background:#7f1d1d !important; }
     </section>
 
     <section class="seccion" id="tab-turnos">
+        <div class="km-cl-titulo">Turnos / Agenda<small>Gestión de turnos y planificación del taller</small></div>
+        <div class="km-cl-barra">
+            <button class="km-cl-nuevo" onclick="ktAbrir()"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nuevo turno</button>
+            <div class="km-cl-buscar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="text" id="ktBuscarIn" placeholder="Buscar por patente, cliente o vehículo..." oninput="ktBuscar(this.value)" autocomplete="off"></div>
+            <button class="kt-btn-aj" onclick="ktAjustes()" title="Días, horarios, elevadores y capacidad">⚙ Ajustes de agenda</button>
+        </div>
+        <div class="kt-grid">
+            <div class="kt-izq">
+                <div class="kt-panel" id="ktCal"></div>
+                <div class="kt-panel"><div class="kt-filtros-tit"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>Filtros</div><div id="ktFiltros"></div></div>
+            </div>
+            <div class="kt-der">
+                <div class="kt-panel">
+                    <div class="kt-tabs">
+                        <button id="ktTab-dia" onclick="ktVer('dia')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Vista del Día</button>
+                        <button id="ktTab-semana" onclick="ktVer('semana')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Vista Semanal</button>
+                        <button id="ktTab-mes" onclick="ktVer('mes')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Vista Mensual</button>
+                    </div>
+                    <div id="ktVista"></div>
+                </div>
+            </div>
+        </div>
+        <div class="km-cl-acciones" id="ktAcciones"></div>
+
+        <div id="ktViejo" style="display:none;">
 
         <div class="fila-titulo">
             <h2>Turnos</h2>
@@ -5473,6 +5544,7 @@ select.kot-estado.kot-e6{ background:#7f1d1d !important; }
             <div id="agendaTurnosDia"></div>
         </div>
 
+    </div>
     </section>
 
     <section class="seccion" id="tab-caja">
@@ -7244,6 +7316,62 @@ select.kot-estado.kot-e6{ background:#7f1d1d !important; }
     </div>
 </div>
 
+<div class="overlay" id="modalTurnoKM">
+    <div class="modal" style="max-width:540px;">
+        <button class="modal-cerrar-x" onclick="document.getElementById('modalTurnoKM').classList.remove('abierto')" title="Cerrar" aria-label="Cerrar">✕</button>
+        <h3 id="ktmTitulo">Nuevo turno</h3>
+        <label style="margin-top:0;">Cliente</label>
+        <input type="text" id="ktmCliBuscar" placeholder="Buscá por nombre, teléfono o patente" oninput="ktmCliLista(this.value)" autocomplete="off">
+        <div id="ktmCliLista" style="margin-top:6px;max-height:160px;overflow:auto;"></div>
+        <div id="ktmCliSel"></div>
+        <label>Vehículo</label>
+        <select id="ktmVeh" onchange="ktmVehCambio(this.value)"></select>
+        <input type="text" id="ktmPatente" placeholder="Patente (ej: AB123CD)" style="display:none;margin-top:6px;">
+        <label>Servicio solicitado</label>
+        <select id="ktmServicio" onchange="ktmServCambio(this.value)"></select>
+        <input type="text" id="ktmServicioOtro" placeholder="Escribí el servicio" style="display:none;margin-top:6px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+            <div><label>Fecha</label><input type="date" id="ktmFecha" onchange="ktmAdv()"></div>
+            <div><label>Horario</label><input type="time" id="ktmHora" onchange="ktmAdv()"></div>
+            <div><label>Duración (min)</label><input type="number" id="ktmDur" min="15" step="15" onchange="ktmAdv()"></div>
+        </div>
+        <div id="ktmAdv"></div>
+        <label>Mecánico (opcional)</label>
+        <select id="ktmMec" onchange="ktmAdv()"></select>
+        <label>Observaciones</label>
+        <textarea id="ktmObs" rows="2" placeholder="Opcional"></textarea>
+        <div class="modal-botones">
+            <button class="btn-cancelar" id="ktmEliminar" style="color:#ff8a8a !important;display:none;" onclick="ktmEliminar()">Eliminar</button>
+            <button class="btn-cancelar" onclick="document.getElementById('modalTurnoKM').classList.remove('abierto')">Cancelar</button>
+            <button class="btn-red" onclick="ktmGuardar()">Guardar turno</button>
+        </div>
+        <p id="ktmMsg" style="font-size:14px;"></p>
+    </div>
+</div>
+
+<div class="overlay" id="modalAjustesAgenda">
+    <div class="modal" style="max-width:540px;">
+        <button class="modal-cerrar-x" onclick="document.getElementById('modalAjustesAgenda').classList.remove('abierto')" title="Cerrar" aria-label="Cerrar">✕</button>
+        <h3>Ajustes de agenda</h3>
+        <label style="margin-top:0;">Días laborales</label>
+        <div id="kajDias"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div><label>Apertura</label><input type="time" id="kajApertura"></div><div><label>Cierre</label><input type="time" id="kajCierre"></div>
+            <div><label>Pausa desde</label><input type="time" id="kajPausaD"></div><div><label>Pausa hasta</label><input type="time" id="kajPausaH"></div>
+            <div><label>Elevadores</label><input type="number" id="kajElev" min="1"></div><div><label>Capacidad diaria (turnos)</label><input type="number" id="kajCap" min="1"></div>
+        </div>
+        <label>Duración por defecto (min)</label><input type="number" id="kajDur" min="15" step="15">
+        <label>Duración de cada servicio (opcional)</label>
+        <div id="kajServ" style="max-height:200px;overflow:auto;"></div>
+        <p style="font-size:12.5px;margin-top:8px;">Si un turno no cumple estas reglas, la agenda avisa antes de guardar. El administrador o recepción pueden aceptar la excepción.</p>
+        <div class="modal-botones">
+            <button class="btn-cancelar" onclick="document.getElementById('modalAjustesAgenda').classList.remove('abierto')">Cancelar</button>
+            <button class="btn-red" onclick="ktAjustesGuardar()">Guardar</button>
+        </div>
+        <p id="kajMsg" style="font-size:14px;"></p>
+    </div>
+</div>
+
 <div class="overlay" id="modalQRVehiculo">
     <div class="modal" style="text-align:center;">
         <button class="modal-cerrar-x" onclick="cerrarModales()" title="Cerrar" aria-label="Cerrar">✕</button>
@@ -8630,6 +8758,7 @@ function kmClRender(ahora) {
 function kmClRenderAhora() {
     try { kvRenderSiActiva(); } catch (e) { console.error("KM Vehículos:", e); }
     try { kotRenderSiActiva(); } catch (e) { console.error("KM Órdenes:", e); }
+    try { ktRenderSiActiva(); } catch (e) { console.error("KM Turnos:", e); }
     const elItems = document.getElementById("kmClItems");
     if (!elItems) return;
 
@@ -8787,9 +8916,7 @@ window.kmAccion = function (tipo) {
         if (!vid) { alert("Primero elegí un vehículo del cliente (o agregá uno)."); return; }
         window.kotNueva(vid);
     } else if (tipo === "turno") {
-        window.abrirModalTurno();
-        document.getElementById("tCliente").value = c.id; window.actualizarVehiculosTurno();
-        if (vid) document.getElementById("tVehiculo").value = vid;
+        window.ktAbrir(null, { clienteId: c.id, vehiculoId: vid });
     } else if (tipo === "presu") {
         window.abrirModalPresupuesto();
         document.getElementById("presuCliente").value = c.id; window.actualizarVehiculosPresupuesto();
@@ -9104,7 +9231,7 @@ window.kvAccion = function (tipo) {
     if (tipo === "orden") { window.kotNueva(v.id); return; }
     if (!c && tipo !== "orden") { alert("Este vehículo no tiene titular. Usá Cambiar titular primero."); return; }
     if (tipo === "turno") {
-        window.abrirModalTurno(); document.getElementById("tCliente").value = c.id; window.actualizarVehiculosTurno(); document.getElementById("tVehiculo").value = v.id;
+        window.ktAbrir(null, { clienteId: c.id, vehiculoId: v.id });
     } else if (tipo === "presu") {
         window.abrirModalPresupuesto(); document.getElementById("presuCliente").value = c.id; window.actualizarVehiculosPresupuesto(); document.getElementById("presuVehiculo").value = v.id;
     } else if (tipo === "cobro") {
@@ -9556,6 +9683,367 @@ window.knCrear = async function (borrador) {
         window.cambiarTab("ordenes");
         window.mostrarToastExito("Orden " + (borrador ? "guardada como borrador" : "creada"));
     } catch (e) { msg.textContent = "Error: " + e.message; msg.style.color = "#ff8a8a"; }
+};
+
+// ====== KM26 · Módulo Turnos / Agenda ======
+const KT_ESTADOS = [
+    { k: "Pendiente", label: "Pendiente", color: "#b86e00" },
+    { k: "Confirmado", label: "Confirmado", color: "#15803d" },
+    { k: "En taller", label: "En curso", color: "#1d6fd6" },
+    { k: "Finalizado", label: "Finalizado", color: "#52525b" },
+    { k: "Cancelado", label: "Cancelado", color: "#b91c1c" },
+    { k: "No asistió", label: "No asistió", color: "#7c3aed" }
+];
+const KT_FILTROS = [
+    { label: "Todos los turnos", keys: null, color: null },
+    { label: "Pendientes", keys: ["Pendiente"], color: "#e0a100" },
+    { label: "Confirmados", keys: ["Confirmado"], color: "#22c55e" },
+    { label: "En curso", keys: ["En taller"], color: "#3b82f6" },
+    { label: "Finalizados", keys: ["Finalizado"], color: "#9ca3af" },
+    { label: "Cancelados", keys: ["Cancelado", "No asistió"], color: "#ef4444" }
+];
+const KT_DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+const KT_DIAS_C = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+const KT_MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+let ktFecha = new Date(); ktFecha.setHours(0, 0, 0, 0);
+let ktMes = new Date(ktFecha.getFullYear(), ktFecha.getMonth(), 1);
+let ktVista = "dia", ktSel = null, ktQ = "", ktTimer = null;
+let ktFiltro = 0; // índice en KT_FILTROS
+
+function ktEst(k) { return KT_ESTADOS.find(e => e.k === (k || "Pendiente")) || KT_ESTADOS[0]; }
+function ktIdx(k) { return KT_ESTADOS.indexOf(ktEst(k)); }
+function ktSameDay(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+function ktIso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function ktHora(d) { return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+function ktLunes(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+function ktAgenda() {
+    const a = (typeof configuracionActual !== "undefined" && configuracionActual.agenda) || {};
+    return { dias: a.dias || [1, 2, 3, 4, 5, 6], apertura: a.apertura || "08:00", cierre: a.cierre || "18:00", pausaDesde: a.pausaDesde || "", pausaHasta: a.pausaHasta || "", elevadores: a.elevadores || 2, capacidad: a.capacidad || 12, duracion: a.duracion || 60, duraciones: a.duraciones || {} };
+}
+function ktMin(hhmm) { const p = String(hhmm || "0:0").split(":"); return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0); }
+
+function ktTurnoInfo(t) {
+    const v = vehiculosCache.find(x => x.id === t.vehiculoId) || {};
+    const c = clientesCache.find(x => x.id === t.clienteId) || {};
+    return { v, c, f: toDateSegura(t.fechaHora) };
+}
+function ktFiltrados(lista) {
+    const f = KT_FILTROS[ktFiltro];
+    return f.keys ? lista.filter(t => f.keys.includes(t.estado || "Pendiente")) : lista;
+}
+function ktDelDia(d) {
+    return ktFiltrados(turnosCache.filter(t => { const f = toDateSegura(t.fechaHora); return f && ktSameDay(f, d); })).sort((a, b) => toDateSegura(a.fechaHora) - toDateSegura(b.fechaHora));
+}
+function ktBuscados() {
+    const q = ktQ.trim().toLowerCase(), qp = q.replace(/[^a-z0-9]/g, "");
+    return ktFiltrados(turnosCache).filter(t => {
+        const { v, c } = ktTurnoInfo(t);
+        return (qp && kvNormPat(v.patente).toLowerCase().includes(qp)) || kmNombreCl(c).toLowerCase().includes(q) || (((v.marca || "") + " " + (v.modelo || "")).toLowerCase().includes(q)) || String(t.servicio || "").toLowerCase().includes(q);
+    }).sort((a, b) => toDateSegura(b.fechaHora) - toDateSegura(a.fechaHora));
+}
+
+window.ktBuscar = function (v) { ktQ = v || ""; ktRender(true); };
+window.ktVer = function (v) { ktVista = v; ktRender(true); };
+window.ktFiltrar = function (i) { ktFiltro = i; ktRender(true); };
+window.ktIrDia = function (iso) { const p = iso.split("-"); ktFecha = new Date(+p[0], +p[1] - 1, +p[2]); ktMes = new Date(ktFecha.getFullYear(), ktFecha.getMonth(), 1); ktVista = "dia"; ktQ = ""; const i = document.getElementById("ktBuscarIn"); if (i) i.value = ""; ktRender(true); };
+window.ktNav = function (d) {
+    if (ktVista === "dia") ktFecha = new Date(ktFecha.getFullYear(), ktFecha.getMonth(), ktFecha.getDate() + d);
+    else if (ktVista === "semana") ktFecha = new Date(ktFecha.getFullYear(), ktFecha.getMonth(), ktFecha.getDate() + 7 * d);
+    else ktFecha = new Date(ktFecha.getFullYear(), ktFecha.getMonth() + d, 1);
+    ktMes = new Date(ktFecha.getFullYear(), ktFecha.getMonth(), 1); ktRender(true);
+};
+window.ktMesNav = function (d) { ktMes = new Date(ktMes.getFullYear(), ktMes.getMonth() + d, 1); ktRender(true); };
+window.ktHoy = function () { ktFecha = new Date(); ktFecha.setHours(0, 0, 0, 0); ktMes = new Date(ktFecha.getFullYear(), ktFecha.getMonth(), 1); ktRender(true); };
+window.ktElegir = function (id) { ktSel = id; ktRender(true); };
+
+function ktRender(ahora) {
+    clearTimeout(ktTimer);
+    if (ahora) return ktRenderAhora();
+    ktTimer = setTimeout(ktRenderAhora, 80);
+}
+function ktRenderSiActiva() { const t = document.getElementById("tab-turnos"); if (t && t.classList.contains("activa")) ktRenderAhora(); }
+
+function ktRenderAhora() {
+    const cal = document.getElementById("ktCal");
+    if (!cal) return;
+    // mini calendario
+    const primero = new Date(ktMes.getFullYear(), ktMes.getMonth(), 1);
+    const offset = (primero.getDay() + 6) % 7, dias = new Date(ktMes.getFullYear(), ktMes.getMonth() + 1, 0).getDate();
+    const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    const conTurno = new Set(turnosCache.filter(t => t.estado !== "Cancelado").map(t => { const f = toDateSegura(t.fechaHora); return f ? ktIso(f) : ""; }));
+    let h = `<div class="kt-cal-cab"><button onclick="ktMesNav(-1)">‹</button><b>${KT_MESES[ktMes.getMonth()]} ${ktMes.getFullYear()}</b><button onclick="ktMesNav(1)">›</button></div><div class="kt-cal-g">${KT_DIAS_C.map(d => `<span class="kt-cal-d">${d}</span>`).join("")}`;
+    for (let i = 0; i < offset; i++) h += "<span></span>";
+    for (let d = 1; d <= dias; d++) {
+        const dd = new Date(ktMes.getFullYear(), ktMes.getMonth(), d), iso = ktIso(dd);
+        h += `<button class="kt-cal-n ${ktSameDay(dd, ktFecha) ? "sel" : ""} ${ktSameDay(dd, hoy) ? "hoy" : ""} ${conTurno.has(iso) ? "tiene" : ""}" onclick="ktIrDia('${iso}')">${d}</button>`;
+    }
+    cal.innerHTML = h + "</div>";
+
+    document.getElementById("ktFiltros").innerHTML = KT_FILTROS.map((f, i) => `<div class="kt-filtro ${ktFiltro === i ? "act" : ""}" onclick="ktFiltrar(${i})"><span class="kt-chk">${ktFiltro === i ? "✓" : ""}</span>${f.color ? `<i style="background:${f.color}"></i>` : ""}${f.label}</div>`).join("");
+    ["dia", "semana", "mes"].forEach(v => { const b = document.getElementById("ktTab-" + v); if (b) b.classList.toggle("act", ktVista === v); });
+
+    const cont = document.getElementById("ktVista");
+    if (ktQ.trim()) cont.innerHTML = ktVistaBusqueda();
+    else if (ktVista === "dia") cont.innerHTML = ktVistaDia();
+    else if (ktVista === "semana") cont.innerHTML = ktVistaSemana();
+    else cont.innerHTML = ktVistaMes();
+    ktRenderAcciones();
+}
+
+function ktFilaTurno(t, conFecha) {
+    const { v, c, f } = ktTurnoInfo(t);
+    const e = ktEst(t.estado);
+    return `<div class="kt-fila ${t.id === ktSel ? "sel" : ""}" style="--c:${e.color}" onclick="ktElegir('${t.id}')">
+        <span class="kt-hora">${f ? ktHora(f) : "--:--"}${conFecha && f ? `<small>${f.getDate()}/${f.getMonth() + 1}</small>` : ""}</span>
+        <div class="kt-veh"><div class="m">${escapar(((v.marca || "") + " " + (v.modelo || "")).trim() || kmNombreCl(c) || "Sin vehículo")}</div><span class="pat">${escapar(v.patente || "—")}</span></div>
+        <div class="kt-serv"><b>${escapar(t.servicio || "Sin servicio")}</b><small>${escapar(kmNombreCl(c))}${t.duracion ? " · " + t.duracion + " min" : ""}${t.ordenId ? " · con orden" : ""}</small></div>
+        <select class="kt-estado kt-e${ktIdx(t.estado)}" onclick="event.stopPropagation()" onchange="ktCambiarEstado('${t.id}', this.value)">${KT_ESTADOS.map(x => `<option value="${x.k}" ${x.k === (t.estado || "Pendiente") ? "selected" : ""}>${x.label}</option>`).join("")}</select>
+        <button class="kt-edit" onclick="event.stopPropagation(); ktAbrir('${t.id}')" title="Editar">›</button></div>`;
+}
+
+function ktVistaDia() {
+    const l = ktDelDia(ktFecha);
+    const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    const titulo = KT_DIAS[(ktFecha.getDay() + 6) % 7] + " " + ktFecha.getDate() + " de " + KT_MESES[ktFecha.getMonth()] + " de " + ktFecha.getFullYear();
+    return `<div class="kt-nav"><button onclick="ktNav(-1)">‹</button><div class="kt-nav-t">${titulo}${ktSameDay(ktFecha, hoy) ? "" : ` <a onclick="ktHoy()">Ir a hoy</a>`}</div><button onclick="ktNav(1)">›</button><span class="kt-cuenta">Turnos del día: <b>${l.length}</b></span></div>
+        <div class="kt-lista">${l.map(t => ktFilaTurno(t, false)).join("") || `<div class="km-vacio" style="padding:30px;text-align:center;">No hay turnos para este día. Tocá "Nuevo turno" para agendar uno.</div>`}</div>`;
+}
+
+function ktVistaBusqueda() {
+    const l = ktBuscados().slice(0, 40);
+    return `<div class="kt-nav"><div class="kt-nav-t">Resultados para "${escapar(ktQ)}"</div><span class="kt-cuenta">Encontrados: <b>${l.length}</b></span></div>
+        <div class="kt-lista">${l.map(t => ktFilaTurno(t, true)).join("") || `<div class="km-vacio" style="padding:30px;text-align:center;">No se encontraron turnos.</div>`}</div>`;
+}
+
+function ktVistaSemana() {
+    const lun = ktLunes(ktFecha), dom = new Date(lun.getFullYear(), lun.getMonth(), lun.getDate() + 6);
+    const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    let cols = "";
+    for (let i = 0; i < 7; i++) {
+        const d = new Date(lun.getFullYear(), lun.getMonth(), lun.getDate() + i), l = ktDelDia(d);
+        cols += `<div class="kt-sem-col ${ktSameDay(d, hoy) ? "hoy" : ""}"><div class="kt-sem-h" onclick="ktIrDia('${ktIso(d)}')">${KT_DIAS_C[i]} <b>${d.getDate()}</b><small>${l.length}</small></div>
+            ${l.map(t => { const { v, f } = ktTurnoInfo(t); return `<div class="kt-chip" style="--c:${ktEst(t.estado).color}" onclick="ktElegir('${t.id}'); ktIrDia('${ktIso(d)}')"><b>${f ? ktHora(f) : ""}</b> ${escapar(v.patente || "—")}<small>${escapar(t.servicio || "")}</small></div>`; }).join("")}</div>`;
+    }
+    return `<div class="kt-nav"><button onclick="ktNav(-1)">‹</button><div class="kt-nav-t">Semana del ${lun.getDate()} ${KT_MESES[lun.getMonth()].slice(0, 3).toLowerCase()} al ${dom.getDate()} ${KT_MESES[dom.getMonth()].slice(0, 3).toLowerCase()} ${dom.getFullYear()}</div><button onclick="ktNav(1)">›</button></div><div class="kt-sem">${cols}</div>`;
+}
+
+function ktVistaMes() {
+    const primero = new Date(ktFecha.getFullYear(), ktFecha.getMonth(), 1), offset = (primero.getDay() + 6) % 7, dias = new Date(ktFecha.getFullYear(), ktFecha.getMonth() + 1, 0).getDate();
+    const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    let g = KT_DIAS_C.map(d => `<span class="kt-mes-d">${d}</span>`).join("");
+    for (let i = 0; i < offset; i++) g += `<span class="kt-mes-v"></span>`;
+    for (let d = 1; d <= dias; d++) {
+        const dd = new Date(ktFecha.getFullYear(), ktFecha.getMonth(), d), l = ktDelDia(dd);
+        g += `<div class="kt-mes-c ${ktSameDay(dd, hoy) ? "hoy" : ""}" onclick="ktIrDia('${ktIso(dd)}')"><b>${d}</b>${l.slice(0, 3).map(t => { const { v, f } = ktTurnoInfo(t); return `<div class="kt-mini" style="--c:${ktEst(t.estado).color}">${f ? ktHora(f) : ""} ${escapar(v.patente || "")}</div>`; }).join("")}${l.length > 3 ? `<small>+${l.length - 3} más</small>` : ""}</div>`;
+    }
+    return `<div class="kt-nav"><button onclick="ktNav(-1)">‹</button><div class="kt-nav-t">${KT_MESES[ktFecha.getMonth()]} ${ktFecha.getFullYear()}</div><button onclick="ktNav(1)">›</button></div><div class="kt-mes">${g}</div>`;
+}
+
+function ktRenderAcciones() {
+    const el = document.getElementById("ktAcciones");
+    const t = turnosCache.find(x => x.id === ktSel);
+    const puede = kmPuedeGestionar();
+    const d = t ? "" : "disabled";
+    el.innerHTML = `<button onclick="ktAbrir()">${KMI.plus}Nuevo turno</button>
+        <button ${d} onclick="ktAbrir(ktSel)">${KMI.edit}Editar turno</button>
+        ${puede ? `<button ${d} onclick="ktCambiarEstado(ktSel,'Confirmado')">✓ Confirmar turno</button>
+        <button ${d} onclick="ktCancelar()">✕ Cancelar turno</button>
+        <button ${d} onclick="ktConvertir()">${KMI.doc}Convertir en orden</button>
+        <button class="verde" ${d} onclick="ktWhatsApp()">${KMI.wa}Recordatorio por WhatsApp</button>` : ""}
+        <button onclick="ktImprimir()">${KMI.doc}Imprimir agenda</button>`;
+}
+
+// ---------- estados ----------
+window.ktCambiarEstado = async function (id, nuevo) {
+    const t = turnosCache.find(x => x.id === id); if (!t || (t.estado || "Pendiente") === nuevo) { ktRender(true); return; }
+    if (nuevo === "Cancelado" && !confirm("¿Cancelar este turno?")) { ktRender(true); return; }
+    try {
+        const hist = (t.estadoHistorial || []).concat([{ estado: nuevo, fecha: new Date().toISOString(), usuario: kotUsuario() }]);
+        if (nuevo === "En taller") { await window.marcarTurnoIngreso(id); await updateDoc(doc(db, "turnos", id), { estadoHistorial: hist }); }
+        else await updateDoc(doc(db, "turnos", id), { estado: nuevo, estadoHistorial: hist });
+    } catch (e) { alert("No se pudo cambiar el estado: " + e.message); }
+};
+window.ktCancelar = function () { if (ktSel) window.ktCambiarEstado(ktSel, "Cancelado"); };
+
+// ---------- WhatsApp ----------
+window.ktWhatsApp = async function () {
+    const t = turnosCache.find(x => x.id === ktSel); if (!t) return;
+    const { v, c, f } = ktTurnoInfo(t);
+    const tel = String(c.telefono || "").replace(/\D/g, "");
+    if (!tel) { alert("El cliente no tiene teléfono cargado."); return; }
+    if (!f) return;
+    const neg = configuracionActual.nombreNegocio || "KM26 Performance", dir = configuracionActual.direccion || "";
+    const fecha = KT_DIAS[(f.getDay() + 6) % 7] + " " + f.getDate() + " de " + KT_MESES[f.getMonth()];
+    const texto = `Hola ${c.nombre || ""}! Te recordamos tu turno en ${neg}:\n\n• Vehículo: ${((v.marca || "") + " " + (v.modelo || "")).trim()} ${v.patente || ""}\n• Servicio: ${t.servicio || "a confirmar"}\n• Fecha: ${fecha}\n• Horario: ${ktHora(f)} hs${dir ? "\n• Dirección: " + dir : ""}\n\n¿Nos confirmás que venís? Respondé a este mensaje.`;
+    window.open(`https://wa.me/549${tel}?text=${encodeURIComponent(texto)}`, "_blank");
+    try { await updateDoc(doc(db, "turnos", t.id), { recordadoWhatsApp: true, recordatorios: (t.recordatorios || []).concat([{ fecha: new Date().toISOString(), usuario: kotUsuario() }]) }); } catch (e) { console.warn(e); }
+};
+
+// ---------- convertir en orden ----------
+window.ktConvertir = async function () {
+    const t = turnosCache.find(x => x.id === ktSel); if (!t) return;
+    if (t.ordenId && ordenesTrabajoCache.some(o => o.id === t.ordenId)) { kotSel = t.ordenId; window.cambiarTab("ordenes"); return; }
+    const { v } = ktTurnoInfo(t);
+    if (!v.id) { alert("Este turno no tiene vehículo. Editá el turno y elegí o cargá la patente."); return; }
+    if (!confirm("¿Convertir este turno en una orden de trabajo?")) return;
+    try {
+        const numero = ordenesTrabajoCache.reduce((m, o) => Math.max(m, kotN(o.numero)), 0) + 1;
+        const cat = serviciosCache.find(s => s.id === t.servicioId || s.nombre === t.servicio);
+        const r = await addDoc(collection(db, "ordenesTrabajo"), {
+            clienteId: t.clienteId || v.clienteId || null, vehiculoId: v.id, patente: v.patente || "", kilometraje: v.kilometraje || null,
+            trabajos: t.servicio ? [{ descripcion: t.servicio, precio: cat ? kotN(cat.precio) : null, manoObra: null, cantidad: 1, hecho: false }] : [], repuestosOrden: [], repuestosUsados: [], fotos: [], pagos: [], descuento: 0,
+            diagnostico: { problema: t.observaciones || "" }, observaciones: t.observaciones || "", estado: "En diagnóstico", numero, turnoId: t.id,
+            estadoHistorial: [{ estado: "En diagnóstico", fecha: new Date().toISOString(), usuario: kotUsuario() }], fechaIngreso: ktIso(new Date()), creado: serverTimestamp()
+        });
+        await updateDoc(doc(db, "turnos", t.id), { ordenId: r.id, estado: "En taller", estadoHistorial: (t.estadoHistorial || []).concat([{ estado: "En taller", fecha: new Date().toISOString(), usuario: kotUsuario() }]) });
+        try { await Promise.race([window.cambiarEstadoTaller(v.id, "Esperando aprobación"), new Promise(res => setTimeout(res, 4000))]); } catch (e) { }
+        kotSel = r.id; window.mostrarToastExito("Orden creada desde el turno"); window.cambiarTab("ordenes");
+    } catch (e) { alert("No se pudo crear la orden: " + e.message); }
+};
+
+// ---------- imprimir agenda ----------
+window.ktImprimir = function () {
+    const l = ktDelDia(ktFecha);
+    const w = window.open("", "_blank");
+    if (!w) { alert("El navegador bloqueó la ventana. Permití las ventanas emergentes para este sitio."); return; }
+    const titulo = KT_DIAS[(ktFecha.getDay() + 6) % 7] + " " + ktFecha.getDate() + " de " + KT_MESES[ktFecha.getMonth()] + " de " + ktFecha.getFullYear();
+    const filas = l.map(t => { const { v, c, f } = ktTurnoInfo(t); return `<tr><td><b>${f ? ktHora(f) : ""}</b></td><td>${escapar(kmNombreCl(c))}<br>${escapar(c.telefono || "")}</td><td>${escapar(((v.marca || "") + " " + (v.modelo || "")).trim())}<br><b>${escapar(v.patente || "")}</b></td><td>${escapar(t.servicio || "")}<br><small>${escapar(t.observaciones || "")}</small></td><td>${escapar(ktEst(t.estado).label)}</td></tr>`; }).join("");
+    w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Agenda ${ktIso(ktFecha)}</title><style>body{font-family:Arial,sans-serif;margin:24px;color:#111;font-size:14px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #d71920;padding-bottom:10px;margin-bottom:12px}.top img{height:54px}h1{margin:0;font-size:22px}table{width:100%;border-collapse:collapse}th{background:#eee;text-align:left}td,th{border:1px solid #bbb;padding:8px;vertical-align:top}</style></head><body><div class="top"><div><h1>Agenda del día</h1><div>${titulo} · ${l.length} turno(s)</div></div><img src="${LOGO_KM26_ETIQUETA}" alt="KM26"></div><table><tr><th>Hora</th><th>Cliente</th><th>Vehículo</th><th>Servicio</th><th>Estado</th></tr>${filas || '<tr><td colspan="5">Sin turnos.</td></tr>'}</table></body></html>`);
+    w.document.close(); w.focus(); setTimeout(() => w.print(), 400);
+};
+
+// ---------- advertencias (superposición, horarios, capacidad) ----------
+function ktAdvertencias(inicio, dur, excluirId, mecanico) {
+    const a = ktAgenda(), w = [];
+    if (!inicio || isNaN(inicio)) return w;
+    const d = inicio.getDay(), ini = inicio.getHours() * 60 + inicio.getMinutes(), fin = ini + dur;
+    if (!a.dias.includes(d)) w.push("El taller no trabaja ese día.");
+    if (ini < ktMin(a.apertura) || fin > ktMin(a.cierre)) w.push(`Queda fuera del horario de atención (${a.apertura} a ${a.cierre}).`);
+    if (a.pausaDesde && a.pausaHasta && ini < ktMin(a.pausaHasta) && fin > ktMin(a.pausaDesde)) w.push(`Coincide con la pausa (${a.pausaDesde} a ${a.pausaHasta}).`);
+    const activos = turnosCache.filter(t => t.id !== excluirId && !["Cancelado", "No asistió", "Finalizado"].includes(t.estado) && toDateSegura(t.fechaHora) && ktSameDay(toDateSegura(t.fechaHora), inicio));
+    const solapan = activos.filter(t => { const f = toDateSegura(t.fechaHora), i2 = f.getHours() * 60 + f.getMinutes(), f2 = i2 + (t.duracion || a.duracion); return ini < f2 && fin > i2; });
+    if (solapan.length >= a.elevadores) w.push(`Ya hay ${solapan.length} turno(s) a esa hora y el taller tiene ${a.elevadores} elevador(es).`);
+    if (mecanico && solapan.some(t => t.mecanico === mecanico)) w.push(`${mecanico} ya tiene otro turno que se superpone.`);
+    if (activos.length >= a.capacidad) w.push(`Se alcanzó la capacidad diaria (${a.capacidad} turnos).`);
+    return w;
+}
+
+// ---------- modal nuevo / editar ----------
+let ktEdit = null, ktCli = null;
+window.ktAbrir = function (id, pre) {
+    const t = id ? turnosCache.find(x => x.id === id) : null;
+    ktEdit = t ? t.id : null; pre = pre || {};
+    const f = t ? toDateSegura(t.fechaHora) : null;
+    document.getElementById("ktmTitulo").textContent = t ? "Editar turno" : "Nuevo turno";
+    ktCli = t ? t.clienteId : (pre.clienteId || null);
+    document.getElementById("ktmCliBuscar").value = "";
+    document.getElementById("ktmFecha").value = f ? ktIso(f) : ktIso(ktFecha);
+    document.getElementById("ktmHora").value = f ? ktHora(f) : "09:00";
+    document.getElementById("ktmObs").value = t ? (t.observaciones || "") : "";
+    document.getElementById("ktmPatente").value = "";
+    const cat = serviciosCache.slice().sort((a, b) => String(a.nombre).localeCompare(String(b.nombre), "es"));
+    const sel = document.getElementById("ktmServicio");
+    sel.innerHTML = `<option value="">Elegir del catálogo...</option>` + cat.map(s => `<option value="${s.id}">${escapar(s.nombre)}</option>`).join("") + `<option value="__otro">Otro (escribir)</option>`;
+    let svTxt = "";
+    if (t) { const m = cat.find(s => s.id === t.servicioId) || cat.find(s => s.nombre === t.servicio); if (m) sel.value = m.id; else if (t.servicio) { sel.value = "__otro"; svTxt = t.servicio; } }
+    document.getElementById("ktmServicioOtro").value = svTxt;
+    document.getElementById("ktmServicioOtro").style.display = sel.value === "__otro" ? "block" : "none";
+    document.getElementById("ktmDur").value = t ? (t.duracion || ktAgenda().duracion) : ktAgenda().duracion;
+    const mec = document.getElementById("ktmMec");
+    mec.innerHTML = `<option value="">Sin asignar</option>` + usuariosCache.filter(u => u.rol === "mecanico").map(u => `<option value="${escapar(u.nombre)}">${escapar(u.nombre)}</option>`).join("");
+    mec.value = t ? (t.mecanico || "") : "";
+    ktmCliPintar(); ktmVehiculos(t ? t.vehiculoId : (pre.vehiculoId || ""));
+    document.getElementById("ktmEliminar").style.display = t ? "inline-block" : "none";
+    document.getElementById("ktmMsg").textContent = "";
+    ktmAdv();
+    document.getElementById("modalTurnoKM").classList.add("abierto");
+    if (!t && !ktCli) setTimeout(() => document.getElementById("ktmCliBuscar").focus(), 100);
+};
+window.abrirModalTurno = function (id) { window.ktAbrir(id); };
+window.ktmCliLista = function (q) {
+    q = (q || "").toLowerCase().trim(); const dig = q.replace(/\D/g, "");
+    const el = document.getElementById("ktmCliLista");
+    if (!q) { el.innerHTML = ""; return; }
+    const l = clientesCache.filter(c => kmNombreCl(c).toLowerCase().includes(q) || (dig.length >= 3 && String(c.telefono || "").replace(/\D/g, "").includes(dig)) || vehiculosCache.some(v => v.clienteId === c.id && kvNormPat(v.patente).toLowerCase().includes(q.replace(/[^a-z0-9]/g, "")) && q.replace(/[^a-z0-9]/g, "").length >= 3)).slice(0, 6);
+    el.innerHTML = l.map(c => `<div class="kv-tit-op" onclick="ktmCliElegir('${c.id}')">${escapar(kmNombreCl(c))}<small>${escapar(c.telefono || "")}</small></div>`).join("") || `<div class="km-vacio">No existe. <a href="#" style="color:#ff8a8a;font-weight:700" onclick="event.preventDefault(); document.getElementById('modalTurnoKM').classList.remove('abierto'); abrirModalCliente();">Crear cliente nuevo</a></div>`;
+};
+window.ktmCliElegir = function (id) { ktCli = id; document.getElementById("ktmCliBuscar").value = ""; document.getElementById("ktmCliLista").innerHTML = ""; ktmCliPintar(); ktmVehiculos(""); ktmAdv(); };
+function ktmCliPintar() {
+    const c = clientesCache.find(x => x.id === ktCli);
+    document.getElementById("ktmCliSel").innerHTML = c ? `<div class="kn-res"><div><span>Cliente</span><b>${escapar(kmNombreCl(c))}</b></div><div><span>Teléfono</span><b>${escapar(c.telefono || "—")}</b></div></div>` : `<div class="km-vacio">Buscá el cliente por nombre, teléfono o patente.</div>`;
+}
+function ktmVehiculos(sel) {
+    const l = vehiculosCache.filter(v => v.clienteId === ktCli);
+    const el = document.getElementById("ktmVeh");
+    el.innerHTML = `<option value="">${l.length ? "Sin especificar" : "El cliente no tiene vehículos"}</option>` + l.map(v => `<option value="${v.id}">${escapar(v.patente || "")} - ${escapar(((v.marca || "") + " " + (v.modelo || "")).trim())}</option>`).join("") + `<option value="__nueva">Cargar otra patente...</option>`;
+    el.value = sel && l.some(v => v.id === sel) ? sel : (l.length === 1 ? l[0].id : "");
+    document.getElementById("ktmPatente").style.display = "none";
+}
+window.ktmVehCambio = function (v) { document.getElementById("ktmPatente").style.display = v === "__nueva" ? "block" : "none"; };
+window.ktmServCambio = function (v) {
+    document.getElementById("ktmServicioOtro").style.display = v === "__otro" ? "block" : "none";
+    if (v && v !== "__otro") { const d = ktAgenda().duraciones[v]; if (d) document.getElementById("ktmDur").value = d; }
+    ktmAdv();
+};
+window.ktmAdv = function () {
+    const f = document.getElementById("ktmFecha").value, h = document.getElementById("ktmHora").value;
+    const el = document.getElementById("ktmAdv");
+    if (!f || !h) { el.innerHTML = ""; return; }
+    const w = ktAdvertencias(new Date(`${f}T${h}:00`), parseInt(document.getElementById("ktmDur").value, 10) || ktAgenda().duracion, ktEdit, document.getElementById("ktmMec").value);
+    el.innerHTML = w.length ? `<div class="kt-adv"><b>Atención:</b><ul>${w.map(x => `<li>${escapar(x)}</li>`).join("")}</ul></div>` : "";
+};
+window.ktmGuardar = async function () {
+    const msg = document.getElementById("ktmMsg"), err = m => { msg.textContent = m; msg.style.color = "#ff8a8a"; };
+    const f = document.getElementById("ktmFecha").value, h = document.getElementById("ktmHora").value;
+    if (!ktCli) return err("Elegí el cliente.");
+    if (!f || !h) return err("Poné fecha y horario.");
+    const dur = parseInt(document.getElementById("ktmDur").value, 10) || ktAgenda().duracion;
+    const inicio = new Date(`${f}T${h}:00`), mec = document.getElementById("ktmMec").value;
+    const w = ktAdvertencias(inicio, dur, ktEdit, mec);
+    if (w.length) {
+        if (!(rolActual === "admin" || rolActual === "recepcion")) return err("Hay conflictos de horario. Pedile a recepción o al administrador que lo autorice.");
+        if (!confirm("Atención:\n\n• " + w.join("\n• ") + "\n\n¿Guardar el turno igual (excepción)?")) return;
+    }
+    const sSel = document.getElementById("ktmServicio").value;
+    const cat = serviciosCache.find(s => s.id === sSel);
+    const servicio = sSel === "__otro" ? document.getElementById("ktmServicioOtro").value.trim() : (cat ? cat.nombre : "");
+    try {
+        let vehId = document.getElementById("ktmVeh").value;
+        if (vehId === "__nueva") {
+            const pat = document.getElementById("ktmPatente").value.trim().toUpperCase();
+            if (!pat) return err("Escribí la patente.");
+            const ex = vehiculosCache.find(v => kvNormPat(v.patente) === kvNormPat(pat));
+            if (ex && ex.clienteId !== ktCli) { const d = clientesCache.find(c => c.id === ex.clienteId); return err(`Esa patente ya está cargada${d ? " a nombre de " + kmNombreCl(d) : ""}.`); }
+            vehId = ex ? ex.id : (await addDoc(collection(db, "vehiculos"), { clienteId: ktCli, patente: pat, marca: "", modelo: "", creado: serverTimestamp() })).id;
+        }
+        const datos = { clienteId: ktCli, vehiculoId: vehId || null, fechaHora: inicio, servicio, servicioId: cat ? cat.id : null, duracion: dur, observaciones: document.getElementById("ktmObs").value.trim(), mecanico: mec };
+        if (ktEdit) await updateDoc(doc(db, "turnos", ktEdit), datos);
+        else { const r = await addDoc(collection(db, "turnos"), { ...datos, estado: "Pendiente", estadoHistorial: [{ estado: "Pendiente", fecha: new Date().toISOString(), usuario: kotUsuario() }], creado: serverTimestamp() }); ktSel = r.id; }
+        ktFecha = new Date(inicio.getFullYear(), inicio.getMonth(), inicio.getDate()); ktMes = new Date(ktFecha.getFullYear(), ktFecha.getMonth(), 1); ktVista = "dia";
+        document.getElementById("modalTurnoKM").classList.remove("abierto");
+        window.mostrarToastExito("Turno guardado");
+    } catch (e) { err("Error: " + e.message); }
+};
+window.ktmEliminar = function () { document.getElementById("modalTurnoKM").classList.remove("abierto"); window.borrarTurno(ktEdit); };
+
+// ---------- ajustes de agenda ----------
+window.ktAjustes = function () {
+    const a = ktAgenda();
+    document.getElementById("kajDias").innerHTML = KT_DIAS.map((d, i) => { const n = (i + 1) % 7; return `<label class="kaj-dia"><input type="checkbox" value="${n}" ${a.dias.includes(n) ? "checked" : ""}>${KT_DIAS_C[i]}</label>`; }).join("");
+    document.getElementById("kajApertura").value = a.apertura; document.getElementById("kajCierre").value = a.cierre;
+    document.getElementById("kajPausaD").value = a.pausaDesde; document.getElementById("kajPausaH").value = a.pausaHasta;
+    document.getElementById("kajElev").value = a.elevadores; document.getElementById("kajCap").value = a.capacidad; document.getElementById("kajDur").value = a.duracion;
+    document.getElementById("kajServ").innerHTML = serviciosCache.slice().sort((x, y) => String(x.nombre).localeCompare(String(y.nombre), "es")).map(s => `<div class="kaj-serv"><span>${escapar(s.nombre)}</span><input type="number" min="15" step="15" data-sid="${s.id}" value="${a.duraciones[s.id] || ""}" placeholder="${a.duracion}"> min</div>`).join("") || `<div class="km-vacio">Todavía no cargaste servicios. Agregalos en Configuración → Servicios.</div>`;
+    document.getElementById("kajMsg").textContent = "";
+    document.getElementById("modalAjustesAgenda").classList.add("abierto");
+};
+window.ktAjustesGuardar = async function () {
+    const dias = [...document.querySelectorAll("#kajDias input:checked")].map(i => parseInt(i.value, 10));
+    const duraciones = {}; document.querySelectorAll("#kajServ input").forEach(i => { const v = parseInt(i.value, 10); if (v > 0) duraciones[i.dataset.sid] = v; });
+    const agenda = { dias, apertura: document.getElementById("kajApertura").value || "08:00", cierre: document.getElementById("kajCierre").value || "18:00", pausaDesde: document.getElementById("kajPausaD").value, pausaHasta: document.getElementById("kajPausaH").value, elevadores: parseInt(document.getElementById("kajElev").value, 10) || 1, capacidad: parseInt(document.getElementById("kajCap").value, 10) || 1, duracion: parseInt(document.getElementById("kajDur").value, 10) || 60, duraciones };
+    try { await setDoc(doc(db, "configuracion", "general"), { agenda }, { merge: true }); document.getElementById("modalAjustesAgenda").classList.remove("abierto"); window.mostrarToastExito("Ajustes de agenda guardados"); }
+    catch (e) { const m = document.getElementById("kajMsg"); m.textContent = "Error: " + e.message; m.style.color = "#ff8a8a"; }
 };
 
 function renderClientes(lista) {
@@ -10326,6 +10814,7 @@ window.cerrarModales = function () {
     document.getElementById("modalFichaVehiculo").classList.remove("abierto");
     document.getElementById("modalQRVehiculo").classList.remove("abierto");
     const mct = document.getElementById("modalCambiarTitular"); if (mct) mct.classList.remove("abierto");
+    ["modalNuevaOT", "modalTurnoKM", "modalAjustesAgenda"].forEach(i => { const m = document.getElementById(i); if (m) m.classList.remove("abierto"); });
     document.getElementById("modalFirmaEntrega").classList.remove("abierto");
     document.getElementById("modalIngresarVehiculo").classList.remove("abierto");
     document.getElementById("modalVerPresupuesto").classList.remove("abierto");
@@ -10501,7 +10990,7 @@ window.alternarMasOpcionesSidebar = function () {
 
 window.cambiarTab = function (tab) {
 
-    if (tab === "clientes" || tab === "vehiculos" || tab === "ordenes") { try { kmClRender(); } catch (e) { } }
+    if (tab === "clientes" || tab === "vehiculos" || tab === "ordenes" || tab === "turnos") { try { kmClRender(); } catch (e) { } }
 
     // La nav.tabs original (ahora oculta, vive dentro de "Más opciones") solo tiene
     // botones para clientes/vehiculos/turnos/presupuestos/caja/stock/usuarios/reportes.
@@ -16821,6 +17310,7 @@ function escucharTurnos() {
     onSnapshot(q, (snapshot) => {
 
         turnosCache = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        try { ktRender(); } catch (e) { }
         renderTurnos();
         if (typeof renderDashboard === "function") renderDashboard();
         if (typeof renderAgenda === "function") renderAgenda();
@@ -17354,7 +17844,7 @@ window.recordarTurnoWhatsApp = function (id) {
 
 };
 
-window.abrirModalTurno = function (id) {
+window.abrirModalTurnoViejo = function (id) {
 
     const selectCliente = document.getElementById("tCliente");
     selectCliente.innerHTML = clientesCache
