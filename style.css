@@ -1621,7 +1621,7 @@ nav a.activo, nav a:hover{ color:#ff3b43; }
 .sec-titulo p{ font-size:17px; color:#d0d0d0; margin-top:10px; }
 .servicios,.tecnologia,.accion,.turnos,.ubicacion{ background:#0b0b0b; }
 .tecnologia{ background:linear-gradient(180deg,#0b0b0b,#111 50%,#0b0b0b); }
-.sec + .sec{ border-top:1px solid rgba(215,25,32,.35); box-shadow:0 -1px 18px rgba(215,25,32,.25); }
+
 
 /* ---- Tarjetas con foto (servicios y tecnología) ---- */
 .svc-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; max-width:1300px; margin:0 auto; }
@@ -1779,7 +1779,7 @@ y ubicación solo con datos + foto del frente
 .ubi-grid{ grid-template-columns:.9fr 1.3fr; align-items:center; }
 .ubi-foto{ min-height:0; aspect-ratio:3/2; }
 .ubi-lista li:nth-child(4) svg{ color:#25d366; }
-.ubicacion{ box-shadow:inset 0 -3px 0 #d71920; }
+
 
 @media (max-width:1100px){
     .ubi-grid{ grid-template-columns:1fr; } .ubi-info{ grid-column:auto; }
@@ -1796,6 +1796,9 @@ y ubicación solo con datos + foto del frente
 }
 .hero-icono{ text-align:center; }
 @media (max-width:768px){
-    .hero-bg img{ object-position:18% top; }
+    .hero-bg img{ object-position:10% top; }
     .hero-botones .btn-hero-principal,.hero-botones .btn-hero-secundario{ width:100%; max-width:340px; justify-content:center; }
 }
+
+.hero-bg::after{ background:linear-gradient(0deg,#0b0b0b 0%,rgba(11,11,11,.8) 14%,rgba(11,11,11,0) 40%); }
+@media (max-width:768px){ .hero-bg::after{ background:linear-gradient(0deg,#0b0b0b 0%,rgba(11,11,11,.3) 40%,rgba(11,11,11,0) 100%); } }
