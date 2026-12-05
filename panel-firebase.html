@@ -4979,6 +4979,37 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
 @media (max-width:560px){ #pantallaLogin .kl-logo{ width:min(64vw,280px); margin-bottom:-14vw; } #pantallaLogin .kl-card{ padding-top:15vw; border-radius:24px; } .kl-lema{ letter-spacing:.16em; gap:8px; } .kl-iconos span{ padding:0 3vw; } .kl-linea.l2,.kl-linea.r2{ display:none; } }
 
 @media (prefers-reduced-motion:reduce){ #pantallaLogin *,#pantallaLogin *::before,#pantallaLogin *::after{ animation:none !important; } }
+
+/* ====== Tutoriales interactivos ====== */
+#khAro{ position:fixed; z-index:99500; border-radius:12px; pointer-events:none; box-shadow:0 0 0 3px #ff2a2a, 0 0 26px 6px rgba(255,40,40,.75), 0 0 0 9999px rgba(0,0,0,.58); transition:left .25s ease, top .25s ease, width .25s ease, height .25s ease; }
+#khTip{ position:fixed; z-index:99600; width:min(360px,calc(100vw - 24px)); background:linear-gradient(180deg,#1c1d21,#0e0f11); color:#fff; border:1px solid #4a4b52; border-radius:16px; padding:14px 16px 12px; box-shadow:0 14px 40px rgba(0,0,0,.7), 0 0 0 1px rgba(255,40,40,.35); transition:left .25s ease, top .25s ease; font-family:inherit; }
+#khTip h4{ margin:8px 0 4px; font-size:20px; color:#fff; } #khTip p{ margin:0 0 12px; font-size:17px; line-height:1.4; color:#ececef; }
+.kh-ph{ display:flex; align-items:center; justify-content:space-between; font-size:14px; font-weight:700; letter-spacing:.06em; color:#ff8a8a; }
+.kh-x{ background:#26272c; border:1px solid #3a3b41; color:#fff; width:30px; height:30px; border-radius:8px; cursor:pointer; font-size:15px; }
+.kh-barra{ height:4px; background:#2c2d33; border-radius:3px; overflow:hidden; margin-top:6px; } .kh-barra i{ display:block; height:100%; background:linear-gradient(90deg,#ff2a2a,#ff6a6a); transition:width .25s; }
+.kh-nav{ display:flex; gap:8px; }
+.kh-b{ flex:1; padding:10px 12px; border-radius:10px; border:1px solid #4a4b52; background:linear-gradient(180deg,#2a2b30,#17181b); color:#fff; font-weight:700; font-size:15px; cursor:pointer; font-family:inherit; letter-spacing:.02em; } .kh-b:disabled{ opacity:.4; cursor:not-allowed; }
+.kh-b.rojo{ background:linear-gradient(180deg,#e0141f,#8d0a12); border-color:#ff5a5a; } .kh-b:hover:not(:disabled){ filter:brightness(1.15); }
+.kh-cancel{ display:block; width:100%; margin-top:8px; padding:9px; background:transparent; border:1px solid #ff5a5a; color:#ff9a9a; border-radius:10px; font-weight:700; font-size:14.5px; cursor:pointer; font-family:inherit; letter-spacing:.04em; } .kh-cancel:hover{ background:rgba(255,40,40,.12); }
+#khModal{ position:fixed; inset:0; z-index:99700; } .kh-vel{ position:absolute; inset:0; background:rgba(0,0,0,.72); }
+.kh-card{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(560px,calc(100vw - 24px)); max-height:calc(100vh - 24px); overflow:auto; background:linear-gradient(180deg,#17181b,#0a0a0c); border:1px solid #5a1317; border-radius:22px; box-shadow:0 20px 60px rgba(0,0,0,.8), 0 0 40px rgba(255,35,35,.25); color:#fff; animation:khIn .25s ease both; }
+@keyframes khIn{ from{ opacity:0; transform:translate(-50%,-47%); } to{ opacity:1; transform:translate(-50%,-50%); } }
+.kh-bien{ padding:22px 24px 16px; text-align:center; } .kh-logo{ width:84px; height:84px; border-radius:50%; margin-bottom:8px; } .kh-bien h2{ font-size:clamp(20px,3.2vw,26px); margin:0 0 6px; line-height:1.2; } .kh-sub{ color:#e4e4e8; font-size:17px; margin:0 0 10px; } .kh-apr{ font-weight:700; font-size:17px; margin-bottom:6px; text-align:left; }
+.kh-lista{ list-style:none; padding:0; margin:0 0 14px; text-align:left; display:grid; grid-template-columns:1fr 1fr; gap:4px 14px; } .kh-lista li{ display:flex; align-items:center; gap:8px; font-size:16px; } .kh-lista svg{ width:18px; height:18px; color:#4ade80; flex:none; }
+.kh-bot{ display:flex; gap:10px; } .kh-bot .kh-b{ padding:13px; font-size:16px; } .kh-pie{ color:#c4c4ca; font-size:14px; margin-top:10px; }
+.kh-ayuda{ padding:0; } .kh-ah{ display:flex; align-items:center; gap:12px; padding:14px 16px; border-bottom:1px solid #2c2d33; position:sticky; top:0; background:#121315; z-index:1; } .kh-ah>div{ flex:1; } .kh-ah h2{ margin:0; font-size:22px; } .kh-ah small{ color:#d4d4d8; font-size:14.5px; } .kh-logo2{ width:44px; height:44px; border-radius:50%; }
+.kh-cuerpo{ padding:6px 16px 16px; } .kh-cuerpo h3{ font-size:17px; color:#ff8a8a; margin:16px 0 6px; }
+.kh-fila{ display:grid; grid-template-columns:minmax(0,1fr) auto 92px; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid #1e1f24; } .kh-fila b{ display:block; font-size:17px; } .kh-fila small{ color:#cfcfd4; font-size:14px; } .kh-fila .kh-b{ flex:none; padding:8px 6px; font-size:14px; }
+.kh-pill{ font-size:13px; font-weight:700; padding:3px 9px; border-radius:20px; background:#2c2d33; color:#e4e4e8; white-space:nowrap; } .kh-pill.ok{ background:#14803a; color:#fff; } .kh-pill.am{ background:#8a5a00; color:#fff; }
+.kh-q-fila{ display:flex; align-items:center; justify-content:space-between; width:100%; text-align:left; padding:11px 12px; margin-bottom:6px; background:#1c1d21; border:1px solid #3a3b41; border-radius:10px; color:#fff; font-size:16.5px; cursor:pointer; font-family:inherit; } .kh-q-fila svg{ width:18px; height:18px; color:#ff8a8a; } .kh-q-fila:hover{ border-color:#ff5a5a; }
+.kh-guia{ background:#1c1d21; border:1px solid #3a3b41; border-radius:10px; padding:10px 12px; font-size:16px; } .kh-guia summary{ cursor:pointer; font-weight:700; } .kh-guia ol{ margin:8px 0 0; padding-left:20px; line-height:1.5; }
+.kh-reset{ margin-top:16px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:15.5px; } .kh-reset .kh-b{ flex:none; }
+#khToast{ position:fixed; z-index:99650; right:16px; bottom:92px; width:min(380px,calc(100vw - 24px)); align-items:center; gap:12px; flex-wrap:wrap; background:linear-gradient(180deg,#1c1d21,#0e0f11); border:1px solid #4a4b52; border-left:4px solid #ff2a2a; border-radius:14px; padding:12px 14px; color:#fff; box-shadow:0 12px 36px rgba(0,0,0,.7); animation:khT .3s ease both; }
+@keyframes khT{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } } #khToast b{ display:block; font-size:17px; } #khToast small{ display:block; color:#d4d4d8; font-size:14.5px; margin-top:2px; } #khToast>div:first-child{ flex:1; min-width:150px; } .kh-of{ display:flex; gap:8px; width:100%; } .kh-of .kh-b{ padding:9px; } #khToast>.kh-b{ flex:none; }
+.kh-ok{ width:34px; height:34px; border-radius:50%; background:#15a34a; display:flex; align-items:center; justify-content:center; flex:none; } .kh-ok svg{ width:20px; height:20px; }
+.kh-q{ position:absolute; right:0; top:2px; width:38px; height:38px; border-radius:50%; background:linear-gradient(180deg,#2a2b30,#141517); border:1px solid #5a5b62; color:#fff; font-size:20px; font-weight:700; cursor:pointer; font-family:inherit; } .kh-q:hover{ border-color:#ff5a5a; color:#ff8a8a; }
+@media (max-width:640px){ #khToast{ right:12px; bottom:84px; } .kh-lista{ grid-template-columns:1fr; } .kh-fila{ grid-template-columns:minmax(0,1fr) 84px; } .kh-fila .kh-pill{ display:none; } #khTip p{ font-size:16px; } }
+@media (prefers-reduced-motion:reduce){ #khAro,#khTip,.kh-card,#khToast{ transition:none !important; animation:none !important; } }
 </style>
 </head>
 
@@ -5232,6 +5263,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
                     <span class="header-rol-avatar" id="rolAvatar">KM</span>
                     <span id="rolTexto">Administrador</span>
                     <div class="rol-dropdown" id="menuUsuarioDropdown">
+                        <button onclick="event.stopPropagation(); toggleMenuUsuario(); khAyuda();">Ayuda y tutoriales</button>
                         <button onclick="event.stopPropagation(); cerrarSesion();">🔁 Cambiar de usuario</button>
                     </div>
                 </div>
@@ -9031,6 +9063,7 @@ onAuthStateChanged(auth, (user) => {
     } else {
         document.getElementById("pantallaLogin").style.display = "flex";
         document.getElementById("app").style.display = "none";
+        try { khCerrarTodo(); } catch (e) { }
     }
 
 });
@@ -11780,6 +11813,330 @@ window.kiLlenarOrdenes = function (sel) {
     s.value = sel || "";
 };
 
+// ====== KM26 · Tutoriales interactivos ======
+// Progreso guardado por usuario en Firestore: progresoTutoriales/<email>. Nada bloquea el trabajo:
+// el resaltado no captura clics y el botón CANCELAR TUTORIAL está siempre visible.
+const KH_MODS = [
+    { k: "dashboard", n: "Dashboard", d: "Resumen del día y accesos rápidos" },
+    { k: "clientes", n: "Clientes", d: "Registrar y buscar clientes" },
+    { k: "vehiculos", n: "Vehículos", d: "Ingresar vehículos y ver su historial" },
+    { k: "ordenes", n: "Órdenes de trabajo", d: "Crear y seguir órdenes" },
+    { k: "turnos", n: "Turnos y agenda", d: "Agendar y organizar turnos" },
+    { k: "presupuestos", n: "Presupuestos", d: "Cotizar y enviar al cliente" },
+    { k: "facturacion", n: "Facturación", d: "Registrar facturas de ARCA" },
+    { k: "caja", n: "Caja", d: "Ingresos, egresos, cobros y cierre" },
+    { k: "reportes", n: "Informes", d: "Estadísticas del taller" },
+    { k: "configuracion", n: "Configuración", d: "Datos y ajustes del taller" }
+];
+const KH_BIENVENIDA = ["Registrar clientes.", "Cargar vehículos.", "Crear órdenes de trabajo.", "Gestionar turnos.", "Preparar presupuestos.", "Registrar cobros.", "Emitir y registrar facturas.", "Consultar informes.", "Configurar el taller."];
+const KH_NUEVO = (t) => "#tab-" + t + " .km-cl-nuevo", KH_BUSCAR = (t) => "#tab-" + t + " .km-cl-buscar";
+const KH_TUTS = {
+    dashboard: { tab: "dashboard", pasos: [
+        { sel: "#dashBuscador", t: "Buscador rápido", x: "Escribí una patente, el nombre o teléfono de un cliente, o una marca, y encontrás al instante el cliente o el vehículo." },
+        { sel: ".km-kpis", t: "Resumen del taller", x: "Órdenes activas, vehículos en taller, turnos de hoy y vehículos listos para entregar. Tocá una tarjeta para ir a ese módulo." },
+        { sel: ".km-caja", t: "Dinero en caja", x: "Acá ves el saldo de caja y lo cobrado hoy y en el mes. Tocá la tarjeta para abrir Caja." },
+        { sel: "#btnNotificaciones", t: "Avisos", x: "La campana te muestra lo que requiere atención: turnos sin confirmar, vencimientos y cuentas con saldo." },
+        { sel: "#sidebarDesktop, #navInferior", t: "Menú principal", x: "Desde acá entrás a Clientes, Vehículos, Órdenes, Turnos, Presupuestos, Facturación, Caja e Informes." },
+        { sel: ".header-rol-badge", t: "Tu usuario y la ayuda", x: "Tocá tu usuario para cambiar de cuenta o abrir Ayuda y tutoriales cuando quieras." }
+    ] },
+    clientes: { tab: "clientes", pasos: [
+        { sel: KH_NUEVO("clientes"), t: "Nuevo cliente", x: "Desde acá podés registrar un cliente nuevo." },
+        { sel: "#cNombre", modal: "modalCliente", abre: () => window.abrirModalCliente(), t: "Nombre", x: "Escribí el nombre y apellido del cliente." },
+        { sel: "#cTelefono", modal: "modalCliente", abre: () => window.abrirModalCliente(), t: "Teléfono", x: "Ingresá su número de WhatsApp, así podés avisarle cuando su auto esté listo." },
+        { sel: "#btnGuardarCliente", modal: "modalCliente", abre: () => window.abrirModalCliente(), t: "Guardar", x: "Guardá el cliente para poder asociarle vehículos y órdenes de trabajo." },
+        { sel: KH_BUSCAR("clientes"), t: "Buscar", x: "Buscá clientes por nombre, teléfono o patente." },
+        { sel: "#kmClItems", t: "Lista de clientes", x: "Tocá un cliente para ver su ficha." },
+        { sel: "#kmClFicha", t: "Ficha del cliente", x: "Acá ves sus datos, sus vehículos y el historial de trabajos." }
+    ] },
+    vehiculos: { tab: "vehiculos", pasos: [
+        { sel: KH_NUEVO("vehiculos"), t: "Ingresar vehículo", x: "Cuando llega un auto al taller, arrancá por acá: elegís al cliente, cargás la patente y registrás el ingreso." },
+        { sel: KH_BUSCAR("vehiculos"), t: "Buscar", x: "Buscá por patente, marca, modelo o nombre del titular." },
+        { sel: "#kvItems", t: "Lista de vehículos", x: "Tocá un vehículo para ver su ficha." },
+        { sel: "#kvFicha", t: "Ficha del vehículo", x: "Datos del auto, historial de reparaciones, VTV y service." },
+        { sel: "#kvAcciones", t: "Acciones rápidas", x: "Con el vehículo elegido podés crear una orden, agendar un turno, hacer un presupuesto, cobrar o mandar un WhatsApp al titular." }
+    ] },
+    ordenes: { tab: "ordenes", pasos: [
+        { sel: KH_NUEVO("ordenes"), t: "Nueva orden", x: "Elegís el vehículo y se crea la orden de trabajo." },
+        { sel: KH_BUSCAR("ordenes"), t: "Buscar", x: "Buscá una orden por número, patente, cliente, marca o modelo." },
+        { sel: "#kotItems", t: "Lista de órdenes", x: "Cada orden muestra su número, el vehículo y el estado. Tocá una para verla." },
+        { sel: "#kotDetalle", t: "Detalle de la orden", x: "Cargá los trabajos y repuestos, mirá los pagos y cambiá el estado a medida que avanza el trabajo." },
+        { sel: "#kotAcciones", t: "Acciones de la orden", x: "Botones para trabajar sobre la orden elegida." }
+    ] },
+    turnos: { tab: "turnos", pasos: [
+        { sel: KH_NUEVO("turnos"), t: "Nuevo turno", x: "Agendá un turno: cliente, vehículo, servicio, fecha y horario." },
+        { sel: ".kt-btn-aj", t: "Ajustes de agenda", x: "Definí días, horarios, elevadores y capacidad del taller." },
+        { sel: "#ktCal", t: "Calendario", x: "Elegí un día para ver sus turnos." },
+        { sel: "#tab-turnos .kt-tabs", t: "Vistas", x: "Cambiá entre la vista de día, semana y mes." }
+    ] },
+    presupuestos: { tab: "presupuestos", pasos: [
+        { sel: KH_NUEVO("presupuestos"), t: "Nuevo presupuesto", x: "Armá una cotización: cliente, vehículo y los ítems con sus precios." },
+        { sel: "#kpFiltroEst", t: "Filtrar por estado", x: "Mirá solo los pendientes, aprobados, rechazados o vencidos." },
+        { sel: "#kpItems", t: "Lista de presupuestos", x: "Tocá uno para ver su detalle." },
+        { sel: "#kpDetalle", t: "Detalle", x: "Editá los ítems, mirá el historial y enviá o convertí el presupuesto en una orden de trabajo." }
+    ] },
+    facturacion: { tab: "facturacion", pasos: [
+        { sel: KH_NUEVO("facturacion"), t: "Nueva factura", x: "Elegí una orden y registrá su factura." },
+        { sel: "#kfFiltro", t: "Filtrar", x: "Mirá las órdenes para facturar, en revisión, facturadas o con anuladas." },
+        { sel: "#kfItems", t: "Lista de órdenes", x: "Tocá una orden para ver su comprobante." },
+        { sel: "#kfDetalle", t: "Comprobante", x: "Acá ves el detalle de la orden, el comprobante a emitir y su estado de cobro." },
+        { sel: ".kf-arca", t: "Facturar en ARCA", x: "Abre el portal oficial de ARCA y te deja los datos para copiar. KM26 no guarda tu Clave Fiscal." },
+        { sel: ".kf-reg", t: "Registrar factura emitida", x: "Después de emitirla en ARCA, cargá acá el número, el CAE y el PDF." }
+    ] },
+    caja: { tab: "caja", pasos: [
+        { sel: "#kcTabs", t: "Secciones de Caja", x: "Resumen del día, movimientos, cierre de caja, pendientes de cobro y rentabilidad." },
+        { sel: "#kcKpis", t: "Números del día", x: "Ingresos, egresos, resultado del día y saldo en caja, calculados con los movimientos reales." },
+        { sel: ".kc-acc", t: "Acciones rápidas", x: "Registrá ingresos y egresos, cobrá una orden, hacé una transferencia, un ajuste o el cierre de caja." },
+        { sel: ".kc-acc button[onclick*='kcCobrar']", t: "Cobrar orden", x: "Elegí la orden y cargá el pago. Podés combinar medios de pago o cobrar una parte." }
+    ] },
+    reportes: { tab: "reportes", pasos: [
+        { sel: ".ki-filtro", t: "Período", x: "Elegí el período (hoy, 7 días, 30 días, mes, año o fechas a mano) y tocá Aplicar." },
+        { sel: ".ki-kpis", t: "Indicadores", x: "Ingresos, egresos, resultado y rentabilidad, comparados con el período anterior." },
+        { sel: ".ki-r1", t: "Evolución y servicios", x: "El gráfico muestra lo cobrado por día, semana o mes, y el circular reparte lo cobrado por tipo de servicio." },
+        { sel: ".ki-r2", t: "Rankings del taller", x: "Servicios más rentables, vehículos más atendidos e indicadores del taller." },
+        { sel: ".ki-reps", t: "Reportes", x: "Descargá los informes en PDF o Excel con el período elegido." }
+    ] },
+    configuracion: { tab: "configuracion", pasos: [
+        { sel: ".cfg-accesos-grid", t: "Accesos de configuración", x: "Entrá rápido a los datos del taller, usuarios, cuentas y cobros." },
+        { sel: "#cfgPanelTaller", t: "Datos del taller", x: "Nombre, dirección, teléfono y datos que salen en presupuestos y documentos." },
+        { sel: "#cfgPanelPresupuestos", t: "Presupuestos", x: "Validez, descuento máximo y textos de tus presupuestos." }
+    ] }
+};
+const KH_CONSULTAS = [
+    { m: "ordenes", q: "¿Cómo creo una orden?", tab: "ordenes", pasos: [
+        { sel: KH_NUEVO("ordenes"), t: "Nueva orden", x: "Tocá este botón para crear una orden." },
+        { sel: "#knBuscar", modal: "modalNuevaOT", abre: () => window.kotNueva(), t: "Elegí el vehículo", x: "Buscá por patente, cliente, marca o modelo y tocá el vehículo." },
+        { sel: "#knKm", modal: "modalNuevaOT", abre: () => window.kotNueva(), t: "Kilometraje", x: "Anotá el kilometraje con el que ingresa." },
+        { sel: "#knProblema", modal: "modalNuevaOT", abre: () => window.kotNueva(), t: "Problema", x: "Contá qué problema cuenta el cliente (opcional)." },
+        { sel: "#modalNuevaOT .btn-red", modal: "modalNuevaOT", abre: () => window.kotNueva(), t: "Crear orden", x: "Creá la orden. Después cargás los trabajos y repuestos en su detalle." }
+    ] },
+    { m: "caja", q: "¿Cómo registro un pago parcial?", tab: "caja", pasos: [
+        { sel: ".kc-acc button[onclick*='kcCobrar']", t: "Cobrar orden", x: "Tocá Cobrar Orden." },
+        { sel: "#kccBuscar", modal: "modalCobroKM", abre: () => window.kcCobrar(), t: "Elegí la orden", x: "Buscá la orden por número, cliente o patente y tocala." },
+        { sel: "#kccLineas", modal: "modalCobroKM", abre: () => window.kcCobrar(), suave: true, t: "Medio e importe", x: "Una vez elegida la orden, escribí solo lo que paga ahora (menos que el saldo) y el medio de pago. Podés agregar otro medio." },
+        { sel: "#kccGuardar", modal: "modalCobroKM", abre: () => window.kcCobrar(), suave: true, t: "Registrar cobro", x: "Se registra como pago parcial: la orden queda con el saldo que falta cobrar." }
+    ] },
+    { m: "presupuestos", q: "¿Cómo envío un presupuesto por WhatsApp?", tab: "presupuestos", pasos: [
+        { sel: "#kpItems", t: "Elegí el presupuesto", x: "Tocá el presupuesto que querés enviar." },
+        { sel: "#kpDetalle button[onclick*='kpWhatsApp']", t: "Enviar por WhatsApp", x: "Abre WhatsApp con el mensaje y el enlace para que el cliente vea y apruebe el presupuesto. El cliente tiene que tener teléfono cargado." }
+    ] },
+    { m: "vehiculos", q: "¿Cómo asocio un vehículo a un cliente?", tab: "vehiculos", pasos: [
+        { sel: KH_NUEVO("vehiculos"), t: "Ingresar vehículo", x: "Tocá este botón. Si el cliente todavía no existe, primero creálo en Clientes." },
+        { sel: "#ivClienteBuscar", modal: "modalIngresarVehiculo", abre: () => window.abrirModalIngresarVehiculo(), t: "Elegí el cliente", x: "Buscalo por nombre o patente y tocalo: el vehículo queda asociado a él." },
+        { sel: "#ivPatente", modal: "modalIngresarVehiculo", abre: () => window.abrirModalIngresarVehiculo(), t: "Patente", x: "Escribí la patente. Si el vehículo ya existía, te lo avisa." },
+        { sel: "#modalIngresarVehiculo .modal-botones .btn-red", modal: "modalIngresarVehiculo", abre: () => window.abrirModalIngresarVehiculo(), t: "Guardar", x: "Guardá para registrar el ingreso del vehículo." }
+    ] },
+    { m: "turnos", q: "¿Cómo agendo un turno?", tab: "turnos", pasos: [
+        { sel: KH_NUEVO("turnos"), t: "Nuevo turno", x: "Tocá este botón para agendar un turno." },
+        { sel: "#ktmCliBuscar", modal: "modalTurnoKM", abre: () => window.ktAbrir(), t: "Cliente", x: "Buscá al cliente y elegilo. Después elegís su vehículo." },
+        { sel: "#ktmFecha", modal: "modalTurnoKM", abre: () => window.ktAbrir(), t: "Fecha y horario", x: "Elegí el día y el horario. Si se superpone con otro turno, te avisa." },
+        { sel: "#modalTurnoKM .btn-red", modal: "modalTurnoKM", abre: () => window.ktAbrir(), t: "Guardar", x: "Guardá el turno: queda en la agenda." }
+    ] },
+    { m: "facturacion", q: "¿Cómo registro una factura emitida?", tab: "facturacion", pasos: [
+        { sel: "#kfItems", t: "Elegí la orden", x: "Tocá la orden que querés facturar." },
+        { sel: ".kf-arca", t: "Facturar en ARCA", x: "Abre el portal de ARCA y te deja los datos para copiar." },
+        { sel: ".kf-reg", t: "Registrar factura emitida", x: "Cuando la tengas emitida, cargá el número, el CAE y el PDF." }
+    ] }
+];
+
+let khProg = { bienvenida: null, modulos: {} }, khListo = false, khUnsub = null, khT = null, khToastTimer = null, khIntervalo = null;
+const khKey = () => String((usuarioActual && usuarioActual.email) || "").toLowerCase();
+const khSleep = (ms) => new Promise(r => setTimeout(r, ms));
+const khG = (id) => document.getElementById(id);
+
+// ---------- progreso por usuario ----------
+function khLocalLeer() { try { return JSON.parse(localStorage.getItem("km26_kh_" + khKey()) || "null"); } catch (e) { return null; } }
+function khLocalGuardar() { try { localStorage.setItem("km26_kh_" + khKey(), JSON.stringify(khProg)); } catch (e) { } }
+window.khIniciarSesion = function () {
+    if (khUnsub) { try { khUnsub(); } catch (e) { } khUnsub = null; }
+    khListo = false; khCerrarTodo();
+    const k = khKey(); if (!k) return;
+    const loc = khLocalLeer(); if (loc) khProg = { bienvenida: loc.bienvenida || null, modulos: loc.modulos || {} }; else khProg = { bienvenida: null, modulos: {} };
+    try {
+        khUnsub = onSnapshot(doc(db, "progresoTutoriales", k), (snap) => {
+            if (snap.exists()) { const d = snap.data(); khProg = { bienvenida: d.bienvenida || null, modulos: d.modulos || {} }; khLocalGuardar(); }
+            khListo = true; khInyectar(); khEvaluar();
+        }, () => { khListo = true; khInyectar(); khEvaluar(); });
+    } catch (e) { khListo = true; }
+};
+async function khGuardar(parche) {
+    if (parche.bienvenida !== undefined) khProg.bienvenida = parche.bienvenida;
+    if (parche.modulos) khProg.modulos = Object.assign({}, khProg.modulos, parche.modulos);
+    khLocalGuardar();
+    try { await setDoc(doc(db, "progresoTutoriales", khKey()), Object.assign({}, parche, { usuario: khKey(), actualizado: serverTimestamp() }), { merge: true }); } catch (e) { console.warn("Tutoriales (progreso):", e.message); }
+}
+function khModVisible(k) {
+    if (k === "dashboard") return true;
+    const b = document.querySelector('.sidebar-nav-btn[data-nav="' + k + '"]');
+    if (b) return b.style.display !== "none";
+    return rolActual === "admin";
+}
+function khNombre() { return window.__nombrePanel || ""; }
+
+// ---------- DOM base ----------
+function khCrear() {
+    if (khG("khAro")) return;
+    const d = document.createElement("div");
+    d.innerHTML = '<div id="khAro" style="display:none"></div><div id="khTip" role="dialog" aria-live="polite" style="display:none"></div><div id="khModal" style="display:none"></div><div id="khToast" style="display:none"></div>';
+    while (d.firstChild) document.body.appendChild(d.firstChild);
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { if (khT) { e.preventDefault(); window.khCancelar(); } else if (khG("khModal").style.display !== "none") window.khCerrarModal(); }
+        else if (khT && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "")) { if (e.key === "ArrowRight") window.khSig(); if (e.key === "ArrowLeft") window.khAnt(); }
+    });
+    window.addEventListener("resize", khPosicionar); window.addEventListener("scroll", khPosicionar, true);
+}
+function khCerrarTodo() { if (!khG("khAro")) return; khT = null; khG("khAro").style.display = "none"; khG("khTip").style.display = "none"; khG("khModal").style.display = "none"; khG("khToast").style.display = "none"; clearInterval(khIntervalo); }
+
+// ---------- bienvenida ----------
+function khEvaluar() {
+    if (!khListo || !rolActual) { if (khListo && !rolActual) setTimeout(khEvaluar, 700); return; }
+    if (!khProg.bienvenida && !khT) setTimeout(() => { if (!khProg.bienvenida && !khT && khG("app").style.display !== "none") khBienvenida(); }, 900);
+}
+function khBienvenida() {
+    khCrear(); const n = khNombre();
+    khG("khModal").innerHTML = '<div class="kh-vel" onclick="khBienvenidaNo()"></div><div class="kh-card kh-bien" role="dialog" aria-modal="true"><img src="images/icon-512.png" alt="KM26 Performance" class="kh-logo"><h2>¡BIENVENIDO A KM26 PERFORMANCE' + (n ? ", " + escapar(n.toUpperCase()) : "") + '!</h2><p class="kh-sub">Te vamos a enseñar a utilizar tu nuevo sistema de gestión.</p><div class="kh-apr">Aprenderás a:</div><ul class="kh-lista">' + KH_BIENVENIDA.map(x => '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>' + x + '</li>').join("") + '</ul><div class="kh-bot"><button class="kh-b rojo" onclick="khBienvenidaSi()">COMENZAR TUTORIAL</button><button class="kh-b" onclick="khBienvenidaNo()">AHORA NO</button></div><div class="kh-pie">Podés volver a verlo cuando quieras desde Ayuda y tutoriales.</div></div>';
+    khG("khModal").style.display = "block";
+}
+window.khBienvenidaSi = function () { khG("khModal").style.display = "none"; khGuardar({ bienvenida: "visto" }); window.khIniciar("dashboard"); };
+window.khBienvenidaNo = function () { khG("khModal").style.display = "none"; khGuardar({ bienvenida: "omitida", modulos: { dashboard: "omitido" } }); };
+window.khCerrarModal = function () { khG("khModal").style.display = "none"; };
+
+// ---------- motor ----------
+function khEl(sel) {
+    for (const el of document.querySelectorAll(sel)) { const r = el.getBoundingClientRect(); if (r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== "hidden") return el; }
+    return null;
+}
+function khModalVacio(id) {
+    const m = khG(id); if (!m) return true;
+    return ![...m.querySelectorAll('input:not([type=date]):not([type=time]):not([type=hidden]):not([type=checkbox]), textarea')].some(i => String(i.value || "").trim() !== "");
+}
+function khCerrarModalesPropios() {
+    if (!khT) return;
+    khT.abiertos.forEach(id => { const m = khG(id); if (m && m.classList.contains("abierto") && khModalVacio(id)) m.classList.remove("abierto"); });
+    khT.abiertos.clear();
+}
+window.khIniciar = async function (k, consulta) {
+    khCrear(); khG("khModal").style.display = "none"; khG("khToast").style.display = "none";
+    const def = consulta || KH_TUTS[k]; if (!def) return;
+    if (khT) { khCerrarModalesPropios(); }
+    khT = { k, consulta: !!consulta, def: consulta || null, tab: def.tab, pasos: def.pasos.slice(), cur: null, abiertos: new Set(), terminado: false };
+    const act = document.querySelector(".seccion.activa");
+    if (!act || act.id !== "tab-" + def.tab) window.cambiarTab(def.tab);
+    await khSleep(250);
+    clearInterval(khIntervalo); khIntervalo = setInterval(khPosicionar, 400);
+    await khIr(0, 1);
+};
+async function khPrepara(p) {
+    let el = khEl(p.sel);
+    if (p.modal) {
+        const m = khG(p.modal);
+        if (m && !m.classList.contains("abierto")) {
+            if (document.querySelector(".overlay.abierto")) return false; // hay otro formulario abierto: no se toca
+            try { p.abre && p.abre(); khT.abiertos.add(p.modal); } catch (e) { return false; }
+            await khSleep(260); el = khEl(p.sel);
+        }
+    } else { khCerrarModalesPropios(); await khSleep(60); el = khEl(p.sel); }
+    if (!el && !p.suave) return false;
+    if (el) { const r = el.getBoundingClientRect(); if (!p.modal && (r.top < 70 || r.bottom > innerHeight - 60)) { el.scrollIntoView({ block: "center", behavior: "smooth" }); await khSleep(380); } }
+    return true;
+}
+async function khIr(i, dir) {
+    if (!khT) return; const T = khT;
+    while (i >= 0 && i < T.pasos.length) {
+        const p = T.pasos[i];
+        if (await khPrepara(p)) { if (khT !== T) return; T.cur = p; return khPintar(); }
+        if (khT !== T) return;
+        T.pasos.splice(i, 1); if (dir < 0) i--;
+    }
+    if (dir > 0) { if (!T.cur) return khAbortar("No hay nada para mostrar en esta pantalla ahora."); return khFin(); }
+    if (T.cur) khPintar();
+}
+function khPintar() {
+    const T = khT; if (!T || !T.cur) return; const p = T.cur, i = T.pasos.indexOf(p), n = T.pasos.length, ult = i === n - 1;
+    khG("khTip").innerHTML = '<div class="kh-ph"><span>PASO ' + (i + 1) + ' DE ' + n + '</span><button class="kh-x" onclick="khCancelar()" aria-label="Cerrar tutorial" title="Cerrar tutorial">✕</button></div><div class="kh-barra"><i style="width:' + Math.round((i + 1) / n * 100) + '%"></i></div><h4>' + escapar(p.t) + '</h4><p>' + escapar(p.x) + '</p><div class="kh-nav"><button class="kh-b" onclick="khAnt()"' + (i === 0 ? " disabled" : "") + '>ANTERIOR</button><button class="kh-b rojo" onclick="khSig()">' + (ult ? "FINALIZAR" : "SIGUIENTE") + '</button></div><button class="kh-cancel" onclick="khCancelar()">CANCELAR TUTORIAL</button>';
+    khG("khTip").style.display = "block"; khPosicionar();
+}
+function khPosicionar() {
+    const T = khT; if (!T || !T.cur) return; const tip = khG("khTip"), aro = khG("khAro");
+    const el = khEl(T.cur.sel);
+    const W = innerWidth, H = innerHeight, tw = tip.offsetWidth, th = tip.offsetHeight, M = 12;
+    if (!el) { aro.style.display = "none"; tip.style.left = Math.max(M, (W - tw) / 2) + "px"; tip.style.top = Math.max(M, H - th - 90) + "px"; return; }
+    const r = el.getBoundingClientRect(), P = 6;
+    aro.style.display = "block"; aro.style.left = (r.left - P) + "px"; aro.style.top = (r.top - P) + "px"; aro.style.width = (r.width + P * 2) + "px"; aro.style.height = (r.height + P * 2) + "px";
+    let x, y;
+    if (W < 640) { y = (r.top + r.height / 2 > H / 2) ? M + 56 : H - th - M - 60; x = (W - tw) / 2; }
+    else if (r.bottom + th + 18 < H) { y = r.bottom + 16; x = r.left; }
+    else if (r.top - th - 18 > 0) { y = r.top - th - 16; x = r.left; }
+    else if (r.right + tw + 18 < W) { x = r.right + 16; y = r.top; }
+    else if (r.left - tw - 18 > 0) { x = r.left - tw - 16; y = r.top; }
+    else { x = W - tw - M; y = H - th - M - 60; }
+    tip.style.left = Math.min(Math.max(M, x), W - tw - M) + "px"; tip.style.top = Math.min(Math.max(M, y), H - th - M) + "px";
+}
+window.khSig = function () { if (!khT) return; const i = khT.pasos.indexOf(khT.cur); if (i === khT.pasos.length - 1) return khFin(); khIr(i + 1, 1); };
+window.khAnt = function () { if (!khT) return; const i = khT.pasos.indexOf(khT.cur); if (i > 0) khIr(i - 1, -1); };
+function khLimpiar() { khG("khAro").style.display = "none"; khG("khTip").style.display = "none"; clearInterval(khIntervalo); }
+function khFin() {
+    const T = khT; if (!T) return; khCerrarModalesPropios(); khLimpiar(); khT = null;
+    if (!T.consulta) khGuardar({ modulos: { [T.k]: "completado" } });
+    khToast('<span class="kh-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><b>¡Tutorial completado!</b><small>Podés repetirlo cuando quieras desde Ayuda y tutoriales.</small></div>', 5000);
+}
+window.khCancelar = function () {
+    const T = khT; if (!T) return; khLimpiar(); khT = null; // no se cierran formularios: el usuario conserva lo que cargó
+    if (!T.consulta && !khProg.modulos[T.k]) khGuardar({ modulos: { [T.k]: "cancelado" } });
+    khUlt = { k: T.k, def: T.def };
+    khToast('<div><b>Tutorial cancelado</b><small>Tenés el control de la pantalla. Retomalo cuando quieras.</small></div><button class="kh-b" onclick="khRetomar()">RETOMAR</button>', 7000);
+};
+let khUlt = null;
+window.khRetomar = function () { if (!khUlt) return; const u = khUlt; khUlt = null; khG("khToast").style.display = "none"; window.khIniciar(u.k, u.def); };
+function khAbortar(msg) { khLimpiar(); khT = null; khToast("<div><b>" + escapar(msg) + "</b></div>", 4000); }
+function khToast(html, ms) {
+    khCrear(); const t = khG("khToast"); t.innerHTML = html; t.style.display = "flex"; clearTimeout(khToastTimer); if (ms) khToastTimer = setTimeout(() => { t.style.display = "none"; }, ms);
+}
+
+// ---------- primera vez en un módulo ----------
+window.khAlEntrar = function (tab) {
+    if (khT && khT.tab !== tab) { khLimpiar(); khT = null; } // si se va a otra pantalla, el recorrido termina sin perder nada
+    if (!khT) { const t = khG("khToast"); if (t && t.dataset.oferta) { t.style.display = "none"; t.dataset.oferta = ""; } }
+    if (!khListo || !khProg.bienvenida || khT || !KH_TUTS[tab] || khProg.modulos[tab] || !khModVisible(tab)) return;
+    const m = KH_MODS.find(x => x.k === tab); if (!m) return;
+    setTimeout(() => {
+        const act = document.querySelector(".seccion.activa"); if (!act || act.id !== "tab-" + tab || khT || khProg.modulos[tab]) return;
+        khToast('<div><b>Primera vez en ' + escapar(m.n) + '</b><small>¿Querés un recorrido breve de esta pantalla?</small></div><div class="kh-of"><button class="kh-b rojo" onclick="khOfertaSi(\'' + tab + '\')">VER TUTORIAL</button><button class="kh-b" onclick="khOfertaNo(\'' + tab + '\')">AHORA NO</button></div>', 0);
+        khG("khToast").dataset.oferta = "1";
+    }, 700);
+};
+window.khOfertaSi = function (k) { khG("khToast").style.display = "none"; window.khIniciar(k); };
+window.khOfertaNo = function (k) { khG("khToast").style.display = "none"; khG("khToast").dataset.oferta = ""; khGuardar({ modulos: { [k]: "omitido" } }); };
+
+// ---------- centro de ayuda ----------
+const KH_GUIA = ["Clientes: tocá «Nuevo cliente» y cargá nombre y teléfono.", "Vehículos: «Ingresar vehículo» cuando llega un auto; elegís al cliente y cargás la patente.", "Órdenes: «Nueva orden», elegís el vehículo y cargás trabajos y repuestos en el detalle.", "Turnos: «Nuevo turno» para agendar; la agenda avisa si se superpone.", "Presupuestos: armalo, enviálo por WhatsApp y, si lo aprueban, convertilo en orden.", "Caja: «Cobrar Orden» registra pagos completos o parciales; al final del día, «Cerrar Caja».", "Facturación: emitís en ARCA y registrás acá el número, el CAE y el PDF.", "Informes: elegí el período y descargá los reportes en PDF o Excel."];
+window.khAyuda = function () {
+    khCrear(); if (khT) { khLimpiar(); khT = null; }
+    const est = (k) => khProg.modulos[k], mods = KH_MODS.filter(m => khModVisible(m.k));
+    const hechos = mods.filter(m => est(m.m || m.k) === "completado").length;
+    const pill = (e) => e === "completado" ? '<span class="kh-pill ok">Completado</span>' : e === "cancelado" || e === "omitido" ? '<span class="kh-pill am">' + (e === "cancelado" ? "Cancelado" : "Omitido") + '</span>' : '<span class="kh-pill">Pendiente</span>';
+    const cons = KH_CONSULTAS.filter(c => khModVisible(c.m));
+    khG("khModal").innerHTML = '<div class="kh-vel" onclick="khCerrarModal()"></div><div class="kh-card kh-ayuda" role="dialog" aria-modal="true"><div class="kh-ah"><img src="images/icon-512.png" alt="" class="kh-logo2"><div><h2>Ayuda y tutoriales</h2><small>Completaste ' + hechos + ' de ' + mods.length + ' tutoriales</small></div><button class="kh-x" onclick="khCerrarModal()" aria-label="Cerrar">✕</button></div><div class="kh-cuerpo"><h3>Tutoriales por módulo</h3>' + mods.map(m => '<div class="kh-fila"><div><b>' + m.n + '</b><small>' + m.d + '</small></div>' + pill(est(m.k)) + '<button class="kh-b ' + (est(m.k) === "completado" ? "" : "rojo") + '" onclick="khDesdeAyuda(\'' + m.k + '\')">' + (est(m.k) === "completado" ? "REPETIR" : "VER") + '</button></div>').join("") + '<h3>¿Cómo hago…?</h3>' + cons.map((c, i) => '<button class="kh-q-fila" onclick="khConsulta(' + KH_CONSULTAS.indexOf(c) + ')">' + escapar(c.q) + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>').join("") + '<h3>Guía rápida</h3><details class="kh-guia"><summary>Ver la guía rápida</summary><ol>' + KH_GUIA.map(g => '<li>' + escapar(g) + '</li>').join("") + '</ol></details><div class="kh-reset"><button class="kh-b" id="khResetBtn" onclick="khResetPedir()">REINICIAR TUTORIALES</button></div></div></div>';
+    khG("khModal").style.display = "block";
+};
+window.khDesdeAyuda = function (k) { khG("khModal").style.display = "none"; window.khIniciar(k); };
+window.khConsulta = function (i) { khG("khModal").style.display = "none"; const c = KH_CONSULTAS[i]; window.khIniciar("c" + i, c); };
+window.khResetPedir = function () { const b = khG("khResetBtn"); b.parentNode.innerHTML = '<span>¿Reiniciar tu progreso de tutoriales?</span> <button class="kh-b rojo" onclick="khResetSi()">SÍ, REINICIAR</button> <button class="kh-b" onclick="khAyuda()">NO</button>'; };
+window.khResetSi = async function () {
+    khProg = { bienvenida: "visto", modulos: {} }; khLocalGuardar();
+    try { await setDoc(doc(db, "progresoTutoriales", khKey()), { bienvenida: "visto", modulos: {}, usuario: khKey(), actualizado: serverTimestamp() }); } catch (e) { console.warn(e.message); }
+    khG("khModal").style.display = "none"; khToast("<div><b>Tutoriales reiniciados</b><small>Te los vamos a ofrecer de nuevo al entrar a cada módulo.</small></div>", 4500);
+};
+
+// ---------- botón ? en los módulos ----------
+function khInyectar() {
+    const mapa = { clientes: ".km-cl-titulo", vehiculos: ".km-cl-titulo", ordenes: ".km-cl-titulo", turnos: ".km-cl-titulo", presupuestos: ".km-cl-titulo", facturacion: ".km-cl-titulo", caja: ".km-cl-titulo", reportes: ".km-cl-titulo", configuracion: ".fila-titulo" };
+    Object.keys(mapa).forEach(k => {
+        const s = khG("tab-" + k); if (!s || s.querySelector(".kh-q")) return; const t = s.querySelector(mapa[k]); if (!t) return;
+        const b = document.createElement("button"); b.type = "button"; b.className = "kh-q"; b.title = "Tutorial de esta pantalla"; b.setAttribute("aria-label", "Ayuda: tutorial de esta pantalla"); b.textContent = "?";
+        b.onclick = (e) => { e.stopPropagation(); window.khIniciar(k); }; t.style.position = "relative"; t.appendChild(b);
+    });
+}
+
 function renderClientes(lista) {
     try { kmClRender(); } catch (e) { console.error("KM Clientes:", e); }
 
@@ -12764,6 +13121,7 @@ window.cambiarTab = function (tab) {
         setTimeout(calcularReportes, 30);
     }
     if (tab === "reportes") { try { kiRender(true); } catch (e) { console.error("KM Informes:", e); } }
+    try { khAlEntrar(tab); } catch (e) { console.error("Tutoriales:", e); }
 
     if (tab === "configuracion" && typeof renderFormConfiguracion === "function") {
         setTimeout(renderFormConfiguracion, 30);
@@ -12861,15 +13219,10 @@ function claveTourUsuario() {
 // Se llama una sola vez, justo después de loguearse, y solo arranca si este
 // usuario todavía no la vio en este dispositivo.
 function iniciarTourSiCorresponde() {
-    if (localStorage.getItem(claveTourUsuario())) return;
-    setTimeout(() => window.abrirTour(), 900); // le da tiempo a que el dashboard termine de pintarse
+    try { window.khIniciarSesion(); } catch (e) { console.warn("Tutoriales:", e); }
 }
 
-window.abrirTour = function () {
-    pasoTourActual = 0;
-    document.getElementById("tourFondo").classList.add("activo");
-    mostrarPasoTour();
-};
+window.abrirTour = function () { window.khAyuda(); };
 
 function elementoVisibleDelPaso(paso) {
     // Algunos pasos tienen selectores alternativos separados por coma (por
