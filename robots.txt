@@ -1,4 +1,11 @@
 User-agent: *
 Allow: /
+Disallow: /panel
+Disallow: /Code.gs
+Disallow: /api/
+Disallow: /historial-publico.html
+Disallow: /presupuesto-publico.html
+Disallow: /index-3.html
+Disallow: /index-web-km26.html
 
 Sitemap: https://km26.com.ar/sitemap.xml
