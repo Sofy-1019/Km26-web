@@ -4828,6 +4828,48 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
 @media (max-width:640px){ .kf-campo{ grid-template-columns:1fr; } .kfh-f{ grid-template-columns:1fr; } .kf-copia{ grid-template-columns:1fr auto; } .kf-copia b{ grid-column:1; text-align:left; } .kf-otn{ margin-left:0; } .kf-cmp{ grid-template-columns:1fr; } }
 
 .kf-cmp b{ word-break:normal !important; overflow-wrap:anywhere; } .kf-cmp .kp-badge{ display:inline-block; width:auto; }
+
+/* ====== Caja y Finanzas ====== */
+.kc-tabs{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+.kc-tabs button{ display:flex; align-items:center; justify-content:center; gap:8px; padding:12px 6px; border-radius:12px; border:1px solid #3a3b41; background:linear-gradient(180deg,#2a2b30,#141517); color:#fff; font-size:18px; font-weight:600; cursor:pointer; font-family:inherit; min-width:0; } .kc-tabs button svg{ width:22px; height:22px; flex-shrink:0; }
+.kc-tabs button.act{ background:linear-gradient(180deg,#e0141f,#8d0a12); border-color:#ff5a5a; box-shadow:0 0 14px rgba(215,25,32,.45); }
+.kc-kpis{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:12px; }
+.kc-kpi{ display:flex; align-items:center; gap:14px; padding:12px 16px; border-radius:14px; border:1px solid #2c2d33; min-width:0; }
+.kc-kpi small{ display:block; color:#f1f1f4; font-size:17px; font-weight:600; } .kc-kpi b{ color:#fff; font-size:30px; line-height:1.1; white-space:nowrap; } .kc-kpi-i{ width:44px; height:44px; display:flex; align-items:center; justify-content:center; font-size:34px; color:#fff; flex-shrink:0; } .kc-kpi-i svg{ width:40px; height:40px; }
+.kc-kpi.ver{ background:linear-gradient(180deg,#14803a,#0a3d1d); border-color:#22c55e; } .kc-kpi.roj{ background:linear-gradient(180deg,#9b1218,#4a0709); border-color:#ef4444; } .kc-kpi.gra{ background:linear-gradient(180deg,#26272b,#121315); }
+.kc-grid{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:12px; align-items:start; margin-bottom:12px; } .kc-der{ display:flex; flex-direction:column; gap:12px; min-width:0; }
+.kc-dia{ display:flex; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap; color:#fff; } .kc-dia b{ font-size:18px; } .kc-dia button{ background:#1c1d21; border:1px solid #3a3b41; color:#fff; width:36px; height:34px; border-radius:8px; cursor:pointer; font-size:20px; } .kc-dia input{ width:auto !important; padding:5px 8px !important; font-size:15px !important; } .kc-dia a{ color:#ff8a8a; cursor:pointer; font-size:15px; }
+.kc-fsel{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; } .kc-fsel select,.kc-fsel input{ width:auto !important; flex:1; min-width:150px; padding:7px 9px !important; font-size:15px !important; }
+.kc-th,.kc-fila{ display:grid; grid-template-columns:62px minmax(0,1.6fr) 74px 104px 116px 30px; gap:8px; align-items:center; }
+.kc-th{ color:#cfcfd4; font-size:14px; padding:4px 6px 6px; border-bottom:1px solid #2c2d33; } .kc-fila{ padding:7px 6px; border-bottom:1px solid #1e1f24; color:#fff; font-size:15.5px; }
+.kc-h{ font-weight:700; font-size:17px; } .kc-h small{ display:block; color:#bbb; font-size:12px; font-weight:400; } .kc-c b{ display:block; font-size:16px; } .kc-c small{ color:#c4c4ca; font-size:13.5px; }
+.kc-t{ text-align:center; border-radius:7px; padding:2px 6px; font-size:13.5px; font-weight:700; color:#fff; } .kc-t.ing{ background:#15a34a; } .kc-t.egr{ background:#d11a22; } .kc-t.tra{ background:#52525b; }
+.kc-i{ text-align:right; font-size:17px; white-space:nowrap; } .kc-i.ing{ color:#fff; } .kc-i.egr{ color:#ff6b6b; } .kc-ed{ background:none; border:none; color:#ccc; cursor:pointer; } .kc-ed svg{ width:18px; height:18px; }
+.kc-pend{ display:flex; align-items:center; gap:10px; padding:9px 6px; border-bottom:1px solid #1e1f24; color:#fff; font-size:16px; cursor:pointer; } .kc-pend span{ flex:1; min-width:0; } .kc-pend i svg{ width:20px; height:20px; }
+.kc-link{ color:#ff8a8a; cursor:pointer; font-size:15px; font-weight:600; }
+.kc-medios{ display:grid; grid-template-columns:minmax(0,1fr) 150px; gap:10px; align-items:center; }
+.kc-med{ display:grid; grid-template-columns:auto 1fr auto 58px; gap:8px; align-items:center; padding:6px 6px; color:#fff; font-size:15.5px; border-bottom:1px solid #1e1f24; } .kc-med:not(:has(i)){ grid-template-columns:1fr auto 52px; } .kc-med i{ width:14px; height:14px; border-radius:4px; } .kc-med small{ color:#cfcfd4; text-align:right; } .kc-med.tot{ background:linear-gradient(180deg,#14803a,#0a3d1d); border-radius:8px; border:none; grid-template-columns:1fr auto 52px; }
+.kc-donut{ width:140px; height:140px; border-radius:50%; display:flex; align-items:center; justify-content:center; } .kc-donut>div{ width:88px; height:88px; border-radius:50%; background:#111214; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; text-align:center; } .kc-donut b{ font-size:14px; } .kc-donut small{ color:#bbb; }
+.kc-acc{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-bottom:12px; }
+.kc-acc button{ display:flex; align-items:center; justify-content:center; gap:10px; padding:14px 8px; border-radius:12px; border:1px solid #3a3b41; background:linear-gradient(180deg,#2a2b30,#141517); color:#fff; font-size:18px; font-weight:700; cursor:pointer; font-family:inherit; } .kc-acc button svg{ width:22px; height:22px; }
+.kc-acc .ver{ background:linear-gradient(180deg,#22c55e,#0f7a35); border-color:#4ade80; } .kc-acc .roj{ background:linear-gradient(180deg,#e0141f,#8d0a12); border-color:#ff5a5a; } .kc-acc .rojo2{ border-color:#ff5a5a; }
+.kc-agenda{ display:flex; align-items:center; gap:14px; padding:12px 16px; border:1px solid #2c2d33; border-radius:14px; background:linear-gradient(180deg,#17181b,#0d0e10); color:#fff; flex-wrap:wrap; } .kc-agenda b{ display:block; font-size:19px; } .kc-agenda small{ color:#cfcfd4; } .kc-agenda>div{ flex:1; min-width:180px; } .kc-ico2 svg{ width:34px; height:34px; }
+.kc-ok{ background:#15a34a; color:#fff; border-radius:20px; padding:7px 18px; font-weight:700; font-size:16px; } .kc-ok.mal{ background:#b45309; }
+.kc-rangos{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; align-items:center; } .kc-rangos button{ background:#1c1d21; border:1px solid #3a3b41; color:#fff; border-radius:8px; padding:7px 12px; cursor:pointer; font-size:15px; font-family:inherit; } .kc-rangos input{ width:auto !important; padding:6px 8px !important; font-size:15px !important; } .kc-rangos span{ color:#bbb; }
+.kc-resumen-mov{ display:flex; gap:18px; flex-wrap:wrap; color:#e2e2e6; font-size:16px; margin:4px 2px 8px; } .kc-resumen-mov b{ color:#fff; } .kc-resumen-mov b.ing{ color:#4ade80; } .kc-resumen-mov b.egr{ color:#ff6b6b; }
+.kc-th.pend,.kc-fila.pend{ grid-template-columns:96px minmax(0,1.6fr) 100px 100px 104px 100px; }
+.kc-cobrar{ background:linear-gradient(180deg,#22c55e,#0f7a35); border:1px solid #4ade80; color:#fff; border-radius:9px; padding:8px 10px; font-weight:700; cursor:pointer; font-size:15px; font-family:inherit; }
+.kc-totpend{ margin-left:auto; font-size:17px; font-weight:500; color:#e2e2e6; } .kc-totpend b{ color:#ff8a8a; }
+.kc-cols2{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; align-items:start; } .kc-cols2 h4{ color:#fff; font-size:18px; margin:6px 0; }
+.kc-rent{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:12px; }
+.kc-campo{ display:grid; grid-template-columns:170px 1fr; gap:8px; align-items:center; padding:5px 6px; color:#fff; font-size:16px; } .kc-campo label{ margin:0; color:#e2e2e6; } .kc-campo input{ width:100% !important; }
+.kcc-l{ display:grid; grid-template-columns:150px 1fr 34px; gap:8px; margin-top:8px; } .kcc-l button{ background:none; border:none; color:#ff8a8a; font-size:18px; cursor:pointer; }
+#kccSuma{ margin-top:10px; font-size:15.5px; color:#e2e2e6; } #kccSuma b{ color:#fff; }
+.kv-addveh-row{ margin-top:6px; } .kv-addveh{ padding:7px 14px !important; font-size:15px !important; }
+@media (max-width:1250px){ .kc-grid{ grid-template-columns:minmax(0,1fr); } .kc-kpis{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:900px){ .kc-cols2{ grid-template-columns:minmax(0,1fr); } .kc-rent{ grid-template-columns:repeat(2,minmax(0,1fr)); } .kc-tabs button span{ display:none; } .kc-tabs button svg{ width:26px; height:26px; } }
+@media (max-width:700px){ .kc-th{ display:none; } .kc-fila{ grid-template-columns:54px minmax(0,1fr) 98px; } .kc-fila .kc-t,.kc-fila .kc-m,.kc-fila .kc-ed{ display:none; } .kc-th.pend{ display:none; } .kc-fila.pend{ grid-template-columns:1fr 1fr; } .kc-fila.pend>*:nth-child(2){ grid-column:1/-1; } .kc-campo{ grid-template-columns:1fr; } .kc-kpi b{ font-size:23px; } .kc-kpi{ padding:10px; gap:8px; } .kc-kpi small{ font-size:14px; } .kc-kpi-i{ display:none; } .kc-medios{ grid-template-columns:1fr; } .kc-donut{ margin:0 auto; } }
+
 </style>
 </head>
 
@@ -5661,6 +5703,12 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
     </section>
 
     <section class="seccion" id="tab-caja">
+        <div class="km-cl-titulo">Caja y Finanzas<small>Control de ingresos, egresos, cobros y rentabilidad</small></div>
+        <div class="kc-tabs" id="kcTabs"><button data-t="resumen" onclick="kcTabSet('resumen')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Resumen del Día</span></button><button data-t="mov" onclick="kcTabSet('mov')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Movimientos</span></button><button data-t="cierre" onclick="kcTabSet('cierre')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><span>Cierre de Caja</span></button><button data-t="pend" onclick="kcTabSet('pend')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Pendientes de Cobro</span></button><button data-t="rent" onclick="kcTabSet('rent')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Rentabilidad</span></button></div>
+        <div class="kc-kpis" id="kcKpis"></div>
+        <div id="kcCont"></div>
+
+        <div id="kcViejo" style="display:none;">
 
         <div class="fila-titulo"><h2>Caja / Movimientos</h2></div>
 
@@ -5793,6 +5841,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
 
         </div>
 
+    </div>
     </section>
 
     <section class="seccion" id="tab-stock">
@@ -7424,7 +7473,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
         <div id="knResumen"></div>
         <div class="kv-campo"><label>Kilometraje de ingreso</label><input type="number" id="knKm" placeholder="Ej: 127450"></div>
         <div class="kv-campo"><label>¿Qué problema cuenta el cliente? (opcional)</label><textarea id="knProblema" rows="2" placeholder="Ruido al frenar, service, etc."></textarea></div>
-        <p style="font-size:13px;margin-top:10px;">¿Cliente o vehículo nuevo? <a href="#" style="color:#ff8a8a;font-weight:700;" onclick="event.preventDefault(); document.getElementById('modalNuevaOT').classList.remove('abierto'); abrirModalIngresarVehiculo();">Cargalo acá</a> y después creá la orden.</p>
+        <button type="button" class="km-btn-sec" style="margin-top:10px;" onclick="knAgregarVeh()">+ Agregar vehículo (del mismo cliente o uno nuevo)</button>
         <div class="modal-botones">
             <button class="btn-cancelar" onclick="knCrear(true)">Guardar borrador</button>
             <button class="btn-red" onclick="knCrear(false)">Crear orden</button>
@@ -7443,7 +7492,11 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
         <div id="ktmCliSel"></div>
         <label>Vehículo</label>
         <select id="ktmVeh" onchange="ktmVehCambio(this.value)"></select>
-        <input type="text" id="ktmPatente" placeholder="Patente (ej: AB123CD)" style="display:none;margin-top:6px;">
+        <div class="kv-addveh-row"><button type="button" class="km-btn-sec kv-addveh" onclick="ktmVehNuevo()">+ Agregar vehículo</button></div>
+        <div id="ktmNuevoBox" style="display:none;margin-top:6px;">
+            <input type="text" id="ktmPatente" placeholder="Patente (ej: AB123CD)" style="margin-bottom:6px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr 90px;gap:6px;"><input type="text" id="ktmMarca" placeholder="Marca"><input type="text" id="ktmModelo" placeholder="Modelo"><input type="number" id="ktmAnio" placeholder="Año"></div>
+        </div>
         <label>Servicio solicitado</label>
         <select id="ktmServicio" onchange="ktmServCambio(this.value)"></select>
         <input type="text" id="ktmServicioOtro" placeholder="Escribí el servicio" style="display:none;margin-top:6px;">
@@ -7499,7 +7552,11 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
         <div id="kpmCli"></div>
         <label>Vehículo</label>
         <select id="kpmVeh" onchange="kpmVehCambio(this.value)"></select>
-        <input type="text" id="kpmPatente" placeholder="Patente (ej: AB123CD)" style="display:none;margin-top:6px;">
+        <div class="kv-addveh-row"><button type="button" class="km-btn-sec kv-addveh" onclick="kpmVehNuevo()">+ Agregar vehículo</button></div>
+        <div id="kpmNuevoBox" style="display:none;margin-top:6px;">
+            <input type="text" id="kpmPatente" placeholder="Patente (ej: AB123CD)" style="margin-bottom:6px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr 90px;gap:6px;"><input type="text" id="kpmMarca" placeholder="Marca"><input type="text" id="kpmModelo" placeholder="Modelo"><input type="number" id="kpmAnio" placeholder="Año"></div>
+        </div>
         <label>Válido hasta</label>
         <input type="date" id="kpmVenc">
         <p style="font-size:13px;margin-top:10px;">Después cargás los servicios, la mano de obra y los repuestos directo en el presupuesto.</p>
@@ -7560,6 +7617,27 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
             <select id="kfhEst" onchange="kfHistSet()"><option value="">Todos</option><option value="Facturada">Facturadas</option><option value="Revision">En revisión</option><option value="Anulada">Anuladas</option></select>
         </div>
         <div id="kfhLista" style="margin-top:10px;max-height:60vh;overflow:auto;"></div>
+    </div>
+</div>
+
+<div class="overlay" id="modalCobroKM">
+    <div class="modal" style="max-width:540px;">
+        <button class="modal-cerrar-x" onclick="document.getElementById('modalCobroKM').classList.remove('abierto')" title="Cerrar" aria-label="Cerrar">✕</button>
+        <h3>Cobrar orden</h3>
+        <input type="text" id="kccBuscar" placeholder="Buscar orden por N°, cliente o patente" oninput="kccLista(this.value)" autocomplete="off">
+        <div id="kccLista" style="margin-top:8px;max-height:240px;overflow:auto;"></div>
+        <div id="kccResumen"></div>
+        <div id="kccForm" style="display:none;">
+            <label>Medio de pago (podés combinar varios)</label>
+            <div id="kccLineas"></div>
+            <button class="km-btn-sec" style="margin-top:8px;padding:7px 14px;font-size:15px;" onclick="kccLinea(0)">+ Agregar otro medio</button>
+            <div id="kccSuma"></div>
+            <div class="modal-botones">
+                <button class="btn-cancelar" onclick="document.getElementById('modalCobroKM').classList.remove('abierto')">Cancelar</button>
+                <button class="btn-red" id="kccGuardar" onclick="kccConfirmar()">Registrar cobro</button>
+            </div>
+        </div>
+        <p id="kccMsg" style="font-size:14px;"></p>
     </div>
 </div>
 
@@ -8781,6 +8859,7 @@ onAuthStateChanged(auth, (user) => {
         escucharTurnos();
         escucharPresupuestos();
         escucharFacturas();
+        escucharCierresCaja();
         escucharOrdenesTrabajo();
         escucharInspecciones();
         escucharUsuarios();
@@ -8953,6 +9032,7 @@ function kmClRenderAhora() {
     try { ktRenderSiActiva(); } catch (e) { console.error("KM Turnos:", e); }
     try { kpRenderSiActiva(); } catch (e) { console.error("KM Presupuestos:", e); }
     try { kfRenderSiActiva(); } catch (e) { console.error("KM Facturación:", e); }
+    try { kcRenderSiActiva(); } catch (e) { console.error("KM Caja:", e); }
     const elItems = document.getElementById("kmClItems");
     if (!elItems) return;
 
@@ -10133,7 +10213,7 @@ window.ktAbrir = function (id, pre) {
     document.getElementById("ktmFecha").value = f ? ktIso(f) : ktIso(ktFecha);
     document.getElementById("ktmHora").value = f ? ktHora(f) : "09:00";
     document.getElementById("ktmObs").value = t ? (t.observaciones || "") : "";
-    document.getElementById("ktmPatente").value = "";
+    ["Patente","Marca","Modelo","Anio"].forEach(k => { const e = document.getElementById("ktm" + k); if (e) e.value = ""; });
     const cat = serviciosCache.slice().sort((a, b) => String(a.nombre).localeCompare(String(b.nombre), "es"));
     const sel = document.getElementById("ktmServicio");
     sel.innerHTML = `<option value="">Elegir del catálogo...</option>` + cat.map(s => `<option value="${s.id}">${escapar(s.nombre)}</option>`).join("") + `<option value="__otro">Otro (escribir)</option>`;
@@ -10170,9 +10250,9 @@ function ktmVehiculos(sel) {
     const el = document.getElementById("ktmVeh");
     el.innerHTML = `<option value="">${l.length ? "Sin especificar" : "El cliente no tiene vehículos"}</option>` + l.map(v => `<option value="${v.id}">${escapar(v.patente || "")} - ${escapar(((v.marca || "") + " " + (v.modelo || "")).trim())}</option>`).join("") + `<option value="__nueva">Cargar otra patente...</option>`;
     el.value = sel && l.some(v => v.id === sel) ? sel : (l.length === 1 ? l[0].id : "");
-    document.getElementById("ktmPatente").style.display = "none";
+    document.getElementById("ktmNuevoBox").style.display = "none";
 }
-window.ktmVehCambio = function (v) { document.getElementById("ktmPatente").style.display = v === "__nueva" ? "block" : "none"; };
+window.ktmVehCambio = function (v) { document.getElementById("ktmNuevoBox").style.display = v === "__nueva" ? "block" : "none"; };
 window.ktmServCambio = function (v) {
     document.getElementById("ktmServicioOtro").style.display = v === "__otro" ? "block" : "none";
     if (v && v !== "__otro") { const d = ktAgenda().duraciones[v]; if (d) document.getElementById("ktmDur").value = d; }
@@ -10207,7 +10287,7 @@ window.ktmGuardar = async function () {
             if (!pat) return err("Escribí la patente.");
             const ex = vehiculosCache.find(v => kvNormPat(v.patente) === kvNormPat(pat));
             if (ex && ex.clienteId !== ktCli) { const d = clientesCache.find(c => c.id === ex.clienteId); return err(`Esa patente ya está cargada${d ? " a nombre de " + kmNombreCl(d) : ""}.`); }
-            vehId = ex ? ex.id : (await addDoc(collection(db, "vehiculos"), { clienteId: ktCli, patente: pat, marca: "", modelo: "", creado: serverTimestamp() })).id;
+            vehId = ex ? ex.id : (await addDoc(collection(db, "vehiculos"), { clienteId: ktCli, patente: pat, marca: document.getElementById("ktmMarca").value.trim(), modelo: document.getElementById("ktmModelo").value.trim(), anio: document.getElementById("ktmAnio").value.trim(), creado: serverTimestamp() })).id;
         }
         const datos = { clienteId: ktCli, vehiculoId: vehId || null, fechaHora: inicio, servicio, servicioId: cat ? cat.id : null, duracion: dur, observaciones: document.getElementById("ktmObs").value.trim(), mecanico: mec };
         if (ktEdit) await updateDoc(doc(db, "turnos", ktEdit), datos);
@@ -10580,7 +10660,7 @@ window.kpAbrir = function (id, pre) {
     document.getElementById("kpmBuscar").value = ""; document.getElementById("kpmLista").innerHTML = "";
     const f = p ? kpVenc(p) : new Date(Date.now() + kpDiasDef() * 86400000);
     document.getElementById("kpmVenc").value = f ? kpIso(f) : "";
-    document.getElementById("kpmPatente").value = "";
+    ["Patente","Marca","Modelo","Anio"].forEach(k => { const e = document.getElementById("kpm" + k); if (e) e.value = ""; });
     kpmCliPintar(); kpmVehiculos(p ? p.vehiculoId : (pre.vehiculoId || ""));
     document.getElementById("kpmMsg").textContent = "";
     document.getElementById("modalPresupuestoKM").classList.add("abierto");
@@ -10600,9 +10680,9 @@ function kpmCliPintar() { const c = clientesCache.find(x => x.id === kpCli); doc
 function kpmVehiculos(sel) {
     const l = vehiculosCache.filter(v => v.clienteId === kpCli), el = document.getElementById("kpmVeh");
     el.innerHTML = `<option value="">${l.length ? "Sin especificar" : "El cliente no tiene vehículos"}</option>` + l.map(v => `<option value="${v.id}">${escapar(v.patente || "")} - ${escapar(((v.marca || "") + " " + (v.modelo || "")).trim())}</option>`).join("") + `<option value="__nueva">Cargar otra patente...</option>`;
-    el.value = sel && l.some(v => v.id === sel) ? sel : (l.length === 1 ? l[0].id : ""); document.getElementById("kpmPatente").style.display = "none";
+    el.value = sel && l.some(v => v.id === sel) ? sel : (l.length === 1 ? l[0].id : ""); document.getElementById("kpmNuevoBox").style.display = "none";
 }
-window.kpmVehCambio = function (v) { document.getElementById("kpmPatente").style.display = v === "__nueva" ? "block" : "none"; };
+window.kpmVehCambio = function (v) { document.getElementById("kpmNuevoBox").style.display = v === "__nueva" ? "block" : "none"; };
 window.kpmGuardar = async function () {
     const msg = document.getElementById("kpmMsg"), err = m => { msg.textContent = m; msg.style.color = "#ff8a8a"; };
     if (!kpCli) return err("Elegí el cliente.");
@@ -10613,7 +10693,7 @@ window.kpmGuardar = async function () {
             const pat = document.getElementById("kpmPatente").value.trim().toUpperCase(); if (!pat) return err("Escribí la patente.");
             const ex = vehiculosCache.find(v => kvNormPat(v.patente) === kvNormPat(pat));
             if (ex && ex.clienteId !== kpCli) { const d = clientesCache.find(c => c.id === ex.clienteId); return err("Esa patente ya está cargada" + (d ? " a nombre de " + kmNombreCl(d) : "") + "."); }
-            vid = ex ? ex.id : (await addDoc(collection(db, "vehiculos"), { clienteId: kpCli, patente: pat, marca: "", modelo: "", creado: serverTimestamp() })).id;
+            vid = ex ? ex.id : (await addDoc(collection(db, "vehiculos"), { clienteId: kpCli, patente: pat, marca: document.getElementById("kpmMarca").value.trim(), modelo: document.getElementById("kpmModelo").value.trim(), anio: document.getElementById("kpmAnio").value.trim(), creado: serverTimestamp() })).id;
         }
         const c = clientesCache.find(x => x.id === kpCli) || {}, v = vehiculosCache.find(x => x.id === vid) || (vid ? { patente: document.getElementById("kpmPatente").value.trim().toUpperCase() } : {});
         const snap = { clienteId: kpCli, vehiculoId: vid || null, clienteNombre: kmNombreCl(c), vehiculoInfo: v.patente ? (((v.marca || "") + " " + (v.modelo || "")).trim() + " - " + v.patente).replace(/^ - /, "") : "" };
@@ -10901,6 +10981,272 @@ function kfHistRender() {
     document.getElementById("kfhLista").innerHTML = l.map(f => { const e = kfEstFactura(f); return `<div class="kfh-f"><div><b>${escapar(f.tipoComprobante)} ${kfNum(f)}</b><small>${kfFmtIso(f.fechaEmision)} · OT-${String(f.ordenNumero || 0).padStart(5, "0")}</small></div><div>${escapar(f.clienteNombre || "—")}<small>${escapar(f.patente || "")}</small></div><div><b>${formatoPlata(f.importeTotal)}</b><span class="kp-badge ${e.cls === "rev" ? "pend" : e.cls}">${e.k}</span></div><div class="kfh-acc">${f.pdfUrl ? `<a class="kf-btn" href="${escapar(f.pdfUrl)}" target="_blank" rel="noopener" download>PDF</a>` : ""}<button class="kf-btn" onclick="kfHistIr('${f.ordenId}')">Ver orden</button></div></div>`; }).join("") || `<div class="km-vacio" style="padding:24px;text-align:center;">No hay comprobantes${q || kfHistEst ? " con ese filtro" : " registrados todavía"}.</div>`;
 }
 window.kfHistIr = function (ordenId) { document.getElementById("modalFacturasHist").classList.remove("abierto"); kfFiltro = "todas"; kfQ = ""; kfSel = ordenId; kfRender(true); };
+
+// ====== KM26 · Módulo Caja y Finanzas ======
+let cierresCache = [];
+function escucharCierresCaja() {
+    onSnapshot(collection(db, "cierresCaja"), (snap) => { cierresCache = snap.docs.map(d => ({ id: d.id, ...d.data() })); try { kcRenderSiActiva(); } catch (e) { } }, (e) => console.warn("cierresCaja:", e.message));
+}
+let kcTab = "resumen", kcDia = new Date(), kcTipo = "", kcMedio = "", kcDesde = "", kcHasta = "", kcQ = "", kcPag = 1, kcMes = new Date(), kcTimer = null, kcCobroOt = null, kcCierreFecha = "";
+kcDia.setHours(0, 0, 0, 0); kcMes = new Date(kcDia.getFullYear(), kcDia.getMonth(), 1);
+const KC_POR_PAG = 12;
+const KC_MEDIOS = [["Efectivo", "Efectivo", "#22c55e"], ["Transferencia", "Transferencias", "#3b82f6"], ["Tarjeta", "Tarjetas", "#facc15"], ["Otros", "Otros medios", "#9ca3af"]];
+const KC_DIAS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+const KC_MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+
+function kcIso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function kcSame(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+function kcF(m) { return toDateSegura(m.fecha); }
+function kcGrupo(medio) { const x = String(medio || "Efectivo").toLowerCase(); if (x.includes("efectivo")) return "Efectivo"; if (x.includes("transf") || x.includes("mercado") || x.includes("qr")) return "Transferencia"; if (x.includes("tarjeta") || x.includes("débito") || x.includes("debito") || x.includes("crédito") || x.includes("credito")) return "Tarjeta"; return "Otros"; }
+function kcN(x) { return Number(x) || 0; }
+function kcDelDia(d) { return cajaCache.filter(m => { const f = kcF(m); return f && kcSame(f, d); }); }
+function kcAplicaFiltros(l) { return l.filter(m => (!kcTipo || m.tipo === kcTipo) && (!kcMedio || kcGrupo(m.medioPago) === kcMedio)); }
+function kcSaldo() { let s = 0; cajaCache.forEach(m => { if (m.tipo === "Ingreso") s += kcN(m.monto); else if (m.tipo === "Egreso") s -= kcN(m.monto); }); return s; }
+function kcEfectivoAntes(d) { let s = 0; cajaCache.forEach(m => { const f = kcF(m); if (!f || f >= d) return; if (kcGrupo(m.medioPago) !== "Efectivo") return; if (m.tipo === "Ingreso") s += kcN(m.monto); else if (m.tipo === "Egreso") s -= kcN(m.monto); }); return s; }
+function kcCliente(m) { const c = clientesCache.find(x => x.id === m.clienteId); return c ? kmNombreCl(c) : (m.contraparte || ""); }
+function kcOT(m) { const o = ordenesTrabajoCache.find(x => x.id === m.ordenId); return o ? kotNum(o) : ""; }
+function kcSuma(l, tipo) { return l.filter(m => m.tipo === tipo).reduce((s, m) => s + kcN(m.monto), 0); }
+function kcPendientes() {
+    return ordenesTrabajoCache.filter(o => { const e = kotEstado(o); return e !== "Borrador" && e !== "Cancelada"; }).map(o => ({ o, T: kotTotales(o) })).filter(x => x.T.total > 0 && x.T.saldo > 0.5).sort((a, b) => kotN(b.o.numero) - kotN(a.o.numero));
+}
+function kcDiaTxt(d) { return KC_DIAS[d.getDay()] + " " + d.getDate() + " de " + KC_MESES[d.getMonth()] + " de " + d.getFullYear(); }
+
+window.kcTabSet = function (t) { kcTab = t; kcPag = 1; kcRender(true); };
+window.kcDiaNav = function (n) { kcDia = new Date(kcDia.getFullYear(), kcDia.getMonth(), kcDia.getDate() + n); kcRender(true); };
+window.kcDiaSet = function (iso) { if (!iso) return; const q = iso.split("-"); kcDia = new Date(+q[0], +q[1] - 1, +q[2]); kcRender(true); };
+window.kcHoy = function () { kcDia = new Date(); kcDia.setHours(0, 0, 0, 0); kcRender(true); };
+window.kcFiltro = function () { kcTipo = (document.getElementById("kcFTipo") || {}).value || ""; kcMedio = (document.getElementById("kcFMedio") || {}).value || ""; kcPag = 1; kcRender(true); };
+window.kcPagina = function (d) { kcPag += d; kcRender(true); };
+window.kcBuscarMov = function (v) { kcQ = v || ""; kcPag = 1; kcRender(); };
+window.kcRango = function (k) {
+    const h = new Date(); h.setHours(0, 0, 0, 0); let d = h, a = h;
+    if (k === "ayer") { d = a = new Date(h.getFullYear(), h.getMonth(), h.getDate() - 1); } else if (k === "7") d = new Date(h.getFullYear(), h.getMonth(), h.getDate() - 6); else if (k === "mes") d = new Date(h.getFullYear(), h.getMonth(), 1); else if (k === "todo") { kcDesde = ""; kcHasta = ""; kcPag = 1; return kcRender(true); }
+    kcDesde = kcIso(d); kcHasta = kcIso(a); kcPag = 1; kcRender(true);
+};
+window.kcRangoSet = function () { kcDesde = document.getElementById("kcDesde").value; kcHasta = document.getElementById("kcHasta").value; kcPag = 1; kcRender(true); };
+window.kcMesNav = function (n) { kcMes = new Date(kcMes.getFullYear(), kcMes.getMonth() + n, 1); kcRender(true); };
+window.kcVerTodos = function () { kcDesde = kcHasta = kcIso(kcDia); kcTab = "mov"; kcPag = 1; kcRender(true); };
+
+function kcRender(ahora) { clearTimeout(kcTimer); if (ahora) return kcRenderAhora(); kcTimer = setTimeout(kcRenderAhora, 80); }
+function kcRenderSiActiva() { const t = document.getElementById("tab-caja"); if (t && t.classList.contains("activa")) { const a = document.activeElement; if (a && a.closest && a.closest("#kcCont") && /INPUT|TEXTAREA/.test(a.tagName) && a.type !== "date") return; kcRenderAhora(); } }
+
+function kcRenderAhora() {
+    const cont = document.getElementById("kcCont"); if (!cont) return;
+    document.querySelectorAll("#kcTabs button").forEach(b => b.classList.toggle("act", b.dataset.t === kcTab));
+    const dia = kcDelDia(kcDia), ing = kcSuma(dia, "Ingreso"), egr = kcSuma(dia, "Egreso");
+    document.getElementById("kcKpis").innerHTML = `
+        <div class="kc-kpi ver"><span class="kc-kpi-i">${KMI.cash}</span><div><small>Ingresos del Día</small><b>${formatoPlata(ing)}</b></div></div>
+        <div class="kc-kpi roj"><span class="kc-kpi-i">↓</span><div><small>Egresos del Día</small><b>${formatoPlata(egr)}</b></div></div>
+        <div class="kc-kpi ${ing - egr >= 0 ? "ver" : "roj"}"><span class="kc-kpi-i">${KMI.cash}</span><div><small>Resultado del Día</small><b>${ing - egr < 0 ? "-" : ""}${formatoPlata(Math.abs(ing - egr))}</b></div></div>
+        <div class="kc-kpi gra"><span class="kc-kpi-i">${KMI.cal}</span><div><small>Saldo en Caja</small><b>${formatoPlata(kcSaldo())}</b></div></div>`;
+    cont.innerHTML = kcTab === "mov" ? kcMovHtml() : kcTab === "cierre" ? kcCierreHtml() : kcTab === "pend" ? kcPendHtml() : kcTab === "rent" ? kcRentHtml() : kcResumenHtml(dia, ing);
+}
+
+function kcDiaBarra() {
+    const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    return `<div class="kc-dia"><button onclick="kcDiaNav(-1)">‹</button><b>${kcDiaTxt(kcDia)}</b><button onclick="kcDiaNav(1)">›</button><input type="date" value="${kcIso(kcDia)}" onchange="kcDiaSet(this.value)">${kcSame(kcDia, hoy) ? "" : `<a onclick="kcHoy()">Ir a hoy</a>`}</div>`;
+}
+function kcFiltrosSel() {
+    return `<select id="kcFTipo" onchange="kcFiltro()"><option value="">Todos los tipos</option><option value="Ingreso" ${kcTipo === "Ingreso" ? "selected" : ""}>Ingresos</option><option value="Egreso" ${kcTipo === "Egreso" ? "selected" : ""}>Egresos</option><option value="Transferencia" ${kcTipo === "Transferencia" ? "selected" : ""}>Transferencias</option></select>
+        <select id="kcFMedio" onchange="kcFiltro()"><option value="">Todos los medios</option>${KC_MEDIOS.map(m => `<option value="${m[0]}" ${kcMedio === m[0] ? "selected" : ""}>${m[1]}</option>`).join("")}</select>`;
+}
+function kcFilaMov(m, conFecha) {
+    const f = kcF(m), tipo = m.tipo, neg = tipo === "Egreso", cli = kcCliente(m), ot = kcOT(m), admin = rolActual === "admin";
+    return `<div class="kc-fila"><span class="kc-h">${f ? String(f.getHours()).padStart(2, "0") + ":" + String(f.getMinutes()).padStart(2, "0") : "--:--"}${conFecha && f ? `<small>${f.getDate()}/${f.getMonth() + 1}</small>` : ""}</span>
+        <div class="kc-c"><b>${escapar(m.descripcion || "Movimiento")}</b><small>${escapar(cli)}${ot ? " · " + ot : ""}</small></div>
+        <span class="kc-t ${neg ? "egr" : tipo === "Ingreso" ? "ing" : "tra"}">${tipo === "Transferencia" ? "Transf." : tipo}</span>
+        <span class="kc-m">${escapar(m.medioPago || "Efectivo")}</span>
+        <b class="kc-i ${neg ? "egr" : tipo === "Ingreso" ? "ing" : ""}">${neg ? "- " : ""}${formatoPlata(m.monto)}</b>
+        ${admin ? `<button class="kc-ed" onclick="abrirModalCaja('${m.id}')" title="Editar o eliminar">${KMI.edit}</button>` : "<span></span>"}</div>`;
+}
+function kcCabMov() { return `<div class="kc-th"><span>Hora</span><span>Concepto / Cliente / Orden</span><span>Tipo</span><span>Medio</span><span>Importe</span><span></span></div>`; }
+
+function kcResumenHtml(dia, ing) {
+    const lista = kcAplicaFiltros(dia).sort((a, b) => kcF(a) - kcF(b));
+    const pend = kcPendientes(), totPend = pend.reduce((s, x) => s + x.T.saldo, 0);
+    const porMedio = KC_MEDIOS.map(m => ({ k: m[0], l: m[1], c: m[2], v: dia.filter(x => x.tipo === "Ingreso" && kcGrupo(x.medioPago) === m[0]).reduce((s, x) => s + kcN(x.monto), 0) }));
+    let acc = 0; const grad = ing > 0 ? porMedio.filter(x => x.v > 0).map(x => { const a = acc; acc += x.v / ing * 100; return `${x.c} ${a}% ${acc}%`; }).join(",") : "#2c2d33 0 100%";
+    return `<div class="kc-grid">
+        <div class="kp-panel"><div class="kp-lh">${KMI.list}Movimientos del Día (${lista.length})</div>${kcDiaBarra()}
+            <div class="kc-fsel">${kcFiltrosSel()}</div>
+            <div class="kc-tabla">${kcCabMov()}${lista.slice(0, 8).map(m => kcFilaMov(m)).join("") || `<div class="km-vacio" style="padding:22px;text-align:center;">No hay movimientos${kcTipo || kcMedio ? " con ese filtro" : " este día"}.</div>`}</div>
+            <div style="text-align:center;margin-top:8px"><button class="kf-btn" onclick="kcVerTodos()">${KMI.list}Ver todos los movimientos</button></div></div>
+        <div class="kc-der">
+            <div class="kp-panel"><div class="kp-lh">Cobros Pendientes (${pend.length})</div>
+                ${pend.slice(0, 4).map(x => { const { v } = kfInfo(x.o); return `<div class="kc-pend" onclick="kcCobrar('${x.o.id}')"><span><b>${escapar(kotNum(x.o))}</b> – ${escapar(((v.marca || "") + " " + (v.modelo || "")).trim() || v.patente || "")}</span><b>${formatoPlata(x.T.saldo)}</b><i>${KMI.chev}</i></div>`; }).join("") || `<div class="km-vacio">No hay cobros pendientes.</div>`}
+                ${pend.length > 4 ? `<div style="text-align:center"><a class="kc-link" onclick="kcTabSet('pend')">Ver los ${pend.length} (${formatoPlata(totPend)})</a></div>` : ""}</div>
+            <div class="kp-panel"><div class="kp-lh">Ingresos por Medio de Pago</div>
+                <div class="kc-medios"><div>${porMedio.map(x => `<div class="kc-med"><i style="background:${x.c}"></i><span>${x.l}</span><b>${formatoPlata(x.v)}</b><small>${ing > 0 ? (x.v / ing * 100).toFixed(1).replace(".", ",") : "0,0"}%</small></div>`).join("")}<div class="kc-med tot"><span>Total Ingresos</span><b>${formatoPlata(ing)}</b><small>100%</small></div></div>
+                <div class="kc-donut" style="background:conic-gradient(${grad})"><div><b>${formatoPlata(ing)}</b><small>Ingresos</small></div></div></div></div></div></div>
+        <div class="kc-acc">
+            <button class="ver" onclick="abrirModalCajaConTipo('Ingreso')">${KMI.plus}Registrar Ingreso</button>
+            <button class="roj" onclick="abrirModalCajaConTipo('Egreso')">${KMI.plus}Registrar Egreso</button>
+            <button onclick="kcCobrar()">${KMI.cash}Cobrar Orden</button>
+            <button class="rojo2" onclick="kcTabSet('cierre')">${KMI.doc}Cerrar Caja</button>
+            <button onclick="abrirModalCajaConTipo('Transferencia')">⇄ Transferencia</button>
+            <button onclick="abrirModalArqueoCaja()">${KMI.cal}Ajuste de Caja</button></div>
+        ${kcAgendaHtml()}`;
+}
+function kcAgendaHtml() {
+    const hoy = new Date(); hoy.setHours(0, 0, 0, 0); const ag = ktAgenda();
+    const l = turnosCache.filter(t => !["Cancelado", "No asistió", "Finalizado"].includes(t.estado) && toDateSegura(t.fechaHora) && kcSame(toDateSegura(t.fechaHora), hoy));
+    let conf = 0; l.forEach(t => { const f = toDateSegura(t.fechaHora), i = f.getTime(), e = i + (t.duracion || ag.duracion) * 60000; const sol = l.filter(u => { const g = toDateSegura(u.fechaHora).getTime(), h = g + (u.duracion || ag.duracion) * 60000; return i < h && e > g; }).length; if (sol > ag.elevadores) conf++; });
+    return `<div class="kc-agenda"><span class="kc-ico2">${KMI.cal}</span><div><b>Turnos y Agenda sincronizada</b><small>Hoy hay ${l.length} turno${l.length === 1 ? "" : "s"} activo${l.length === 1 ? "" : "s"}</small></div><span class="kc-ok ${conf ? "mal" : ""}">${conf ? "Hay " + conf + " turno(s) superpuestos" : "✓ Sin superposición de turnos"}</span><button class="kf-btn" onclick="cambiarTab('turnos')">Ver Agenda</button></div>`;
+}
+
+function kcMovLista() {
+    const q = kcQ.trim().toLowerCase();
+    return kcAplicaFiltros(cajaCache.filter(m => { const f = kcF(m); if (!f) return false; const i = kcIso(f); if (kcDesde && i < kcDesde) return false; if (kcHasta && i > kcHasta) return false; if (q && !(String(m.descripcion || "").toLowerCase().includes(q) || kcCliente(m).toLowerCase().includes(q) || kcOT(m).toLowerCase().includes(q))) return false; return true; })).sort((a, b) => kcF(b) - kcF(a));
+}
+function kcMovHtml() {
+    const l = kcMovLista(), pags = Math.max(1, Math.ceil(l.length / KC_POR_PAG)); if (kcPag > pags) kcPag = pags;
+    const ing = kcSuma(l, "Ingreso"), egr = kcSuma(l, "Egreso");
+    return `<div class="kp-panel"><div class="kc-rangos"><button onclick="kcRango('hoy')">Hoy</button><button onclick="kcRango('ayer')">Ayer</button><button onclick="kcRango('7')">7 días</button><button onclick="kcRango('mes')">Este mes</button><button onclick="kcRango('todo')">Todo</button>
+        <input type="date" id="kcDesde" value="${kcDesde}" onchange="kcRangoSet()"><span>–</span><input type="date" id="kcHasta" value="${kcHasta}" onchange="kcRangoSet()"></div>
+        <div class="kc-fsel">${kcFiltrosSel()}<input type="text" placeholder="Buscar concepto, cliente u orden..." value="${escapar(kcQ)}" oninput="kcBuscarMov(this.value)"></div>
+        <div class="kc-resumen-mov"><span>Ingresos: <b class="ing">${formatoPlata(ing)}</b></span><span>Egresos: <b class="egr">${formatoPlata(egr)}</b></span><span>Resultado: <b>${formatoPlata(ing - egr)}</b></span><span>${l.length} movimientos</span></div>
+        <div class="kc-tabla">${kcCabMov()}${l.slice((kcPag - 1) * KC_POR_PAG, kcPag * KC_POR_PAG).map(m => kcFilaMov(m, true)).join("") || `<div class="km-vacio" style="padding:22px;text-align:center;">No hay movimientos en este período.</div>`}</div>
+        <div class="kp-pag"><button ${kcPag <= 1 ? "disabled" : ""} onclick="kcPagina(-1)">‹</button><span>${kcPag} / ${pags}</span><button ${kcPag >= pags ? "disabled" : ""} onclick="kcPagina(1)">›</button></div></div>`;
+}
+
+function kcPendHtml() {
+    const l = kcPendientes(), tot = l.reduce((s, x) => s + x.T.saldo, 0);
+    const pres = presupuestosCache.filter(p => p.estado === "Aprobado" && !p.ordenId);
+    return `<div class="kp-panel"><div class="kp-lh">Pendientes de Cobro (${l.length}) <span class="kc-totpend">Total a cobrar: <b>${formatoPlata(tot)}</b></span></div>
+        <div class="kc-tabla"><div class="kc-th pend"><span>Orden</span><span>Cliente / Vehículo</span><span>Total</span><span>Abonado</span><span>Saldo</span><span></span></div>
+        ${l.map(x => { const { v, c } = kfInfo(x.o); return `<div class="kc-fila pend"><b>${escapar(kotNum(x.o))}</b><div class="kc-c"><b>${escapar(kmNombreCl(c) || "Sin cliente")}</b><small>${escapar(v.patente || x.o.patente || "")} · ${escapar(((v.marca || "") + " " + (v.modelo || "")).trim())}</small></div><span>${formatoPlata(x.T.total)}</span><span>${formatoPlata(x.T.cobrado)}</span><b class="kc-i egr">${formatoPlata(x.T.saldo)}</b><button class="kc-cobrar" onclick="kcCobrar('${x.o.id}')">COBRAR</button></div>`; }).join("") || `<div class="km-vacio" style="padding:22px;text-align:center;">No hay cobros pendientes. Todo está cobrado.</div>`}</div></div>
+        ${pres.length ? `<div class="kp-panel" style="margin-top:12px"><div class="kp-lh" style="font-size:20px">Presupuestos aprobados sin orden (${pres.length})</div><p style="font-size:14px;margin:0 0 8px;">Todavía no son un ingreso: hay que convertirlos en orden y cobrarlos.</p>${pres.map(p => `<div class="kc-pend" onclick="kpSel='${p.id}'; cambiarTab('presupuestos')"><span><b>${escapar(kpNum(p))}</b> – ${escapar(p.clienteNombre || "")} ${escapar(p.vehiculoInfo || "")}</span><b>${formatoPlata(p.total)}</b><i>${KMI.chev}</i></div>`).join("")}</div>` : ""}`;
+}
+
+function kcRentHtml() {
+    const d = kcMes, l = cajaCache.filter(m => { const f = kcF(m); return f && f.getFullYear() === d.getFullYear() && f.getMonth() === d.getMonth(); });
+    const ing = kcSuma(l, "Ingreso"), egr = kcSuma(l, "Egreso"), res = ing - egr;
+    const cat = {}; l.filter(m => m.tipo === "Egreso").forEach(m => { const k = m.categoria || "Sin categoría"; cat[k] = (cat[k] || 0) + kcN(m.monto); });
+    const cats = Object.keys(cat).sort((a, b) => cat[b] - cat[a]);
+    const medios = KC_MEDIOS.map(m => ({ l: m[1], v: l.filter(x => x.tipo === "Ingreso" && kcGrupo(x.medioPago) === m[0]).reduce((s, x) => s + kcN(x.monto), 0) }));
+    return `<div class="kp-panel"><div class="kc-dia"><button onclick="kcMesNav(-1)">‹</button><b>${KC_MESES[d.getMonth()].charAt(0).toUpperCase() + KC_MESES[d.getMonth()].slice(1)} ${d.getFullYear()}</b><button onclick="kcMesNav(1)">›</button></div>
+        <div class="kc-rent"><div class="kc-kpi ver"><div><small>Ingresos</small><b>${formatoPlata(ing)}</b></div></div><div class="kc-kpi roj"><div><small>Egresos</small><b>${formatoPlata(egr)}</b></div></div><div class="kc-kpi ${res >= 0 ? "ver" : "roj"}"><div><small>Resultado</small><b>${res < 0 ? "-" : ""}${formatoPlata(Math.abs(res))}</b></div></div><div class="kc-kpi gra"><div><small>Margen</small><b>${ing > 0 ? Math.round(res / ing * 100) + "%" : "—"}</b></div></div></div>
+        <div class="kc-cols2"><div><h4>Egresos por categoría</h4>${cats.map(k => `<div class="kc-med"><span>${escapar(k)}</span><b>${formatoPlata(cat[k])}</b><small>${egr ? Math.round(cat[k] / egr * 100) : 0}%</small></div>`).join("") || `<div class="km-vacio">Sin egresos este mes.</div>`}</div>
+        <div><h4>Ingresos por medio de pago</h4>${medios.map(m => `<div class="kc-med"><span>${m.l}</span><b>${formatoPlata(m.v)}</b><small>${ing ? Math.round(m.v / ing * 100) : 0}%</small></div>`).join("")}</div></div></div>`;
+}
+
+// ----- cierre de caja -----
+function kcCierreCalc(iso) {
+    const q = iso.split("-"), d = new Date(+q[0], +q[1] - 1, +q[2]), dia = kcDelDia(d);
+    const sum = (tipo, g) => dia.filter(m => m.tipo === tipo && kcGrupo(m.medioPago) === g).reduce((s, m) => s + kcN(m.monto), 0);
+    const inicial = kcEfectivoAntes(d), ie = sum("Ingreso", "Efectivo"), ee = sum("Egreso", "Efectivo");
+    return { fecha: iso, inicial, ingresosEfectivo: ie, egresosEfectivo: ee, esperado: inicial + ie - ee, transferencias: sum("Ingreso", "Transferencia"), tarjetas: sum("Ingreso", "Tarjeta"), otros: sum("Ingreso", "Otros"), egresosOtros: dia.filter(m => m.tipo === "Egreso" && kcGrupo(m.medioPago) !== "Efectivo").reduce((s, m) => s + kcN(m.monto), 0), movimientos: dia.length };
+}
+function kcCierreHtml() {
+    const iso = kcCierreFecha || kcIso(kcDia), c = kcCierreCalc(iso), ya = cierresCache.find(x => x.fecha === iso);
+    const lista = cierresCache.slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))).slice(0, 10);
+    return `<div class="kc-cols2"><div class="kp-panel"><div class="kp-lh">Cierre de Caja</div>
+        <div class="kc-campo"><label>Fecha a cerrar</label><input type="date" value="${iso}" onchange="kcCierreFecha=this.value; kcRender(true)"></div>
+        ${ya ? `<div class="kp-nota">La caja de este día ya se cerró (${kcFmtIso(ya.fecha)}, por ${escapar(ya.usuario || "—")}). <a class="kc-link" onclick="kcCierrePdf('${ya.id}')">Descargar comprobante</a></div>` : ""}
+        <div class="kf-fila"><span>Saldo inicial en efectivo</span><b>${formatoPlata(c.inicial)}</b></div>
+        <div class="kf-fila"><span>Ingresos en efectivo</span><b class="verde">+ ${formatoPlata(c.ingresosEfectivo)}</b></div>
+        <div class="kf-fila"><span>Egresos en efectivo</span><b style="color:#ff8a8a">- ${formatoPlata(c.egresosEfectivo)}</b></div>
+        <div class="kf-fila sub"><span><b>Saldo esperado en efectivo</b></span><b id="kcEsperado" data-v="${c.esperado}">${formatoPlata(c.esperado)}</b></div>
+        <div class="kc-campo"><label>Efectivo contado</label><input type="number" id="kcContado" inputmode="decimal" min="0" step="any" placeholder="0" oninput="kcDif()" ${ya ? "disabled" : ""}></div>
+        <div class="kf-fila"><span>Diferencia</span><b id="kcDifTxt">—</b></div>
+        <div class="kc-campo"><label>Notas (opcional)</label><input type="text" id="kcNotas" placeholder="Ej: faltante por vuelto" ${ya ? "disabled" : ""}></div>
+        <button class="kf-arca" style="margin-top:10px" ${ya ? "disabled" : ""} onclick="kcConfirmarCierre()">${KMI.ok}CONFIRMAR CIERRE</button><p id="kcCierreMsg" style="font-size:14px;margin:6px"></p></div>
+        <div><div class="kp-panel"><div class="kp-lh" style="font-size:20px">Fuera del cajón (no es efectivo)</div>
+            <div class="kf-fila"><span>Transferencias</span><b>${formatoPlata(c.transferencias)}</b></div><div class="kf-fila"><span>Tarjetas</span><b>${formatoPlata(c.tarjetas)}</b></div><div class="kf-fila"><span>Otros medios</span><b>${formatoPlata(c.otros)}</b></div>
+            ${c.egresosOtros ? `<div class="kf-fila"><span>Egresos no efectivo</span><b style="color:#ff8a8a">- ${formatoPlata(c.egresosOtros)}</b></div>` : ""}</div>
+        <div class="kp-panel" style="margin-top:12px"><div class="kp-lh" style="font-size:20px">Cierres anteriores</div>${lista.map(x => `<div class="kc-pend" onclick="kcCierrePdf('${x.id}')"><span><b>${kcFmtIso(x.fecha)}</b> · esperado ${formatoPlata(x.esperado)} · contado ${formatoPlata(x.contado)}</span><b style="color:${x.diferencia === 0 ? "#4ade80" : "#ffd48a"}">${x.diferencia > 0 ? "+" : ""}${formatoPlata(x.diferencia)}</b><i>${KMI.doc}</i></div>`).join("") || `<div class="km-vacio">Todavía no hay cierres.</div>`}</div></div></div>`;
+}
+function kcFmtIso(s) { const q = String(s || "").split("-"); return q.length === 3 ? q[2] + "/" + q[1] + "/" + q[0] : "—"; }
+window.kcDif = function () {
+    const e = kcN(document.getElementById("kcEsperado").dataset.v), v = document.getElementById("kcContado").value, el = document.getElementById("kcDifTxt");
+    if (v === "") { el.textContent = "—"; el.style.color = "#fff"; return; }
+    const d = parseFloat(v) - e; el.textContent = (d > 0 ? "+" : d < 0 ? "-" : "") + formatoPlata(Math.abs(d)); el.style.color = d === 0 ? "#4ade80" : d > 0 ? "#ffd48a" : "#ff8a8a";
+};
+window.kcConfirmarCierre = async function () {
+    const iso = kcCierreFecha || kcIso(kcDia), msg = document.getElementById("kcCierreMsg"), v = document.getElementById("kcContado").value;
+    const err = m => { msg.textContent = m; msg.style.color = "#ff8a8a"; };
+    if (cierresCache.some(x => x.fecha === iso)) return err("Ese día ya está cerrado.");
+    const contado = parseFloat(v); if (v === "" || isNaN(contado) || contado < 0) return err("Ingresá el efectivo que contaste (0 o más).");
+    const c = kcCierreCalc(iso), dif = Math.round((contado - c.esperado) * 100) / 100;
+    if (!confirm(`¿Cerrar la caja del ${kcFmtIso(iso)}?\n\nEsperado: ${formatoPlata(c.esperado)}\nContado: ${formatoPlata(contado)}\nDiferencia: ${dif === 0 ? "ninguna" : formatoPlata(dif)}${dif !== 0 ? "\n\nLa diferencia se registra como ajuste en Caja." : ""}`)) return;
+    try {
+        const notas = (document.getElementById("kcNotas").value || "").trim();
+        await addDoc(collection(db, "cierresCaja"), { ...c, contado, diferencia: dif, notas, usuario: kotUsuario(), creado: serverTimestamp() });
+        if (dif !== 0) {
+            const q = iso.split("-"), esHoy = iso === kcIso(new Date());
+            await addDoc(collection(db, "caja"), { tipo: dif > 0 ? "Ingreso" : "Egreso", descripcion: "Ajuste por cierre de caja" + (notas ? " — " + notas : ""), monto: Math.abs(dif), medioPago: "Efectivo", categoria: "Arqueo", usuario: kotUsuario(), fecha: esHoy ? serverTimestamp() : new Date(+q[0], +q[1] - 1, +q[2], 23, 59) });
+        }
+        window.mostrarToastExito("Caja cerrada");
+    } catch (e) { err("Error: " + e.message); }
+};
+window.kcCierrePdf = function (id) {
+    const x = cierresCache.find(c => c.id === id); if (!x) return;
+    const w = window.open("", "_blank"); if (!w) { alert("El navegador bloqueó la ventana. Permití las ventanas emergentes para este sitio."); return; }
+    const cfg = configuracionActual, f = (n) => formatoPlata(n), fila = (a, b) => `<tr><td>${a}</td><td class="r">${b}</td></tr>`;
+    w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Cierre de caja ${x.fecha}</title><style>body{font-family:Arial,sans-serif;color:#111;margin:24px;font-size:14px;max-width:700px}h1{margin:0;font-size:22px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #d71920;padding-bottom:10px;margin-bottom:14px}.top img{height:54px}table{width:100%;border-collapse:collapse;margin:8px 0}td,th{border:1px solid #ccc;padding:8px}th{background:#eee;text-align:left}.r{text-align:right}h2{font-size:14px;color:#d71920;margin:16px 0 4px;text-transform:uppercase}.firma{display:flex;justify-content:space-between;margin-top:60px}.firma div{border-top:1px solid #111;width:40%;text-align:center;padding-top:4px}.hint{background:#e8f0ff;padding:8px;margin-bottom:10px;border-radius:6px}@media print{.hint{display:none}}</style></head><body>
+        <div class="hint">Para guardar como PDF: en la ventana de impresión elegí "Guardar como PDF" como destino.</div>
+        <div class="top"><div><h1>CIERRE DE CAJA</h1><div>${kcFmtIso(x.fecha)} · ${escapar(cfg.nombreNegocio || "KM26 Performance")}</div></div><img src="${LOGO_KM26_ETIQUETA}" alt="KM26"></div>
+        <h2>Efectivo</h2><table>${fila("Saldo inicial", f(x.inicial))}${fila("Ingresos en efectivo", f(x.ingresosEfectivo))}${fila("Egresos en efectivo", "- " + f(x.egresosEfectivo))}${fila("<b>Saldo esperado</b>", "<b>" + f(x.esperado) + "</b>")}${fila("Efectivo contado", f(x.contado))}${fila("<b>Diferencia</b>", "<b>" + (x.diferencia > 0 ? "+" : "") + f(x.diferencia) + "</b>")}</table>
+        <h2>Otros medios (informativo)</h2><table>${fila("Transferencias", f(x.transferencias))}${fila("Tarjetas", f(x.tarjetas))}${fila("Otros medios", f(x.otros))}</table>
+        ${x.notas ? `<h2>Notas</h2><div>${escapar(x.notas)}</div>` : ""}<p style="font-size:12px;color:#555">Cierre registrado por ${escapar(x.usuario || "—")} el ${x.creado && x.creado.toDate ? x.creado.toDate().toLocaleString("es-AR") : ""}.</p>
+        <div class="firma"><div>Responsable de caja</div><div>Control</div></div></body></html>`);
+    w.document.close(); w.focus(); setTimeout(() => w.print(), 400);
+};
+
+// ----- cobrar (pagos combinados y parciales) -----
+window.kcCobrar = function (ordenId) {
+    kcCobroOt = ordenId || null;
+    document.getElementById("kccBuscar").value = ""; document.getElementById("kccMsg").textContent = "";
+    kccPintar(); document.getElementById("modalCobroKM").classList.add("abierto");
+    if (!ordenId) { kccLista(""); setTimeout(() => document.getElementById("kccBuscar").focus(), 100); }
+};
+window.kccLista = function (q) {
+    q = (q || "").toLowerCase().trim(); const qp = q.replace(/[^a-z0-9]/g, ""), qd = q.replace(/\D/g, "");
+    const l = kcPendientes().filter(x => { if (!q) return true; const { v, c } = kfInfo(x.o); return kotNum(x.o).toLowerCase().includes(q) || (qd && String(x.o.numero) === qd) || (qp.length >= 2 && kvNormPat(v.patente || x.o.patente).toLowerCase().includes(qp)) || kmNombreCl(c).toLowerCase().includes(q); }).slice(0, 8);
+    document.getElementById("kccLista").innerHTML = l.map(x => { const { v, c } = kfInfo(x.o); return `<div class="kv-tit-op" onclick="kccElegir('${x.o.id}')"><b>${escapar(kotNum(x.o))}</b> ${escapar(kmNombreCl(c))} · ${escapar(v.patente || x.o.patente || "")}<small>Saldo ${formatoPlata(x.T.saldo)}</small></div>`; }).join("") || `<div class="km-vacio">No hay órdenes con saldo pendiente.</div>`;
+};
+window.kccElegir = function (id) { kcCobroOt = id; document.getElementById("kccBuscar").value = ""; kccPintar(); };
+function kccPintar() {
+    const o = ordenesTrabajoCache.find(x => x.id === kcCobroOt), res = document.getElementById("kccResumen"), box = document.getElementById("kccForm"), lista = document.getElementById("kccLista");
+    if (!o) { res.innerHTML = ""; box.style.display = "none"; lista.style.display = "block"; return; }
+    lista.style.display = "none"; lista.innerHTML = ""; box.style.display = "block";
+    const { v, c } = kfInfo(o), T = kotTotales(o);
+    res.innerHTML = `<div class="kn-res"><div><span>Orden</span><b>${escapar(kotNum(o))}</b></div><div><span>Cliente</span><b>${escapar(kmNombreCl(c) || "—")}</b></div><div><span>Vehículo</span><b>${escapar(v.patente || o.patente || "")} ${escapar(((v.marca || "") + " " + (v.modelo || "")).trim())}</b></div><div><span>Total</span><b>${formatoPlata(T.total)}</b></div><div><span>Abonado</span><b>${formatoPlata(T.cobrado)}</b></div><div><span>Saldo</span><b style="color:#ff8a8a">${formatoPlata(Math.max(0, T.saldo))}</b></div></div>`;
+    document.getElementById("kccLineas").innerHTML = ""; kccLinea(Math.max(0, T.saldo)); kccTotal();
+}
+window.kccLinea = function (monto) {
+    const d = document.createElement("div"); d.className = "kcc-l";
+    d.innerHTML = `<select>${["Efectivo", "Transferencia", "Tarjeta", "Otro"].map(m => `<option>${m}</option>`).join("")}</select><input type="number" inputmode="decimal" min="0" step="any" placeholder="Monto" value="${monto || ""}" oninput="kccTotal()"><button onclick="this.parentNode.remove(); kccTotal()" title="Quitar">✕</button>`;
+    document.getElementById("kccLineas").appendChild(d); kccTotal();
+};
+window.kccTotal = function () {
+    const o = ordenesTrabajoCache.find(x => x.id === kcCobroOt); if (!o) return;
+    const s = [...document.querySelectorAll("#kccLineas input")].reduce((a, i) => a + (parseFloat(i.value) || 0), 0), T = kotTotales(o);
+    document.getElementById("kccSuma").innerHTML = `Total a registrar: <b>${formatoPlata(s)}</b> · Saldo restante: <b>${formatoPlata(Math.max(0, T.saldo - s))}</b>`;
+};
+window.kccConfirmar = async function () {
+    const o = ordenesTrabajoCache.find(x => x.id === kcCobroOt), msg = document.getElementById("kccMsg"), err = m => { msg.textContent = m; msg.style.color = "#ff8a8a"; };
+    if (!o) return err("Elegí la orden.");
+    const lineas = [...document.querySelectorAll("#kccLineas .kcc-l")].map(d => ({ medio: d.querySelector("select").value, monto: parseFloat(d.querySelector("input").value) || 0 }));
+    if (!lineas.length || lineas.some(l => !(l.monto > 0))) return err("Cada medio de pago necesita un monto mayor a cero.");
+    const T = kotTotales(o), suma = lineas.reduce((a, l) => a + l.monto, 0);
+    if (T.total > 0 && suma > T.saldo + 0.5 && !confirm(`Lo que cobrás (${formatoPlata(suma)}) supera el saldo (${formatoPlata(Math.max(0, T.saldo))}). ¿Registrarlo igual?`)) return;
+    const btn = document.getElementById("kccGuardar"); if (btn.disabled) return; btn.disabled = true; msg.textContent = "Guardando..."; msg.style.color = "#999";
+    const { v, c } = kfInfo(o), tipo = suma >= T.saldo - 0.5 ? "Pago final" : (T.cobrado > 0 ? "Pago parcial" : "Seña"), ahora = new Date().toISOString();
+    try {
+        await updateDoc(doc(db, "ordenesTrabajo", o.id), { pagos: (o.pagos || []).concat(lineas.map(l => ({ monto: l.monto, medio: l.medio, tipo, fecha: ahora, usuario: kotUsuario() }))) });
+        try { for (const l of lineas) await addDoc(collection(db, "caja"), { tipo: "Ingreso", descripcion: `${tipo} ${kotNum(o)} - ${v.patente || o.patente || ""}${c.id ? " - " + kmNombreCl(c) : ""}`, monto: l.monto, medioPago: l.medio, clienteId: c.id || null, ordenId: o.id, usuario: kotUsuario(), fecha: serverTimestamp() }); }
+        catch (e) { alert("El pago quedó en la orden pero falló el registro en Caja: " + e.message + "\nRevisá los movimientos antes de volver a cobrar."); }
+        document.getElementById("modalCobroKM").classList.remove("abierto"); btn.disabled = false; window.mostrarToastExito("Cobro registrado");
+    } catch (e) { btn.disabled = false; err("No se pudo registrar: " + e.message); }
+};
+window.knAgregarVeh = function () {
+    const v = vehiculosCache.find(x => x.id === kotNV);
+    document.getElementById("modalNuevaOT").classList.remove("abierto"); window.abrirModalIngresarVehiculo();
+    if (v && v.clienteId) window.seleccionarClienteIngresarVehiculo(v.clienteId);
+};
+window.ktmVehNuevo = function () { if (!ktCli) { const m = document.getElementById("ktmMsg"); m.textContent = "Elegí primero el cliente."; m.style.color = "#ff8a8a"; return; } document.getElementById("ktmVeh").value = "__nueva"; document.getElementById("ktmNuevoBox").style.display = "block"; document.getElementById("ktmPatente").focus(); };
+window.kpmVehNuevo = function () { if (!kpCli) { const m = document.getElementById("kpmMsg"); m.textContent = "Elegí primero el cliente."; m.style.color = "#ff8a8a"; return; } document.getElementById("kpmVeh").value = "__nueva"; document.getElementById("kpmNuevoBox").style.display = "block"; document.getElementById("kpmPatente").focus(); };
 
 function renderClientes(lista) {
     try { kmClRender(); } catch (e) { console.error("KM Clientes:", e); }
@@ -11667,7 +12013,7 @@ window.cerrarModales = function () {
     document.getElementById("modalFichaVehiculo").classList.remove("abierto");
     document.getElementById("modalQRVehiculo").classList.remove("abierto");
     const mct = document.getElementById("modalCambiarTitular"); if (mct) mct.classList.remove("abierto");
-    ["modalNuevaOT", "modalTurnoKM", "modalAjustesAgenda", "modalPresupuestoKM", "modalFacturaKM", "modalNuevaFactura", "modalFacturasHist"].forEach(i => { const m = document.getElementById(i); if (m) m.classList.remove("abierto"); });
+    ["modalNuevaOT", "modalTurnoKM", "modalAjustesAgenda", "modalPresupuestoKM", "modalFacturaKM", "modalNuevaFactura", "modalFacturasHist", "modalCobroKM"].forEach(i => { const m = document.getElementById(i); if (m) m.classList.remove("abierto"); });
     document.getElementById("modalFirmaEntrega").classList.remove("abierto");
     document.getElementById("modalIngresarVehiculo").classList.remove("abierto");
     document.getElementById("modalVerPresupuesto").classList.remove("abierto");
@@ -11843,7 +12189,7 @@ window.alternarMasOpcionesSidebar = function () {
 
 window.cambiarTab = function (tab) {
 
-    if (tab === "clientes" || tab === "vehiculos" || tab === "ordenes" || tab === "turnos" || tab === "presupuestos" || tab === "facturacion") { try { kmClRender(); } catch (e) { } }
+    if (tab === "clientes" || tab === "vehiculos" || tab === "ordenes" || tab === "turnos" || tab === "presupuestos" || tab === "facturacion" || tab === "caja") { try { kmClRender(); } catch (e) { } }
 
     // La nav.tabs original (ahora oculta, vive dentro de "Más opciones") solo tiene
     // botones para clientes/vehiculos/turnos/presupuestos/caja/stock/usuarios/reportes.
@@ -13755,6 +14101,7 @@ function escucharCaja() {
 
         cajaCache = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
         renderCaja();
+        try { kcRenderSiActiva(); } catch (e) { console.error(e); }
 
     });
 
@@ -15196,9 +15543,9 @@ async function ejecutarGuardarMovimiento(id, descripcion, contraparte, categoria
         };
 
         if (id) {
-            await updateDoc(doc(db, "caja", id), datos);
+            await updateDoc(doc(db, "caja", id), { ...datos, editadoPor: kotUsuario(), editadoEn: new Date().toISOString() });
         } else {
-            await addDoc(collection(db, "caja"), { ...datos, fecha: serverTimestamp() });
+            await addDoc(collection(db, "caja"), { ...datos, usuario: kotUsuario(), fecha: serverTimestamp() });
         }
 
         estado.textContent = "¡Movimiento guardado!";
