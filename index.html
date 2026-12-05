@@ -268,13 +268,19 @@
 
 
 <header>
+    <a class="nav-logo" href="#inicio" aria-label="KM26 Performance - Inicio"><img src="images/logo.png" alt="KM26 Performance" width="157" height="105"></a>
     <nav id="mainNav">
         <a href="#inicio">INICIO</a>
         <a href="#servicios">SERVICIOS</a>
-        <a href="#repuestos">REPUESTOS</a>
-        <a href="#galeria">GALERÍA</a>
-        <a href="#contacto">CONTACTO</a>
+        <a href="#tecnologia">TECNOLOGÍA</a>
+        <a href="#galeria">TRABAJOS</a>
+        <a href="#contacto">TURNOS</a>
+        <a href="#ubicacion">CONTACTO</a>
     </nav>
+    <a class="nav-cta" href="#contacto">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        Solicitar Turno
+    </a>
     <button id="navToggle" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
         <span></span><span></span><span></span>
     </button>
@@ -282,42 +288,39 @@
 
 <section id="inicio" class="hero">
 
-    <div class="hero-grid">
+    <div class="hero-bg">
+        <img src="images/galeria8.jpg" alt="Taller KM26 Performance" width="1536" height="1024" fetchpriority="high">
+    </div>
 
-        <div class="hero-texto">
+    <div class="hero-texto">
 
-            <div class="hero-logo-grande">
-                <img src="images/logo.png" alt="KM26 Performance">
-            </div>
+        <h1 class="hero-titulo">
+            <span>KM26</span>
+            <span class="rojo">PERFORMANCE</span>
+        </h1>
 
-            <h1 class="hero-titulo">
-                <span>DIAGNÓSTICO</span>
-                <span class="rojo">COMPUTARIZADO</span>
-                <span>REPUESTOS</span>
-            </h1>
+        <h2 class="hero-lema">Tecnología, diagnóstico y mantenimiento automotor.</h2>
 
-            <div class="hero-divisor"></div>
+        <p class="hero-subtitulo">
+            "Servicio especializado para mantener tu vehículo en óptimas condiciones. Tecnología, precisión y atención personalizada."
+        </p>
 
-            <p class="hero-subtitulo">
-                Tecnología, precisión y confianza para que tu auto rinda al máximo.
-            </p>
+        <div class="hero-botones">
 
-            <div class="hero-botones">
+            <a href="#contacto" class="btn-hero-principal" id="btnTurno">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+                SOLICITAR TURNO
+            </a>
 
-                <a href="#contacto" class="btn-hero-principal" id="btnTurno">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-                    SOLICITAR TURNO
-                </a>
+            <a href="https://wa.me/5491138789327?text=Hola%20KM26%20Performance.%20Quisiera%20consultar%20por%20un%20turno%20para%20mi%20veh%C3%ADculo."
+               target="_blank"
+               rel="noopener"
+               class="btn-hero-secundario">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2h-5l-4 4v-4H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                CONSULTAR POR WHATSAPP
+            </a>
 
-                <a href="https://wa.me/5491138789327?text=Hola%20KM26%20Performance.%20Quisiera%20consultar%20por%20un%20turno%20para%20mi%20veh%C3%ADculo."
-                   target="_blank"
-                   rel="noopener"
-                   class="btn-hero-secundario">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2h-5l-4 4v-4H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-                    WHATSAPP
-                </a>
-
-                <a href="tel:+5491138789327"
+            <a href="tel:+5491138789327"
                    class="btn-social"
                    aria-label="Llamar a KM26 Performance">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
@@ -331,162 +334,184 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
                 </a>
 
-            </div>
-
-            <div class="hero-confianza">
-                <div class="confianza-item"><svg class="confianza-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M9 13.5L7 22l5-3 5 3-2-8.5"/></svg><span>Presupuesto<br>claro</span></div>
-                <div class="confianza-item"><svg class="confianza-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg><span>Primeras<br>marcas</span></div>
-                <div class="confianza-item"><svg class="confianza-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span>Turnos<br>online</span></div>
-                <div class="confianza-item"><svg class="confianza-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Fácil de<br>llegar</span></div>
-            </div>
-
-        </div>
-
-        <div class="hero-foto-columna">
-
-            <div class="hero-foto-box">
-
-                <img src="images/portada.jpg" class="hero-foto" alt="Taller KM26 Performance" width="1536" height="1024">
-                <div class="hero-foto-overlay"></div>
-
-                <img src="images/logo.png" class="hero-foto-logo" alt="KM26 Performance">
-
-
-
-            </div>
-
-            <div class="hero-info-pills">
-                <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> Berazategui, Buenos Aires</div>
-                <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> Lunes a Viernes · 8:00 a 18:00 hs</div>
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <div class="hero-tagline">
-        <span class="linea"></span>
-        <p>TU VEHÍCULO MERECE UN SERVICIO DE EXCELENCIA</p>
-        <span class="linea"></span>
-    </div>
-
-</section>
-
-<section id="servicios" class="servicios">
-
-    <div class="titulo">
-        <h2>Nuestros Servicios</h2>
-        <p>Especialistas en mantenimiento, diagnóstico computarizado y mecánica integral.</p>
-    </div>
-
-    <div class="cards">
-
-        <div class="card">
-            <h3>Diagnóstico Computarizado</h3>
-            <p>Escaneo profesional de todos los sistemas electrónicos del vehículo con equipos de última generación.</p>
-        </div>
-
-        <div class="card">
-            <h3>Mecánica Integral</h3>
-            <p>Reparación completa, distribución, mantenimiento preventivo y correctivo.</p>
-        </div>
-
-        <div class="card">
-            <h3>Suspensión</h3>
-            <p>Amortiguadores, bujes, rótulas, extremos y alineación del tren delantero.</p>
-        </div>
-
-        <div class="card">
-            <h3>Frenos</h3>
-            <p>Cambio de discos, pastillas, cintas, líquido de frenos y revisión integral del sistema.</p>
-        </div>
-
-        <div class="card">
-            <h3>Embragues</h3>
-            <p>Reemplazo y reparación utilizando repuestos de primeras marcas.</p>
-        </div>
-
-        <div class="card">
-            <h3>Mantenimiento de cajas automáticas</h3>
-            <p>Cambio de fluidos, filtros y mantenimiento preventivo para prolongar la vida útil de la transmisión automática.</p>
         </div>
 
     </div>
 
 </section>
 
-<section class="frase">
-    <h2>"La potencia empieza por un buen mantenimiento."</h2>
-    <p>En KM26 Performance cuidamos cada vehículo como si fuera propio.</p>
-</section>
+<section id="servicios" class="servicios sec">
 
-<section id="repuestos" class="repuestos">
-
-    <div class="titulo">
-        <h2>Repuestos</h2>
-        <p>Trabajamos únicamente con primeras marcas para asegurar calidad y durabilidad.</p>
+    <div class="sec-titulo">
+        <h2><span class="slash" aria-hidden="true">///</span> Todo lo que hacemos por tu vehículo <span class="slash" aria-hidden="true">///</span></h2>
+        <p>Servicio integral, mantenimiento y reparaciones con la mejor tecnología.</p>
     </div>
 
-    <div class="marcas-carrusel">
-        <div class="marcas-pista">
-            <div class="marca">SKF</div>
-            <div class="marca">Bosch</div>
-            <div class="marca">NGK</div>
-            <div class="marca">Valeo</div>
-            <div class="marca">TRW</div>
-            <div class="marca">Corven</div>
-            <div class="marca">Sachs</div>
-            <div class="marca">Gates</div>
-            <div class="marca">Monroe</div>
-            <div class="marca">Moura</div>
-            <div class="marca" aria-hidden="true">SKF</div>
-            <div class="marca" aria-hidden="true">Bosch</div>
-            <div class="marca" aria-hidden="true">NGK</div>
-            <div class="marca" aria-hidden="true">Valeo</div>
-            <div class="marca" aria-hidden="true">TRW</div>
-            <div class="marca" aria-hidden="true">Corven</div>
-            <div class="marca" aria-hidden="true">Sachs</div>
-            <div class="marca" aria-hidden="true">Gates</div>
-            <div class="marca" aria-hidden="true">Monroe</div>
-            <div class="marca" aria-hidden="true">Moura</div>
-        </div>
+    <div class="svc-grid">
+        <article class="svc-card">
+            <img src="images/galeria6.jpg" alt="Mecánica Integral" loading="lazy" width="1536" height="1024" style="object-position:center">
+            <div class="svc-info"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 00-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 005.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><h3>Mecánica Integral</h3><p>Reparación completa, distribución, mantenimiento preventivo y correctivo.</p></div>
+        </article>
+        <article class="svc-card">
+            <img src="images/galeria4.jpg" alt="Frenos" loading="lazy" width="1536" height="1024" style="object-position:center">
+            <div class="svc-info"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="5.8" r=".8"/><circle cx="12" cy="18.2" r=".8"/><circle cx="5.8" cy="12" r=".8"/><circle cx="18.2" cy="12" r=".8"/></svg></span><h3>Frenos</h3><p>Discos, pastillas, cintas, líquido de frenos y revisión del sistema.</p></div>
+        </article>
+        <article class="svc-card">
+            <img src="images/galeria5.jpg" alt="Suspensión" loading="lazy" width="1536" height="1024" style="object-position:center">
+            <div class="svc-info"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8M8 21h8M9 6l6 2-6 2 6 2-6 2 6 2-6 2"/></svg></span><h3>Suspensión</h3><p>Amortiguadores, bujes, rótulas y alineación del tren delantero.</p></div>
+        </article>
+        <article class="svc-card">
+            <img src="images/galeria1.jpg" alt="Embragues" loading="lazy" width="1536" height="1024" style="object-position:center">
+            <div class="svc-info"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg></span><h3>Embragues</h3><p>Reemplazo y reparación con repuestos de primeras marcas.</p></div>
+        </article>
+        <article class="svc-card">
+            <img src="images/galeria2.jpg" alt="Cajas Automáticas" loading="lazy" width="1536" height="1024" style="object-position:70% center">
+            <div class="svc-info"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/></svg></span><h3>Cajas Automáticas</h3><p>Cambio de fluidos, filtros y mantenimiento preventivo.</p></div>
+        </article>
+        <article class="svc-card">
+            <img src="images/galeria3.jpg" alt="Diagnóstico Computarizado" loading="lazy" width="1536" height="1024" style="object-position:center">
+            <div class="svc-info"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><h3>Diagnóstico Computarizado</h3><p>Escaneo profesional de todos los sistemas electrónicos.</p></div>
+        </article>
     </div>
 
 </section>
 
-<section id="galeria" class="galeria">
+<section id="tecnologia" class="tecnologia sec">
 
-    <div class="titulo">
-        <h2>Nuestro Taller</h2>
-        <p>Conocé nuestras instalaciones y algunos de nuestros trabajos.</p>
+    <div class="tec-grid">
+        <div class="tec-titulo">
+            <h2><span class="slash" aria-hidden="true">///</span> Tecnología y equipamiento</h2>
+            <p>Contamos con equipamiento profesional y tecnología de última generación.</p>
+        </div>
+        <article class="svc-card tec-card">
+            <img src="images/galeria3.jpg" alt="Diagnóstico Computarizado" loading="lazy" width="1536" height="1024" style="object-position:20% center">
+            <div class="svc-info"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><h3>Diagnóstico Computarizado</h3><p>Lectura y análisis de fallas electrónicas de todos los sistemas.</p></div>
+        </article>
+        <article class="svc-card tec-card">
+            <img src="images/galeria7.jpg" alt="Equipamiento Profesional" loading="lazy" width="1536" height="1024" style="object-position:center">
+            <div class="svc-info"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 00-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 005.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><h3>Equipamiento Profesional</h3><p>Herramientas y tecnología para un servicio preciso y seguro.</p></div>
+        </article>
+        <article class="svc-card tec-card">
+            <img src="images/galeria8.jpg" alt="Atención Personalizada" loading="lazy" width="1536" height="1024" style="object-position:75% center">
+            <div class="svc-info"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg></span><h3>Atención Personalizada</h3><p>Te explicamos cada trabajo y te entregamos el auto como corresponde.</p></div>
+        </article>
     </div>
 
-    <div class="galeria-grid">
-        <div class="foto">
-            <img src="images/galeria1.jpg" alt="Taller KM26 - foto 1" loading="lazy">
+</section>
+
+<section id="galeria" class="galeria accion sec">
+
+    <div class="sec-titulo">
+        <h2><span class="slash" aria-hidden="true">///</span> KM26 en acción <span class="slash" aria-hidden="true">///</span></h2>
+        <p>Trabajos reales realizados en nuestro taller.</p>
+    </div>
+
+    <div class="accion-grid">
+        <figure class="foto accion-foto">
+            <img src="images/galeria2.jpg" alt="Cambio de aceite y fluidos" loading="lazy" style="object-position:70% center">
+            <figcaption>Cambio de aceite y fluidos</figcaption>
+        </figure>
+        <figure class="foto accion-foto">
+            <img src="images/galeria3.jpg" alt="Diagnóstico electrónico" loading="lazy" style="object-position:25% center">
+            <figcaption>Diagnóstico electrónico</figcaption>
+        </figure>
+        <figure class="foto accion-foto">
+            <img src="images/galeria4.jpg" alt="Servicio de frenos" loading="lazy" style="object-position:center">
+            <figcaption>Servicio de frenos</figcaption>
+        </figure>
+        <figure class="foto accion-foto">
+            <img src="images/galeria5.jpg" alt="Tren delantero y suspensión" loading="lazy" style="object-position:center">
+            <figcaption>Tren delantero y suspensión</figcaption>
+        </figure>
+        <figure class="foto accion-foto">
+            <img src="images/galeria6.jpg" alt="Mecánica del motor" loading="lazy" style="object-position:center">
+            <figcaption>Mecánica del motor</figcaption>
+        </figure>
+    </div>
+
+</section>
+
+<section id="contacto" class="turnos sec">
+
+    <div class="turnos-grid">
+
+        <div class="turnos-info">
+            <h2><span class="slash" aria-hidden="true">///</span> Reservá tu visita</h2>
+            <p class="turnos-sub">Elegí el día y horario que mejor se adapte a vos.</p>
+            <ul class="turnos-lista">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg><span>Turnos online</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/></svg><span>Te confirmamos por WhatsApp</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span>Atención puntual y organizada</span></li>
+            </ul>
+            <div class="confirmar-whatsapp" id="ktwAlt">
+                <p>¿Preferís coordinar directamente? Escribinos por WhatsApp 👇</p>
+                <a href="https://wa.me/5491138789327?text=Hola%20KM26%20Performance.%20Quisiera%20consultar%20por%20un%20turno%20para%20mi%20veh%C3%ADculo." target="_blank" rel="noopener" class="btn-confirmar-whatsapp">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2h-5l-4 4v-4H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                    CONSULTAR POR WHATSAPP
+                </a>
+            </div>
         </div>
-        <div class="foto">
-            <img src="images/galeria2.jpg" alt="Taller KM26 - foto 2" loading="lazy">
+
+        <div class="formulario turnos-card" id="calendarioTurno">
+        <form id="kmTurnoForm" class="ktw" novalidate>
+            <div class="turnos-agenda">
+                <div class="cal" id="ktwCal"></div>
+                <div class="turnos-horarios">
+                    <div class="ktw-lbl">Horarios disponibles</div>
+                    <div class="ktw-horas" id="ktwHoras"><span class="ktw-nota">Elegí un día para ver los horarios.</span></div>
+                </div>
+            </div>
+            <label class="sr-only">Día<select id="ktwFecha" disabled><option>Cargando horarios...</option></select></label>
+
+            <div class="ktw-fila">
+                <label>Nombre y apellido<input id="ktwNombre" type="text" maxlength="80" autocomplete="name" required></label>
+                <label>WhatsApp<input id="ktwTel" type="tel" maxlength="25" autocomplete="tel" placeholder="11 1234 5678" required></label>
+            </div>
+            <div class="ktw-fila">
+                <label>Patente<input id="ktwPat" type="text" maxlength="10" placeholder="AB123CD" style="text-transform:uppercase"></label>
+                <label>Marca y modelo<input id="ktwVeh" type="text" maxlength="60" placeholder="Ej.: Volkswagen Gol"></label>
+            </div>
+            <label>Servicio
+                    <select id="ktwServ">
+                        <option>Service / mantenimiento</option><option>Diagnóstico computarizado</option><option>Frenos</option><option>Suspensión</option><option>Caja automática</option><option>Otro / no sé</option>
+                    </select>
+                </label>
+            <label>Contanos qué necesita tu auto (opcional)<textarea id="ktwObs" rows="3" maxlength="300"></textarea></label>
+            <input type="text" id="ktwHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+            <button type="submit" id="ktwBtn" class="ktw-enviar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+                CONFIRMAR TURNO
+            </button>
+            <p id="ktwMsg" role="status" aria-live="polite"></p>
+        </form>
         </div>
-        <div class="foto">
-            <img src="images/galeria3.jpg" alt="Taller KM26 - foto 3" loading="lazy">
+
+    </div>
+
+</section>
+
+<section id="ubicacion" class="ubicacion sec">
+
+    <div class="ubi-grid">
+
+        <div class="ubi-info">
+            <h2><span class="slash" aria-hidden="true">///</span> Estamos en Berazategui</h2>
+            <p class="turnos-sub">Te esperamos en nuestro taller, con la mejor atención y tecnología para tu vehículo.</p>
+            <ul class="ubi-lista">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Berazategui, Buenos Aires</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span>Lunes a Viernes: 8:00 a 18:00</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg><span><a href="tel:+5491138789327">11 3878-9327</a> · <a href="tel:+5491134412079">11 3441-2079</a></span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2h-5l-4 4v-4H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span><a href="https://wa.me/5491138789327?text=Hola%20KM26%20Performance.%20Quisiera%20consultar%20por%20un%20turno%20para%20mi%20veh%C3%ADculo." target="_blank" rel="noopener">Escribinos por WhatsApp</a></span></li>
+            </ul>
         </div>
-        <div class="foto">
-            <img src="images/galeria4.jpg" alt="Taller KM26 - foto 4" loading="lazy">
+
+        <div class="ubi-mapa">
+            <iframe src="https://www.google.com/maps?q=Berazategui,+Buenos+Aires&output=embed" loading="lazy" title="Ubicación de KM26 Performance" allowfullscreen></iframe>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Berazategui,+Buenos+Aires" target="_blank" rel="noopener" class="btn-como-llegar">📍 Cómo llegar</a>
         </div>
-        <div class="foto">
-            <img src="images/galeria5.jpg" alt="Taller KM26 - foto 5" loading="lazy">
-        </div>
-        <div class="foto">
-            <img src="images/galeria6.jpg" alt="Taller KM26 - foto 6" loading="lazy">
-        </div>
-        <div class="foto">
-            <img src="images/galeria7.jpg" alt="Taller KM26 - foto 7" loading="lazy">
-        </div>
-        <div class="foto">
-            <img src="images/galeria8.jpg" alt="Taller KM26 - foto 8" loading="lazy">
-        </div>
+
+        <div class="ubi-foto"><img src="images/portada.jpg" alt="Frente del taller KM26 Performance" loading="lazy" width="1536" height="1024"></div>
+
     </div>
 
 </section>
@@ -534,48 +559,6 @@
 
 </section>
 
-<section class="cta">
-
-    <div class="cta-contenido">
-
-        <h2>Tu vehículo merece un servicio de excelencia.</h2>
-        <p>Solicitá un turno y recibí atención rápida, diagnóstico preciso y repuestos de calidad.</p>
-
-        <div class="cta-botones">
-
-            <a href="#contacto" class="btn-hero-principal btn-cta-principal" id="btnTurno2">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-                SOLICITAR TURNO
-            </a>
-
-            <a href="https://wa.me/5491138789327?text=Hola%20KM26%20Performance.%20Quisiera%20consultar%20por%20un%20turno%20para%20mi%20veh%C3%ADculo."
-               target="_blank"
-               rel="noopener"
-               class="btn-hero-secundario btn-cta-secundario">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2h-5l-4 4v-4H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-                WHATSAPP
-            </a>
-
-            <a href="tel:+5491138789327"
-               class="btn-social"
-               aria-label="Llamar a KM26 Performance">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-            </a>
-
-            <a href="https://www.instagram.com/km26performance/"
-               target="_blank"
-               rel="noopener"
-               class="btn-social"
-               aria-label="Seguinos en Instagram">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
 <section id="faq" class="faq">
 
     <div class="titulo">
@@ -614,77 +597,13 @@
 
 </section>
 
-<section id="contacto" class="contacto">
-
-    <div class="titulo">
-        <h2>Solicitá tu Turno</h2>
-        <p>Elegí el día y el horario que más te convenga. Te confirmamos por WhatsApp.</p>
-    </div>
-
-    <div class="contacto-grid">
-
-        <div class="formulario" id="calendarioTurno">
-            <form id="kmTurnoForm" class="ktw" novalidate>
-                <h3>Reservá tu turno</h3>
-                <div class="ktw-fila">
-                    <label>Nombre y apellido<input id="ktwNombre" type="text" maxlength="80" autocomplete="name" required></label>
-                    <label>WhatsApp<input id="ktwTel" type="tel" maxlength="25" autocomplete="tel" placeholder="11 1234 5678" required></label>
-                </div>
-                <div class="ktw-fila">
-                    <label>Patente<input id="ktwPat" type="text" maxlength="10" placeholder="AB123CD" style="text-transform:uppercase"></label>
-                    <label>Marca y modelo<input id="ktwVeh" type="text" maxlength="60" placeholder="Ej.: Volkswagen Gol"></label>
-                </div>
-                <label>Servicio
-                    <select id="ktwServ">
-                        <option>Service / mantenimiento</option><option>Diagnóstico computarizado</option><option>Frenos</option><option>Suspensión</option><option>Caja automática</option><option>Otro / no sé</option>
-                    </select>
-                </label>
-                <label>Día<select id="ktwFecha" disabled><option>Cargando horarios...</option></select></label>
-                <div class="ktw-lbl">Horario</div>
-                <div class="ktw-horas" id="ktwHoras"><span class="ktw-nota">Elegí un día para ver los horarios.</span></div>
-                <label>Contanos qué necesita tu auto (opcional)<textarea id="ktwObs" rows="3" maxlength="300"></textarea></label>
-                <input type="text" id="ktwHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
-                <button type="submit" id="ktwBtn" class="btn-confirmar-whatsapp ktw-enviar">SOLICITAR TURNO</button>
-                <p id="ktwMsg" role="status" aria-live="polite"></p>
-            </form>
-            <div class="confirmar-whatsapp" id="ktwAlt">
-                <p>¿Preferís coordinar directamente? Escribinos por WhatsApp 👇</p>
-                <a href="https://wa.me/5491138789327?text=Hola%20KM26%20Performance.%20Quisiera%20consultar%20por%20un%20turno%20para%20mi%20veh%C3%ADculo." target="_blank" rel="noopener" class="btn-confirmar-whatsapp">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2h-5l-4 4v-4H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-                    CONSULTAR POR WHATSAPP
-                </a>
-            </div>
-        </div>
-
-    </div>
-
-</section>
-
-<section class="mapa">
-    <div class="mapa-contenedor">
-        <iframe
-            src="https://www.google.com/maps?q=Berazategui,+Buenos+Aires&output=embed"
-            loading="lazy"
-            title="Ubicación de KM26 Performance"
-            allowfullscreen>
-        </iframe>
-
-        <a href="https://www.google.com/maps/dir/?api=1&destination=Berazategui,+Buenos+Aires"
-           target="_blank"
-           rel="noopener"
-           class="btn-como-llegar">
-            📍 Cómo llegar
-        </a>
-    </div>
-</section>
-
 <footer>
 
     <div class="footer-grid">
 
         <div class="footer-col">
             <h2>KM26 Performance</h2>
-            <p>Especialistas en mecánica integral, diagnóstico computarizado, suspensión, frenos, embragues, mantenimiento de cajas automáticas y venta de repuestos.</p>
+            <p>Especialistas en mecánica integral, diagnóstico computarizado, suspensión, frenos, embragues, mantenimiento de cajas automáticas.</p>
         </div>
 
         <div class="footer-col">
@@ -692,9 +611,10 @@
             <ul>
                 <li><a href="#inicio">Inicio</a></li>
                 <li><a href="#servicios">Servicios</a></li>
-                <li><a href="#repuestos">Repuestos</a></li>
-                <li><a href="#galeria">Galería</a></li>
-                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="#tecnologia">Tecnología</a></li>
+                <li><a href="#galeria">Trabajos</a></li>
+                <li><a href="#contacto">Turnos</a></li>
+                <li><a href="#ubicacion">Contacto</a></li>
             </ul>
         </div>
 
@@ -954,6 +874,46 @@
         $("ktwMsg").insertAdjacentHTML("afterend", '<a class="btn-confirmar-whatsapp" style="margin-top:12px" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + txt + '">AVISAR POR WHATSAPP</a>'); cargar();
     });
     cargar();
+</script>
+<script>
+/* Calendario de turnos: dibuja el mes a partir de los días que ofrece #ktwFecha
+   (los carga el script de arriba desde la agenda del panel). No toca la reserva. */
+(function () {
+    var sel = document.getElementById("ktwFecha"), cont = document.getElementById("ktwCal");
+    if (!sel || !cont) return;
+    var MESES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+    var DIAS = ["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
+    var mes = null;
+    function iso(y, m, d) { return y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0"); }
+    function disponibles() {
+        var r = {}; Array.prototype.forEach.call(sel.options, function (o) { if (/^\d{4}-\d{2}-\d{2}$/.test(o.value)) r[o.value] = 1; }); return r;
+    }
+    function dibujar() {
+        var disp = disponibles(), fechas = Object.keys(disp).sort(), hoy = new Date();
+        if (!mes) { var b = fechas.length ? new Date(fechas[0] + "T00:00:00") : hoy; mes = new Date(b.getFullYear(), b.getMonth(), 1); }
+        var y = mes.getFullYear(), m = mes.getMonth(), primero = (new Date(y, m, 1).getDay() + 6) % 7, total = new Date(y, m + 1, 0).getDate();
+        var h = '<div class="cal-cab"><button type="button" class="cal-nav" data-d="-1" aria-label="Mes anterior">&#8249;</button><strong>' + MESES[m] + " " + y + '</strong><button type="button" class="cal-nav" data-d="1" aria-label="Mes siguiente">&#8250;</button></div><div class="cal-grid">';
+        DIAS.forEach(function (d) { h += '<span class="cal-dow">' + d + "</span>"; });
+        for (var i = 0; i < primero; i++) h += "<span></span>";
+        for (var d = 1; d <= total; d++) {
+            var f = iso(y, m, d), ok = disp[f], on = ok && sel.value === f;
+            h += '<button type="button" class="cal-dia' + (ok ? " libre" : "") + (on ? " sel" : "") + '"' + (ok ? ' data-f="' + f + '"' : " disabled") + ">" + d + "</button>";
+        }
+        cont.innerHTML = h + "</div>";
+        var ult = fechas.length ? new Date(fechas[fechas.length - 1] + "T00:00:00") : hoy;
+        var prev = cont.querySelector('[data-d="-1"]'), next = cont.querySelector('[data-d="1"]');
+        if (prev) prev.disabled = (y === hoy.getFullYear() && m === hoy.getMonth()) || (y * 12 + m) <= (hoy.getFullYear() * 12 + hoy.getMonth());
+        if (next) next.disabled = (y * 12 + m) >= (ult.getFullYear() * 12 + ult.getMonth());
+    }
+    cont.addEventListener("click", function (e) {
+        var n = e.target.closest(".cal-nav"); if (n && !n.disabled) { mes = new Date(mes.getFullYear(), mes.getMonth() + Number(n.dataset.d), 1); dibujar(); return; }
+        var b = e.target.closest(".cal-dia.libre"); if (!b) return;
+        sel.value = b.dataset.f; sel.dispatchEvent(new Event("change")); dibujar();
+    });
+    new MutationObserver(function () { mes = null; dibujar(); }).observe(sel, { childList: true });
+    var f = document.getElementById("kmTurnoForm"); if (f) f.addEventListener("reset", function () { setTimeout(dibujar, 0); });
+    dibujar();
+})();
 </script>
 </body>
 </html>
