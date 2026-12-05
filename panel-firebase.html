@@ -5037,6 +5037,11 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
 .kx-chk{ width:20px; height:20px; accent-color:#e0141f; } @media (max-width:640px){ .kx-res{ grid-template-columns:1fr; } }
 
 .ko-dos{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+
+/* ====== Solicitudes de turno web ====== */
+.kts-ban{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; background:rgba(224,20,31,.16); border:1px solid #ff5a5a; border-radius:12px; padding:12px 14px; margin:10px 0; color:#fff; font-size:17px; } .kts-ban .kh-b{ flex:none; }
+.kts-it{ background:#14151a; border:1px solid #3a3b41; border-radius:12px; padding:12px; margin:10px 0; color:#fff; } .kts-cab{ display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:18px; } .kts-cab span{ color:#ff8a8a; font-weight:700; }
+.kts-dato{ font-size:16px; color:#e4e4e8; margin-top:4px; } .kts-dato a{ color:#7dffa8; } .kts-bt{ display:flex; gap:8px; margin-top:10px; }
 </style>
 </head>
 
@@ -9097,11 +9102,13 @@ onAuthStateChanged(auth, (user) => {
         escucharServicios();
         escucharConfiguracion();
         escucharEntregasFirmadas();
+        try { kaIniciar(); } catch (e) { console.warn("Agenda pública:", e); }
         activarNotificacionesPush();
         iniciarTourSiCorresponde();
         try { ksIniciar(); } catch (e) { console.warn("Seguridad:", e); }
     } else {
         try { ksDetener(); } catch (e) { }
+        try { kaDetener(); } catch (e) { }
         document.getElementById("pantallaLogin").style.display = "flex";
         document.getElementById("app").style.display = "none";
         try { khCerrarTodo(); } catch (e) { }
@@ -12519,6 +12526,94 @@ function kiIndExtra(A, ind) {
         + '<div class="ki-nota">Ganancia por hora usa las horas de trabajo cargadas en cada orden. Demorados y entregas a tiempo usan la fecha de entrega estimada. Ambos datos se cargan en la pestaña Recepción y control de la orden.</div>';
 }
 
+// ====== KM26 · Agenda única: disponibilidad pública y solicitudes de turno desde la web ======
+let solicitudesCache = [], kaPub = {}, kaPubListo = false, kaInt = null, kaPrimera = true, kaUnsubs = [];
+function kaIso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function kaLibres(fecha) {
+    const ag = ktAgenda(), d = new Date(fecha + "T00:00:00"); if (!ag.dias.includes(d.getDay())) return [];
+    const ap = ktMin(ag.apertura), ci = ktMin(ag.cierre), dur = ag.duracion || 60, cap = Math.min(4, Math.max(1, ag.elevadores || 1));
+    const pd = ag.pausaDesde ? ktMin(ag.pausaDesde) : null, ph = ag.pausaHasta ? ktMin(ag.pausaHasta) : null, out = [];
+    const tur = turnosCache.filter(t => !["Cancelado", "No asistió"].includes(t.estado)).map(t => { const f = toDateSegura(t.fechaHora); return f ? { a: f.getHours() * 60 + f.getMinutes(), dia: kaIso(f), dur: t.duracion || dur } : null; }).filter(x => x && x.dia === fecha);
+    const pen = solicitudesCache.filter(s => s.estado === "Pendiente" && s.fecha === fecha).map(s => ktMin(s.hora));
+    for (let m = ap; m + dur <= ci; m += dur) {
+        if (pd !== null && ph !== null && m < ph && m + dur > pd) continue;
+        const ocup = tur.filter(t => t.a < m + dur && t.a + t.dur > m).length + pen.filter(h => h < m + dur && h + dur > m).length;
+        if (ocup < cap) out.push(String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"));
+    }
+    return out;
+}
+async function kaSync() {
+    if (!kaPubListo || !rolActual || !(rolActual === "admin" || rolActual === "recepcion")) return;
+    try {
+        const ag = ktAgenda(), hoy = new Date(), cap = Math.min(4, Math.max(1, ag.elevadores || 1)); hoy.setHours(0, 0, 0, 0);
+        const cfg = { elevadores: cap, duracion: ag.duracion || 60 };
+        if (ksEst(cfg) !== ksEst(kaPub._config ? { elevadores: kaPub._config.elevadores, duracion: kaPub._config.duracion } : null)) await _setDoc(doc(db, "agendaPublica", "_config"), Object.assign({ actualizado: serverTimestamp() }, cfg));
+        const vistos = new Set(["_config"]);
+        for (let i = 0; i < 31; i++) {
+            const d = new Date(hoy); d.setDate(d.getDate() + i); const f = kaIso(d), libres = kaLibres(f); vistos.add(f);
+            if (ksEst(libres) !== ksEst(kaPub[f] ? kaPub[f].libres : null)) await _setDoc(doc(db, "agendaPublica", f), { libres, actualizado: serverTimestamp() });
+        }
+        const hoyIso = kaIso(hoy);
+        for (const id of Object.keys(kaPub)) if (id !== "_config" && id < hoyIso) await _deleteDoc(doc(db, "agendaPublica", id));
+    } catch (e) { console.warn("Agenda pública:", e.message); }
+}
+function kaIniciar() {
+    kaDetener();
+    try { kaUnsubs.push(onSnapshot(collection(db, "agendaPublica"), (s) => { kaPub = {}; s.docs.forEach(d => { kaPub[d.id] = d.data(); }); kaPubListo = true; }, () => { })); } catch (e) { }
+    try {
+        kaUnsubs.push(onSnapshot(collection(db, "solicitudesTurno"), (s) => {
+            const antes = new Set(solicitudesCache.map(x => x.id)); solicitudesCache = s.docs.map(d => ({ id: d.id, ...d.data() }));
+            const nuevas = solicitudesCache.filter(x => x.estado === "Pendiente" && !antes.has(x.id));
+            if (!kaPrimera && nuevas.length) { try { khToast('<div><b>Nueva solicitud de turno</b><small>' + escapar(nuevas[0].nombre || "") + ' pidió turno desde la web.</small></div><button class="kh-b rojo" onclick="cambiarTab(\'turnos\');ktSolAbrir()">VER</button>', 9000); } catch (e) { } }
+            kaPrimera = false; ktSolRender(); kaSync();
+        }, () => { }));
+    } catch (e) { }
+    kaInt = setInterval(kaSync, 20000); setTimeout(kaSync, 4000);
+}
+function kaDetener() { clearInterval(kaInt); kaUnsubs.forEach(u => { try { u(); } catch (e) { } }); kaUnsubs = []; kaPubListo = false; kaPrimera = true; solicitudesCache = []; kaPub = {}; }
+function ktSolRender() {
+    const t = document.getElementById("tab-turnos"); if (!t) return;
+    let b = document.getElementById("ktSolBanner");
+    if (!b) { const ref = t.querySelector(".km-cl-barra") || t.querySelector(".km-cl-titulo"); if (!ref) return; b = document.createElement("div"); b.id = "ktSolBanner"; ref.parentNode.insertBefore(b, ref.nextSibling); }
+    const n = solicitudesCache.filter(s => s.estado === "Pendiente").length;
+    b.innerHTML = n ? `<div class="kts-ban"><span><b>${n} ${n === 1 ? "solicitud de turno" : "solicitudes de turno"}</b> desde la web esperando confirmación</span><button class="kh-b rojo" onclick="ktSolAbrir()">VER SOLICITUDES</button></div>` : "";
+    const m = document.getElementById("modalSolTurnos"); if (m) ktSolAbrir(true);
+}
+function ktSolTel(t) { return String(t || "").replace(/\D/g, "").slice(-10); }
+function ktSolFecha(s) { const d = new Date(s.fecha + "T" + s.hora + ":00"), t = d.toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" }); return t.charAt(0).toUpperCase() + t.slice(1) + " · " + s.hora + " hs"; }
+window.ktSolCerrar = function () { const d = document.getElementById("modalSolTurnos"); if (d) d.remove(); };
+window.ktSolAbrir = function (soloActualizar) {
+    const lista = solicitudesCache.filter(s => s.estado === "Pendiente").sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+    let d = document.getElementById("modalSolTurnos");
+    if (!d) { if (soloActualizar) return; d = document.createElement("div"); d.className = "overlay abierto"; d.id = "modalSolTurnos"; document.body.appendChild(d); }
+    d.innerHTML = `<div class="modal" style="max-width:640px"><button class="modal-cerrar-x" onclick="ktSolCerrar()" aria-label="Cerrar">✕</button><h3>Solicitudes de turno desde la web</h3>
+      ${lista.length ? lista.map(s => `<div class="kts-it"><div class="kts-cab"><b>${escapar(s.nombre || "")}</b><span>${escapar(ktSolFecha(s))}</span></div>
+        <div class="kts-dato">Tel.: <a href="https://wa.me/549${ktSolTel(s.telefono)}" target="_blank" rel="noopener">${escapar(s.telefono || "")}</a> · Servicio: ${escapar(s.servicio || "—")}</div>
+        <div class="kts-dato">Vehículo: ${escapar(s.patente || "sin patente")}${s.vehiculo ? " · " + escapar(s.vehiculo) : ""}</div>${s.observaciones ? `<div class="kts-dato">“${escapar(s.observaciones)}”</div>` : ""}
+        <div class="kts-bt"><button class="kh-b rojo" onclick="ktSolConfirmar('${s.id}')">CONFIRMAR TURNO</button><button class="kh-b" onclick="ktSolRechazar('${s.id}')">RECHAZAR</button></div></div>`).join("") : '<p style="color:#e4e4e8;font-size:16px">No hay solicitudes pendientes.</p>'}</div>`;
+};
+window.ktSolConfirmar = async function (id) {
+    const s = solicitudesCache.find(x => x.id === id); if (!s) return;
+    const f = new Date(s.fecha + "T" + s.hora + ":00"), ag = ktAgenda(); if (isNaN(f)) { alert("La fecha de la solicitud no es válida."); return; }
+    try {
+        let veh = s.patente ? vehiculosCache.find(v => kvNormPat(v.patente) === kvNormPat(s.patente)) : null;
+        let cli = veh ? clientesCache.find(c => c.id === veh.clienteId) : null; const tel = ktSolTel(s.telefono);
+        if (!cli && tel.length >= 8) cli = clientesCache.find(c => String(c.telefono || "").replace(/\D/g, "").slice(-10) === tel);
+        if (!cli) { const p = String(s.nombre || "").trim().split(/\s+/); const r = await addDoc(collection(db, "clientes"), { nombre: p.shift() || "Cliente web", apellido: p.join(" "), telefono: s.telefono || "", origen: "web", creado: serverTimestamp() }); cli = { id: r.id }; }
+        if (!veh && s.patente) { const r = await addDoc(collection(db, "vehiculos"), { clienteId: cli.id, patente: String(s.patente).toUpperCase(), marca: String(s.vehiculo || "").split(" ")[0] || "", modelo: String(s.vehiculo || "").split(" ").slice(1).join(" "), anio: null, creado: serverTimestamp() }); veh = { id: r.id }; }
+        await addDoc(collection(db, "turnos"), { clienteId: cli.id, vehiculoId: veh ? veh.id : null, fechaHora: f, servicio: s.servicio || "", servicioId: null, duracion: ag.duracion || 60, observaciones: (s.observaciones || "") + (s.observaciones ? " · " : "") + "Solicitado desde la web", mecanico: "", origen: "web", estado: "Pendiente", estadoHistorial: [{ estado: "Pendiente", fecha: new Date().toISOString(), usuario: kotUsuario() }], creado: serverTimestamp() });
+        await deleteDoc(doc(db, "solicitudesTurno", id)); // libera el lugar: ahora lo ocupa el turno
+        setTimeout(kaSync, 300);
+        window.mostrarToastExito("Turno confirmado");
+        window.open("https://wa.me/549" + tel + "?text=" + encodeURIComponent("Hola " + (s.nombre || "").split(" ")[0] + "! Te confirmamos tu turno en KM26 Performance: " + ktSolFecha(s) + ". ¡Te esperamos!"), "_blank");
+    } catch (e) { alert("No se pudo confirmar: " + e.message); }
+};
+window.ktSolRechazar = async function (id) {
+    const s = solicitudesCache.find(x => x.id === id); if (!s) return;
+    if (!confirm("¿Rechazar la solicitud de " + (s.nombre || "") + "? Se libera el horario.")) return;
+    try { await deleteDoc(doc(db, "solicitudesTurno", id)); setTimeout(kaSync, 300); window.open("https://wa.me/549" + ktSolTel(s.telefono) + "?text=" + encodeURIComponent("Hola " + (s.nombre || "").split(" ")[0] + "! No pudimos confirmar el turno que pediste en KM26 Performance (" + ktSolFecha(s) + "). ¿Te queda bien otro día u horario?"), "_blank"); } catch (e) { alert("No se pudo rechazar: " + e.message); }
+};
+
 function renderClientes(lista) {
     try { kmClRender(); } catch (e) { console.error("KM Clientes:", e); }
 
@@ -13505,6 +13600,7 @@ window.cambiarTab = function (tab) {
     if (tab === "reportes") { try { kiRender(true); } catch (e) { console.error("KM Informes:", e); } }
     try { khAlEntrar(tab); } catch (e) { console.error("Tutoriales:", e); }
     if (tab === "respaldo") { try { ksActCargar(); } catch (e) { } }
+    if (tab === "turnos") { try { ktSolRender(); } catch (e) { } }
 
     if (tab === "configuracion" && typeof renderFormConfiguracion === "function") {
         setTimeout(renderFormConfiguracion, 30);
