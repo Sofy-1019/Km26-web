@@ -12307,7 +12307,7 @@ window.ksActPintar = function () {
 
 // ---------- protección de sesión: cierre por inactividad ----------
 let ksUlt = Date.now(), ksInt = null, ksAvisado = false, ksEvt = false;
-function ksLimiteMs() { let rec = true; try { rec = localStorage.getItem("km26_recordar") !== "0"; } catch (e) { } return rec ? 8 * 3600 * 1000 : 30 * 60 * 1000; }
+function ksLimiteMs() { return 15 * 60 * 1000; } // cierre por inactividad: 15 minutos (con aviso 2 minutos antes)
 function ksMovio() { if (ksAvisado) return; ksUlt = Date.now(); }
 window.ksSeguir = function () { ksAvisado = false; ksUlt = Date.now(); const t = document.getElementById("khToast"); if (t) t.style.display = "none"; };
 function ksVigilar() {
@@ -12317,7 +12317,7 @@ function ksVigilar() {
     ksInt = setInterval(() => {
         const idle = Date.now() - ksUlt, lim = ksLimiteMs();
         if (idle > lim) { clearInterval(ksInt); ksAvisado = false; ksCerrando().finally(() => { signOut(auth); }); }
-        else if (idle > lim - 60000 && !ksAvisado) { ksAvisado = true; khToast('<div><b>Tu sesión está por cerrarse</b><small>Por seguridad se cierra por inactividad en 1 minuto.</small></div><button class="kh-b rojo" onclick="ksSeguir()">SEGUIR</button>', 0); }
+        else if (idle > lim - 120000 && !ksAvisado) { ksAvisado = true; khToast('<div><b>Tu sesión está por finalizar por inactividad.</b><small>¿Querés continuar trabajando?</small></div><div class="kh-of"><button class="kh-b rojo" onclick="ksSeguir()">CONTINUAR TRABAJANDO</button><button class="kh-b" onclick="cerrarSesion()">CERRAR SESIÓN</button></div>', 0); }
     }, 15000);
 }
 
