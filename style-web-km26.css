@@ -1542,3 +1542,17 @@ RESPONSIVE
 .ktw-enviar{ background:#d71920; border:none; color:#fff; justify-content:center; cursor:pointer; font-family:inherit; } .ktw-enviar:hover{ background:#b3141a; color:#fff; } .ktw-enviar:disabled{ opacity:.5; cursor:not-allowed; transform:none; box-shadow:none; }
 #ktwMsg{ margin:0; font-size:16px; color:#e4e4e8; } #ktwMsg.ok{ color:#2fdb6e; font-weight:700; } #ktwMsg.err{ color:#ff8a8a; }
 @media (max-width:640px){ .ktw-fila{ grid-template-columns:1fr; } }
+
+/* Lema de portada */
+.hero-lema{
+    font-size:22px;
+    font-weight:700;
+    color:#fff;
+    line-height:1.35;
+    margin:0 0 14px;
+    max-width:460px;
+}
+.hero-subtitulo{ color:#d0d0d0; }
+@media (max-width:768px){
+    .hero-lema{ font-size:19px; margin-left:auto; margin-right:auto; }
+}
