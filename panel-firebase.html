@@ -4870,6 +4870,50 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
 @media (max-width:900px){ .kc-cols2{ grid-template-columns:minmax(0,1fr); } .kc-rent{ grid-template-columns:repeat(2,minmax(0,1fr)); } .kc-tabs button span{ display:none; } .kc-tabs button svg{ width:26px; height:26px; } }
 @media (max-width:700px){ .kc-th{ display:none; } .kc-fila{ grid-template-columns:54px minmax(0,1fr) 98px; } .kc-fila .kc-t,.kc-fila .kc-m,.kc-fila .kc-ed{ display:none; } .kc-th.pend{ display:none; } .kc-fila.pend{ grid-template-columns:1fr 1fr; } .kc-fila.pend>*:nth-child(2){ grid-column:1/-1; } .kc-campo{ grid-template-columns:1fr; } .kc-kpi b{ font-size:23px; } .kc-kpi{ padding:10px; gap:8px; } .kc-kpi small{ font-size:14px; } .kc-kpi-i{ display:none; } .kc-medios{ grid-template-columns:1fr; } .kc-donut{ margin:0 auto; } }
 
+
+/* ====== Informes y Estadísticas ====== */
+.ki-filtro{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 14px; border:1px solid #3a3b41; border-radius:14px; background:linear-gradient(180deg,#1c1d21,#101113); margin-bottom:12px; color:#fff; font-size:17px; }
+.ki-filtro label{ margin:0; font-weight:600; color:#fff; font-size:17px; }
+.ki-filtro select,.ki-filtro input{ width:auto !important; min-width:150px; padding:9px 12px !important; font-size:16px !important; color:#fff !important; background:#0d0e10 !important; border:1px solid #3a3b41 !important; border-radius:10px !important; }
+.ki-apl{ margin-left:auto; display:flex; align-items:center; gap:8px; padding:10px 26px; border-radius:10px; border:1px solid #ff5a5a; background:linear-gradient(180deg,#e0141f,#8d0a12); color:#fff; font-weight:700; font-size:18px; cursor:pointer; font-family:inherit; box-shadow:0 0 14px rgba(215,25,32,.4); }
+#kiMsg{ color:#ff8a8a; font-size:16px; margin:-4px 2px 8px; }
+.ki-rango{ color:#d4d4d8; font-size:15.5px; margin:0 2px 10px; } .ki-rango b{ color:#fff; }
+.ki-kpis{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:12px; }
+.ki-kpi{ display:flex; align-items:center; gap:14px; padding:14px 16px; border-radius:14px; border:1px solid #2c2d33; min-width:0; }
+.ki-kpi>div{ min-width:0; } .ki-kpi small{ display:block; color:#f1f1f4; font-size:18px; font-weight:600; } .ki-kpi b{ display:block; color:#fff; font-size:31px; line-height:1.15; white-space:nowrap; }
+.ki-kpi-i{ width:48px; height:48px; flex:none; display:flex; align-items:center; justify-content:center; color:#fff; } .ki-kpi-i svg{ width:40px; height:40px; }
+.ki-kpi.ver{ background:linear-gradient(180deg,#14803a,#0a3d1d); border-color:#22c55e; } .ki-kpi.roj{ background:linear-gradient(180deg,#9b1218,#4a0709); border-color:#ef4444; } .ki-kpi.azu{ background:linear-gradient(180deg,#134a86,#0a2240); border-color:#3b82f6; }
+.ki-var{ display:flex; align-items:center; gap:5px; font-size:15px; color:#fff; flex-wrap:wrap; } .ki-var b{ display:inline !important; font-size:inherit !important; line-height:inherit !important; white-space:nowrap; } .ki-var svg{ width:18px; height:18px; } .ki-var i{ font-style:normal; color:#e4e4e7; } .ki-var.ok svg,.ki-var.ok b{ color:#6dfb9a; } .ki-var.mal svg,.ki-var.mal b{ color:#ff8d8d; } .ki-var.nd{ color:#e4e4e7; font-size:14.5px; }
+.ki-dif{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-bottom:12px; }
+.ki-dif>div{ border:1px solid #2c2d33; border-radius:12px; background:linear-gradient(180deg,#17181b,#0d0e10); padding:9px 12px; min-width:0; } .ki-dif small{ display:block; color:#d4d4d8; font-size:14.5px; } .ki-dif b{ display:block; color:#fff; font-size:22px; white-space:nowrap; } .ki-dif span{ color:#bdbdc4; font-size:13.5px; }
+.ki-r1{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:12px; margin-bottom:12px; align-items:stretch; }
+.ki-r2{ display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,.95fr); gap:12px; margin-bottom:12px; align-items:start; }
+.ki-panel{ border:1px solid #2c2d33; border-radius:14px; background:linear-gradient(180deg,#17181b,#0d0e10); padding:12px 14px; min-width:0; }
+.ki-pt{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px; } .ki-pt h3{ display:flex; align-items:center; gap:10px; margin:0; color:#fff; font-size:21px; } .ki-pt h3 svg{ width:24px; height:24px; color:#ff5a5a; }
+.ki-seg{ display:flex; gap:0; border:1px solid #3a3b41; border-radius:10px; overflow:hidden; } .ki-seg button{ background:#17181b; border:none; color:#fff; padding:7px 13px; font-size:15px; cursor:pointer; font-family:inherit; } .ki-seg button+button{ border-left:1px solid #3a3b41; } .ki-seg button.act{ background:linear-gradient(180deg,#e0141f,#8d0a12); font-weight:700; } .ki-seg button:disabled{ opacity:.4; cursor:not-allowed; }
+.ki-svg{ width:100%; height:auto; display:block; } .ki-dona{ width:190px; height:190px; flex:none; }
+.ki-donawrap{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; justify-content:center; } .ki-leyenda{ flex:1; min-width:230px; }
+.ki-leyenda>div{ display:grid; grid-template-columns:16px minmax(0,1fr) auto 62px; gap:8px; align-items:center; padding:5px 2px; border-bottom:1px solid #1e1f24; color:#fff; font-size:15.5px; } .ki-leyenda i{ width:14px; height:14px; border-radius:4px; } .ki-leyenda em{ font-style:normal; color:#d4d4d8; font-size:14px; } .ki-leyenda b{ text-align:right; }
+.ki-nota{ color:#cfcfd4; font-size:14.5px; margin-top:8px; line-height:1.4; } .ki-nota b{ color:#fff; }
+.ki-vacio{ color:#d4d4d8; font-size:16px; text-align:center; padding:30px 10px; }
+.ki-tabla{ color:#fff; font-size:15.5px; }
+.ki-th{ color:#cfcfd4; font-size:14px; padding:4px 4px 6px; border-bottom:1px solid #2c2d33; } .ki-fila{ padding:7px 4px; border-bottom:1px solid #1e1f24; }
+.ki-th,.ki-fila{ display:grid; gap:8px; align-items:center; } .ki-rk{ grid-template-columns:minmax(0,1.5fr) 44px minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr); } .ki-vh{ grid-template-columns:minmax(0,1.4fr) 62px minmax(0,1fr); }
+.ki-tabla .c{ text-align:center; } .ki-tabla .r{ text-align:right; } .ki-fila>span:first-child{ display:flex; align-items:center; gap:8px; min-width:0; } .ki-fila i{ width:12px; height:12px; border-radius:3px; flex:none; }
+.ki-fila small{ display:block; color:#cfcfd4; font-size:12.5px; } .ki-fila .pos{ color:#6dfb9a; } .ki-fila .neg{ color:#ff8d8d; } .ki-fila em.nd{ font-style:normal; color:#e4e4e7; font-size:13.5px; }
+.ki-fila u{ text-decoration:none; width:26px; height:26px; border-radius:50%; background:#2a2b30; border:1px solid #3a3b41; display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; flex:none; }
+.ki-vh .r{ position:relative; } .ki-vh .r s{ display:block; height:4px; border-radius:3px; background:#e0141f; margin-top:3px; margin-left:auto; }
+.ki-mas{ text-align:right; margin-top:6px; } .ki-mas a{ color:#ff8a8a; cursor:pointer; font-size:15px; font-weight:600; }
+.ki-ind{ display:grid; grid-template-columns:28px minmax(0,1fr) auto; gap:10px; align-items:center; padding:8px 2px; border-bottom:1px solid #1e1f24; color:#fff; font-size:16.5px; } .ki-ind svg{ width:24px; height:24px; color:#fff; } .ki-ind em{ font-style:normal; } .ki-ind b{ font-size:21px; white-space:nowrap; }
+.ki-reps{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; padding:10px; border:1px solid #6b1015; border-radius:14px; background:#0d0e10; }
+.ki-reps button{ display:flex; align-items:center; justify-content:center; gap:10px; padding:14px 8px; border-radius:12px; border:1px solid #3a3b41; background:linear-gradient(180deg,#2a2b30,#141517); color:#fff; font-size:17px; font-weight:600; cursor:pointer; font-family:inherit; } .ki-reps svg{ width:24px; height:24px; flex:none; }
+.ki-reps .roj{ background:linear-gradient(180deg,#e0141f,#8d0a12); border-color:#ff5a5a; } .ki-reps .ver{ background:linear-gradient(180deg,#22c55e,#0f7a35); border-color:#4ade80; }
+.ki-exp{ display:grid; grid-template-columns:minmax(0,1fr) 90px 90px; gap:8px; align-items:center; padding:9px 0; border-bottom:1px solid #26272c; color:#fff; font-size:17px; }
+@media (max-width:1500px){ .ki-kpi{ gap:10px; padding:12px; } .ki-kpi b{ font-size:25px; } .ki-kpi-i,.ki-kpi-i svg{ width:34px; height:34px; } .ki-r2{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .ki-r2>:first-child{ grid-column:1/-1; } }
+@media (max-width:1250px){ .ki-kpi b{ font-size:30px; } .ki-kpis{ grid-template-columns:repeat(2,minmax(0,1fr)); } .ki-r1{ grid-template-columns:minmax(0,1fr); } .ki-dif{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:900px){ .ki-r2{ grid-template-columns:minmax(0,1fr); } .ki-apl{ margin-left:0; width:100%; justify-content:center; } .ki-filtro select,.ki-filtro input{ flex:1; min-width:130px; } }
+@media (max-width:700px){ .ki-kpi b{ font-size:26px !important; } .ki-dif{ grid-template-columns:repeat(2,minmax(0,1fr)); } .ki-kpi b{ font-size:26px; } .ki-oc{ display:none; } .ki-rk{ grid-template-columns:minmax(0,1.4fr) 38px minmax(0,1fr) minmax(0,1fr); } }
+@media (max-width:520px){ .ki-kpis{ grid-template-columns:minmax(0,1fr); } .ki-pt h3{ font-size:19px; } .ki-dona{ width:170px; height:170px; } }
 </style>
 </head>
 
@@ -6572,6 +6616,20 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
     </section>
 
     <section class="seccion" id="tab-reportes">
+        <div class="km-cl-titulo">Informes y Estadísticas<small>Análisis de la gestión, servicios, ingresos y rentabilidad</small></div>
+        <div class="ki-filtro">
+            <label for="kiPer">Período:</label>
+            <select id="kiPer" onchange="kiPeriodo(this.value)">
+                <option value="hoy">Hoy</option><option value="7d">Últimos 7 días</option><option value="30d" selected>Últimos 30 días</option><option value="mes">Este mes</option><option value="mesant">Mes anterior</option><option value="anio">Este año</option><option value="custom">Período personalizado</option>
+            </select>
+            <label for="kiDesde">Desde:</label><input type="date" id="kiDesde" onchange="kiFechaMano()">
+            <label for="kiHasta">Hasta:</label><input type="date" id="kiHasta" onchange="kiFechaMano()">
+            <button class="ki-apl" onclick="kiAplicar()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Aplicar</button>
+        </div>
+        <div id="kiMsg"></div>
+        <div id="kiCont"></div>
+
+        <div id="kiViejo" style="display:none;">
 
         <div class="fila-titulo">
             <div>
@@ -6690,6 +6748,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
         <div class="fila-titulo" style="margin-top:8px;"><h2 style="font-size:16px;">🚗 Vehículos atendidos en el período</h2></div>
         <div id="repListaVehiculos"></div>
 
+    </div>
     </section>
 
     <section class="seccion" id="tab-respaldo">
@@ -7641,6 +7700,16 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
     </div>
 </div>
 
+<div class="overlay" id="modalInformesExp">
+    <div class="modal" style="max-width:480px;">
+        <button class="modal-cerrar-x" onclick="document.getElementById('modalInformesExp').classList.remove('abierto')" title="Cerrar" aria-label="Cerrar">✕</button>
+        <h3>Exportar informes</h3>
+        <p style="font-size:15px;color:#d4d4d8;margin:0 0 8px;">Se descargan con el período que tenés aplicado. PDF: en la ventana elegí "Guardar como PDF". Excel: archivo CSV que abre directo en Excel.</p>
+        <div id="kiExpLista"></div>
+        <div class="modal-botones"><button class="btn-cancelar" onclick="document.getElementById('modalInformesExp').classList.remove('abierto')">Cerrar</button></div>
+    </div>
+</div>
+
 <div class="overlay" id="modalQRVehiculo">
     <div class="modal" style="text-align:center;">
         <button class="modal-cerrar-x" onclick="cerrarModales()" title="Cerrar" aria-label="Cerrar">✕</button>
@@ -7847,6 +7916,9 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
 
         <label>Categoría (opcional)</label>
         <input type="text" id="mCategoria" placeholder="Reparación, Repuestos, Proveedores, Servicios...">
+
+        <label>Orden de trabajo (opcional · para calcular el margen en Informes)</label>
+        <select id="mOrdenCosto"><option value="">Sin orden</option></select>
 
         <div class="modal-fila-2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
             <div>
@@ -9033,6 +9105,7 @@ function kmClRenderAhora() {
     try { kpRenderSiActiva(); } catch (e) { console.error("KM Presupuestos:", e); }
     try { kfRenderSiActiva(); } catch (e) { console.error("KM Facturación:", e); }
     try { kcRenderSiActiva(); } catch (e) { console.error("KM Caja:", e); }
+    try { kiRenderSiActiva(); } catch (e) { console.error("KM Informes:", e); }
     const elItems = document.getElementById("kmClItems");
     if (!elItems) return;
 
@@ -11248,6 +11321,383 @@ window.knAgregarVeh = function () {
 window.ktmVehNuevo = function () { if (!ktCli) { const m = document.getElementById("ktmMsg"); m.textContent = "Elegí primero el cliente."; m.style.color = "#ff8a8a"; return; } document.getElementById("ktmVeh").value = "__nueva"; document.getElementById("ktmNuevoBox").style.display = "block"; document.getElementById("ktmPatente").focus(); };
 window.kpmVehNuevo = function () { if (!kpCli) { const m = document.getElementById("kpmMsg"); m.textContent = "Elegí primero el cliente."; m.style.color = "#ff8a8a"; return; } document.getElementById("kpmVeh").value = "__nueva"; document.getElementById("kpmNuevoBox").style.display = "block"; document.getElementById("kpmPatente").focus(); };
 
+// ====== KM26 · Módulo Informes y Estadísticas ======
+const KI_CATS = ["Cambio de aceite y filtros", "Mantenimiento general", "Frenos", "Suspensión", "Distribución", "Diagnóstico electrónico", "Aire acondicionado", "Diálisis de cajas automáticas", "Limpieza de tapizados", "Otros servicios"];
+const KI_COL = { "Cambio de aceite y filtros": "#3b82f6", "Mantenimiento general": "#14b8a6", "Frenos": "#ef4444", "Suspensión": "#f59e0b", "Distribución": "#fb923c", "Diagnóstico electrónico": "#ec4899", "Aire acondicionado": "#22c55e", "Diálisis de cajas automáticas": "#06b6d4", "Limpieza de tapizados": "#a855f7", "Otros servicios": "#9ca3af" };
+const KI_KW = [
+    ["Diálisis de cajas automáticas", ["dialisis", "caja autom", "atf", "caja de cambio autom"]],
+    ["Distribución", ["distribuc", "tensor", "kit de dist"]],
+    ["Frenos", ["fren", "pastilla", "disco", "tambor", "zapata"]],
+    ["Suspensión", ["suspens", "amortigu", "rotula", "bieleta", "parrilla", "buje", "espiral", "tren delantero", "alineac", "extremo", "cazoleta"]],
+    ["Aire acondicionado", ["aire acond", "a/a", "climatiz", "gas refrig", "compresor", "aire"]],
+    ["Diagnóstico electrónico", ["diagnos", "escaner", "scanner", "electron", "computadora", "sensor", "inyecci", "falla"]],
+    ["Limpieza de tapizados", ["tapiz", "limpieza", "lavado", "interior"]],
+    ["Cambio de aceite y filtros", ["aceite", "filtro", "service"]],
+    ["Mantenimiento general", ["mantenimiento", "revision", "puesta a punto", "bateria", "lampara", "limpiaparabrisas", "correa", "bujia", "refrigerante", "control"]]
+];
+const KII = {
+    coins: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>',
+    minus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M7 12h10"/></svg>',
+    bars: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+    pct: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 16l8-8"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/></svg>',
+    wrench: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 005 5L21 13l-8 8-3-3 8-8z" transform="scale(.8) translate(2 2)"/><path d="M3 21l6-6"/></svg>',
+    cup: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4v1a3 3 0 003 3M16 6h4v1a3 3 0 01-3 3M12 13v4M8 21h8M10 17h4"/></svg>',
+    car: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 01-2-2v-2a2 2 0 01.4-1.2L5.5 8.5A2 2 0 017.2 7.5h9.6a2 2 0 011.7 1l2.1 3.3a2 2 0 01.4 1.2v2a2 2 0 01-2 2M5 17v2M19 17v2"/><circle cx="7.5" cy="14" r=".6"/><circle cx="16.5" cy="14" r=".6"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>',
+    doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+    users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5M16 4.5a3.5 3.5 0 010 7M22 21c0-3-1.7-5-4.5-6"/></svg>',
+    dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>',
+    up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+    down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>'
+};
+
+let kiPer = "30d", kiR = null, kiVista = "sem", kiVehModo = "marca", kiRank = "ingresos", kiVehTodos = false, kiTimer = null;
+
+// ---------- fechas ----------
+function kiYmd(d) { const p = n => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); }
+function kiParse(s) { const q = String(s || "").split("-"); return q.length === 3 ? new Date(+q[0], +q[1] - 1, +q[2]) : null; }
+function kiFin(d) { const x = new Date(d); x.setHours(23, 59, 59, 999); return x; }
+function kiIni(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
+function kiF(d) { const p = n => String(n).padStart(2, "0"); return d ? p(d.getDate()) + "/" + p(d.getMonth() + 1) + "/" + d.getFullYear() : "—"; }
+function kiFH(d) { const p = n => String(n).padStart(2, "0"); return d ? kiF(d) + " " + p(d.getHours()) + ":" + p(d.getMinutes()) : "—"; }
+function kiPreset(per) {
+    const h = kiIni(new Date()); let d = new Date(h), e = new Date(h);
+    if (per === "7d") d.setDate(d.getDate() - 6);
+    else if (per === "30d") d.setDate(d.getDate() - 29);
+    else if (per === "mes") d = new Date(h.getFullYear(), h.getMonth(), 1);
+    else if (per === "mesant") { d = new Date(h.getFullYear(), h.getMonth() - 1, 1); e = new Date(h.getFullYear(), h.getMonth(), 0); }
+    else if (per === "anio") d = new Date(h.getFullYear(), 0, 1);
+    return { d, h: kiFin(e) };
+}
+function kiN(x) { return Number(x) || 0; }
+function kiPlata(n) { return formatoPlata(n); }
+function kiNum(n) { return Math.round(kiN(n)).toLocaleString("es-AR"); }
+function kiDec(n) { return Number(n).toLocaleString("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
+function kiFechaDe(campo) {
+    if (typeof campo === "string" && campo.length === 10) return kiParse(campo) ? new Date(campo + "T12:00:00") : null;
+    return toDateSegura(campo);
+}
+function kiEn(f, r) { return !!f && f >= r.d && f <= r.h; }
+
+// ---------- clasificación de servicios ----------
+function kiNorm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+function kiCat(t) {
+    const c = KI_CATS.find(k => k === t.categoria); if (c) return c;
+    const txt = kiNorm((t.descripcion || "") + " " + (t.nombre || "") + " " + (t.servicio || ""));
+    for (const [cat, kws] of KI_KW) { if (kws.some(k => txt.includes(k))) return cat; }
+    return "Otros servicios";
+}
+function kiPesos(o) {
+    const w = {}; let tr = 0, rep = 0;
+    (o.trabajos || []).forEach(t => { const c = kiN(t.cantidad) || 1; const v = (kiN(t.precio) + kiN(t.manoObra)) * c; const k = kiCat(t); w[k] = (w[k] || 0) + v; tr += v; });
+    (o.repuestosOrden || []).forEach(r => { rep += (kiN(r.cantidad) || 1) * kiN(r.precio); });
+    if (tr > 0 && rep > 0) Object.keys(w).forEach(k => { w[k] += rep * w[k] / tr; });
+    else if (tr <= 0 && rep > 0) w["Otros servicios"] = rep;
+    let tot = 0; Object.keys(w).forEach(k => tot += w[k]);
+    const cats = (o.trabajos || []).map(kiCat);
+    return { w, tot, cats: cats.length ? Array.from(new Set(cats)) : ["Otros servicios"] };
+}
+
+// ---------- cálculo central ----------
+function kiVehDe(o) { return vehiculosCache.find(x => x.id === o.vehiculoId) || {}; }
+function kiClienteIdDe(o) { const v = kiVehDe(o); return v.clienteId || o.clienteId || null; }
+function kiFinDe(o) {
+    const h = o.estadoHistorial || [];
+    const e = h.slice().reverse().find(x => x.estado === "Finalizada" || x.estado === "Entregado");
+    if (e && e.fecha) { const d = new Date(e.fecha); if (!isNaN(d)) return d; }
+    return o.fechaFinalizacion ? kiFechaDe(o.fechaFinalizacion) : null;
+}
+function kiIniDe(o) {
+    const d = kotFechaIngreso(o); if (d) return d;
+    const h = (o.estadoHistorial || [])[0]; return h && h.fecha ? new Date(h.fecha) : null;
+}
+
+function kiCalc(r) {
+    const caja = cajaCache.map(m => ({ m, f: toDateSegura(m.fecha) })).filter(x => kiEn(x.f, r));
+    const ing = caja.filter(x => x.m.tipo === "Ingreso"), egr = caja.filter(x => x.m.tipo === "Egreso");
+    const tIng = ing.reduce((s, x) => s + kiN(x.m.monto), 0), tEgr = egr.reduce((s, x) => s + kiN(x.m.monto), 0);
+    const res = tIng - tEgr;
+    const marg = tIng > 0 && tEgr > 0 ? res / tIng * 100 : null;
+
+    // ingresos y costos por servicio (reparto proporcional de cada cobro / egreso vinculado a una orden)
+    const rev = {}, cost = {}, ots = {}; KI_CATS.forEach(k => { rev[k] = 0; cost[k] = 0; ots[k] = new Set(); });
+    const cachePes = {};
+    const pes = o => cachePes[o.id] || (cachePes[o.id] = kiPesos(o));
+    ing.forEach(x => {
+        const o = x.m.ordenId ? ordenesTrabajoCache.find(y => y.id === x.m.ordenId) : null; const monto = kiN(x.m.monto);
+        if (!o) { rev["Otros servicios"] += monto; return; }
+        const p = pes(o);
+        if (p.tot > 0) Object.keys(p.w).forEach(k => { rev[k] += monto * p.w[k] / p.tot; }); else rev["Otros servicios"] += monto;
+        p.cats.forEach(k => ots[k].add(o.id));
+    });
+    egr.forEach(x => {
+        const o = x.m.ordenId ? ordenesTrabajoCache.find(y => y.id === x.m.ordenId) : null; if (!o) return; const monto = kiN(x.m.monto), p = pes(o);
+        if (p.tot > 0) Object.keys(p.w).forEach(k => { cost[k] += monto * p.w[k] / p.tot; }); else cost["Otros servicios"] += monto;
+    });
+    const servicios = KI_CATS.map(k => ({ cat: k, ing: rev[k], costo: cost[k], cant: ots[k].size, margen: cost[k] > 0 ? rev[k] - cost[k] : null, color: KI_COL[k] })).filter(s => s.ing > 0.5 || s.cant > 0);
+
+    // órdenes del período
+    const otsCreadas = ordenesTrabajoCache.filter(o => kiEn(kiIniDe(o), r));
+    const atendidas = otsCreadas.filter(o => { const e = kotEstado(o); return e !== "Borrador" && e !== "Cancelada"; });
+    const finalizadas = ordenesTrabajoCache.filter(o => kotEstado(o) === "Finalizada" && kiEn(kiFinDe(o), r));
+    const tiempos = finalizadas.map(o => { const a = kiIniDe(o), b = kiFinDe(o); return a && b && b > a ? b - a : null; }).filter(x => x !== null);
+    const tProm = tiempos.length ? tiempos.reduce((s, x) => s + x, 0) / tiempos.length : null;
+    const turnos = turnosCache.filter(t => kiEn(kiFechaDe(t.fecha), r));
+    const clIds = new Set(); atendidas.forEach(o => { const c = kiClienteIdDe(o); if (c) clIds.add(c); });
+    const vIds = new Set(atendidas.map(o => o.vehiculoId).filter(Boolean));
+
+    // vehículos
+    const marcas = {}, modelos = {};
+    atendidas.forEach(o => {
+        const v = kiVehDe(o); const ma = (v.marca || "").trim(), mo = (v.modelo || "").trim();
+        const km = ma ? ma.charAt(0).toUpperCase() + ma.slice(1) : "Sin datos";
+        marcas[km] = (marcas[km] || 0) + 1;
+        const kmo = (ma || mo) ? ((ma ? ma.charAt(0).toUpperCase() + ma.slice(1) : "") + " " + mo).trim() : "Sin datos";
+        modelos[kmo] = (modelos[kmo] || 0) + 1;
+    });
+
+    // administración
+    const presup = presupuestosCache.filter(p => p.estado !== "Borrador" && kiEn(kpFecha(p), r));
+    const presTot = presup.reduce((s, p) => { try { return s + kpTot(p).total; } catch (e) { return s; } }, 0);
+    const facts = facturasCache.filter(f => f.estado === "Facturada" && kiEn(kiFechaDe(f.fechaEmision), r));
+    const factTot = facts.reduce((s, f) => s + kiN(f.importeTotal), 0);
+    const pend = ordenesTrabajoCache.filter(o => ["En diagnóstico", "Esperando autorización", "En reparación", "Lista para entregar"].includes(kotEstado(o))).length;
+
+    return { ing, egr, tIng, tEgr, res, marg, servicios, otsCreadas, atendidas, finalizadas, tProm, nTiempos: tiempos.length, turnos, clIds, vIds, marcas, modelos, presup, presTot, facts, factTot, pend };
+}
+function kiPrevio(r) {
+    const dias = Math.round((kiIni(r.h) - kiIni(r.d)) / 86400000) + 1;
+    const h = kiFin(new Date(r.d.getFullYear(), r.d.getMonth(), r.d.getDate() - 1));
+    const d = kiIni(new Date(h.getFullYear(), h.getMonth(), h.getDate() - dias + 1));
+    return { d, h };
+}
+
+// ---------- evolución ----------
+function kiBuckets(r, vista) {
+    const b = [], MES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+    if (vista === "dia") {
+        for (let x = new Date(r.d); x <= r.h; x = new Date(x.getFullYear(), x.getMonth(), x.getDate() + 1)) b.push({ d: kiIni(x), e: kiFin(x), l1: String(x.getDate()).padStart(2, "0") + "/" + String(x.getMonth() + 1).padStart(2, "0"), l2: "", tip: kiF(x) });
+    } else if (vista === "mes") {
+        let x = new Date(r.d.getFullYear(), r.d.getMonth(), 1);
+        while (x <= r.h) { const e = new Date(x.getFullYear(), x.getMonth() + 1, 0); b.push({ d: x < r.d ? kiIni(r.d) : kiIni(x), e: e > r.h ? r.h : kiFin(e), l1: MES[x.getMonth()], l2: String(x.getFullYear()), tip: MES[x.getMonth()] + " " + x.getFullYear() }); x = new Date(x.getFullYear(), x.getMonth() + 1, 1); }
+    } else {
+        let x = kiIni(r.d), i = 1;
+        while (x <= r.h) {
+            const dow = (x.getDay() + 6) % 7; let e = new Date(x.getFullYear(), x.getMonth(), x.getDate() + (6 - dow)); if (e > r.h) e = new Date(r.h);
+            const l2 = x.getDate() + (x.getMonth() === e.getMonth() ? "–" + e.getDate() + " " + MES[e.getMonth()] : " " + MES[x.getMonth()] + "–" + e.getDate() + " " + MES[e.getMonth()]);
+            b.push({ d: kiIni(x), e: kiFin(e), l1: "Sem " + i, l2, tip: kiF(x) + " al " + kiF(e) }); i++;
+            x = new Date(e.getFullYear(), e.getMonth(), e.getDate() + 1);
+        }
+    }
+    return b;
+}
+function kiNice(max) { if (max <= 0) return { top: 100, step: 25 }; const raw = max / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / mag; const s = (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * mag; return { top: Math.ceil(max / s) * s, step: s }; }
+
+function kiLineaSvg(vals, bks) {
+    const W = 640, H = 250, L = 92, R = 44, T = 30, B = 52, iw = W - L - R, ih = H - T - B;
+    const max = Math.max.apply(null, vals.concat([0])), nz = kiNice(max);
+    const n = vals.length, X = i => L + (n === 1 ? iw / 2 : iw * i / (n - 1)), Y = v => T + ih - ih * v / nz.top;
+    let g = "";
+    for (let v = 0; v <= nz.top + 0.1; v += nz.step) { g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2c2d33"/><text x="${L - 8}" y="${Y(v) + 5}" text-anchor="end" fill="#d4d4d8" font-size="14">${kiNum(v)}</text>`; }
+    const pts = vals.map((v, i) => [X(i), Y(v)]);
+    const linea = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+    const area = n > 1 ? linea + ` L${X(n - 1).toFixed(1)} ${Y(0)} L${X(0).toFixed(1)} ${Y(0)} Z` : "";
+    const paso = Math.ceil(n / 8); let xl = "";
+    bks.forEach((b, i) => { if (i % paso && i !== n - 1) return; if (i !== n - 1 && n - 1 - i < paso && paso > 1) return; const an = i === n - 1 && n > 1 ? "end" : (i === 0 && n > 1 ? "start" : "middle"); xl += `<text x="${X(i)}" y="${H - 28}" text-anchor="${an}" fill="#fff" font-size="14" font-weight="700">${escapar(b.l1)}</text>` + (b.l2 ? `<text x="${X(i)}" y="${H - 10}" text-anchor="${an}" fill="#c4c4ca" font-size="12.5">${escapar(b.l2)}</text>` : ""); });
+    let mi = 0; vals.forEach((v, i) => { if (v >= vals[mi]) mi = i; });
+    const dots = pts.map((p, i) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${n > 40 ? 2.5 : 5}" fill="#111" stroke="#ff3b3b" stroke-width="2.5"><title>${escapar(bks[i].tip)}: ${kiPlata(vals[i])}</title></circle>`).join("");
+    let badge = "";
+    if (max > 0) { const txt = kiNum(vals[mi]), bw = txt.length * 9.5 + 22, bx = Math.min(Math.max(pts[mi][0] - bw / 2, L), W - R - bw), by = Math.max(pts[mi][1] - 36, 2); badge = `<g><rect x="${bx}" y="${by}" width="${bw}" height="25" rx="6" fill="#d11a22"/><text x="${bx + bw / 2}" y="${by + 18}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">$ ${txt}</text></g>`; }
+    return `<svg viewBox="0 0 ${W} ${H}" class="ki-svg" role="img" aria-label="Evolución de ingresos"><defs><linearGradient id="kiGr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ef2b2b" stop-opacity=".6"/><stop offset="1" stop-color="#ef2b2b" stop-opacity=".05"/></linearGradient></defs>${g}${area ? `<path d="${area}" fill="url(#kiGr)"/>` : ""}<path d="${linea}" fill="none" stroke="#ff3b3b" stroke-width="3" stroke-linejoin="round"/>${dots}${badge}${xl}</svg>`;
+}
+
+function kiDonaSvg(items, total) {
+    const R = 70, C = 2 * Math.PI * R; let off = 0, seg = "";
+    items.forEach(s => { const len = C * s.ing / total; seg += `<circle cx="100" cy="100" r="${R}" fill="none" stroke="${s.color}" stroke-width="32" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 100 100)"><title>${escapar(s.cat)}: ${kiPlata(s.ing)} (${kiDec(s.ing / total * 100)}%)</title></circle>`; off += len; });
+    return `<svg viewBox="0 0 200 200" class="ki-dona" role="img" aria-label="Ingresos por servicios"><circle cx="100" cy="100" r="${R}" fill="none" stroke="#25262b" stroke-width="32"/>${seg}<text x="100" y="98" text-anchor="middle" fill="#fff" font-size="${Math.min(19, Math.floor(104 / (kiPlata(total).length * 0.62)))}" font-weight="700">${kiPlata(total)}</text><text x="100" y="118" text-anchor="middle" fill="#c4c4ca" font-size="12">cobrado</text></svg>`;
+}
+
+// ---------- tiempos ----------
+function kiDur(ms) {
+    if (ms === null) return "Sin datos";
+    const min = Math.round(ms / 60000); if (min < 60) return min + " min";
+    const h = Math.floor(min / 60), m = min % 60; if (h < 24) return h + " h" + (m ? " " + m + " min" : "");
+    const d = Math.floor(h / 24), hh = h % 24; return d + " d" + (hh ? " " + hh + " h" : "");
+}
+
+// ---------- interfaz ----------
+function kiVarHtml(act, ant, malSube) {
+    if (!(ant > 0)) return `<span class="ki-var nd">Sin período anterior comparable</span>`;
+    const p = (act - ant) / ant * 100, sube = p >= 0, bueno = malSube ? !sube : sube;
+    return `<span class="ki-var ${bueno ? "ok" : "mal"}">${sube ? KII.up : KII.down}<b>${sube ? "+" : ""}${kiDec(p)}%</b> <i>vs. período anterior</i></span>`;
+}
+function kiVarPP(a, b) {
+    if (a === null || b === null) return `<span class="ki-var nd">${a === null ? "Cargá egresos para calcularla" : "Sin período anterior comparable"}</span>`;
+    const d = a - b, sube = d >= 0;
+    return `<span class="ki-var ${sube ? "ok" : "mal"}">${sube ? KII.up : KII.down}<b>${sube ? "+" : ""}${kiDec(d)} pp</b> <i>vs. período anterior</i></span>`;
+}
+
+function kiAsegurar() {
+    if (!kiR) { const p = kiPreset(kiPer); kiR = p; const a = document.getElementById("kiDesde"), b = document.getElementById("kiHasta"); if (a) a.value = kiYmd(p.d); if (b) b.value = kiYmd(p.h); }
+}
+window.kiPeriodo = function (v) {
+    kiPer = v; document.getElementById("kiMsg").textContent = "";
+    if (v !== "custom") { const p = kiPreset(v); document.getElementById("kiDesde").value = kiYmd(p.d); document.getElementById("kiHasta").value = kiYmd(p.h); kiR = p; kiRender(true); }
+};
+window.kiFechaMano = function () { kiPer = "custom"; document.getElementById("kiPer").value = "custom"; };
+window.kiAplicar = function () {
+    const a = kiParse(document.getElementById("kiDesde").value), b = kiParse(document.getElementById("kiHasta").value), m = document.getElementById("kiMsg");
+    if (!a || !b) { m.textContent = "Elegí las dos fechas (desde y hasta)."; return; }
+    if (a > b) { m.textContent = "La fecha 'Desde' no puede ser posterior a 'Hasta'."; return; }
+    m.textContent = ""; kiR = { d: kiIni(a), h: kiFin(b) }; kiRender(true);
+};
+window.kiSetVista = function (v) { kiVista = v; kiRender(true); };
+window.kiSetRank = function (v) { kiRank = v; kiRender(true); };
+window.kiSetVeh = function (v) { kiVehModo = v; kiVehTodos = false; kiRender(true); };
+window.kiVerTodos = function () { kiVehTodos = !kiVehTodos; kiRender(true); };
+
+function kiRender(ahora) { clearTimeout(kiTimer); if (ahora) return kiRenderAhora(); kiTimer = setTimeout(kiRenderAhora, 120); }
+function kiRenderSiActiva() { const t = document.getElementById("tab-reportes"); if (t && t.classList.contains("activa")) kiRender(false); }
+
+function kiRenderAhora() {
+    const cont = document.getElementById("kiCont"); if (!cont) return;
+    kiAsegurar();
+    const r = kiR, p = kiPrevio(r), A = kiCalc(r), B = kiCalc(p);
+    const dias = Math.round((kiIni(r.h) - kiIni(r.d)) / 86400000) + 1;
+    if (kiVista === "dia" && dias > 92) kiVista = "sem";
+
+    // KPIs
+    const kpis = `<div class="ki-kpis">
+        <div class="ki-kpi ver"><span class="ki-kpi-i">${KII.coins}</span><div><small>Ingresos</small><b>${kiPlata(A.tIng)}</b>${kiVarHtml(A.tIng, B.tIng, false)}</div></div>
+        <div class="ki-kpi roj"><span class="ki-kpi-i">${KII.minus}</span><div><small>Egresos</small><b>${kiPlata(A.tEgr)}</b>${kiVarHtml(A.tEgr, B.tEgr, true)}</div></div>
+        <div class="ki-kpi ver"><span class="ki-kpi-i">${KII.bars}</span><div><small>Resultado</small><b>${kiPlata(A.res)}</b>${kiVarHtml(A.res, B.res, false)}</div></div>
+        <div class="ki-kpi azu" title="Resultado dividido ingresos, sobre los egresos registrados en Caja. Si no hay egresos cargados no se calcula."><span class="ki-kpi-i">${KII.pct}</span><div><small>Rentabilidad</small><b>${A.marg === null ? "—" : kiDec(A.marg) + "%"}</b>${kiVarPP(A.marg, B.marg)}</div></div>
+    </div>`;
+
+    // evolución
+    const bks = kiBuckets(r, kiVista), vals = bks.map(b => A.ing.filter(x => x.f >= b.d && x.f <= b.e).reduce((s, x) => s + kiN(x.m.monto), 0));
+    let mejor = 0; vals.forEach((v, i) => { if (v > vals[mejor]) mejor = i; });
+    const vb = (k, t) => `<button class="${kiVista === k ? "act" : ""}" onclick="kiSetVista('${k}')"${k === "dia" && dias > 92 ? " disabled title='Rango muy largo para ver por día'" : ""}>${t}</button>`;
+    const evo = `<div class="ki-panel"><div class="ki-pt"><h3>${KII.bars}Evolución de ingresos</h3><div class="ki-seg">${vb("dia", "Diario")}${vb("sem", "Semanal")}${vb("mes", "Mensual")}</div></div>
+        ${A.tIng > 0 ? kiLineaSvg(vals, bks) : '<div class="ki-vacio">No hay ingresos cobrados en este período.</div>'}
+        <div class="ki-nota">Cobrado en el período: <b>${kiPlata(A.tIng)}</b>${A.tIng > 0 ? ` · Mejor ${kiVista === "dia" ? "día" : kiVista === "mes" ? "mes" : "semana"}: <b>${escapar(bks[mejor].tip)}</b> (${kiPlata(vals[mejor])})` : ""}</div></div>`;
+
+    // dona
+    const sv = A.servicios.filter(s => s.ing > 0.5).sort((a, b) => b.ing - a.ing), totS = sv.reduce((s, x) => s + x.ing, 0);
+    const dona = `<div class="ki-panel"><div class="ki-pt"><h3>${KII.wrench}Ingresos por servicios</h3></div>
+        ${totS > 0 ? `<div class="ki-donawrap">${kiDonaSvg(sv, totS)}<div class="ki-leyenda">${sv.map(s => `<div><i style="background:${s.color}"></i><span>${escapar(s.cat)}</span><em>${kiPlata(s.ing)}</em><b>${kiDec(s.ing / totS * 100)}%</b></div>`).join("")}</div></div>` : '<div class="ki-vacio">Todavía no hay cobros para repartir por servicio.</div>'}</div>`;
+
+    // ranking
+    const rk = A.servicios.slice().sort((a, b) => kiRank === "margen" ? ((b.margen === null ? -Infinity : b.margen) - (a.margen === null ? -Infinity : a.margen)) : b.ing - a.ing);
+    const rank = `<div class="ki-panel"><div class="ki-pt"><h3>${KII.cup}Servicios más rentables</h3><div class="ki-seg"><button class="${kiRank === "ingresos" ? "act" : ""}" onclick="kiSetRank('ingresos')">Por ingresos</button><button class="${kiRank === "margen" ? "act" : ""}" onclick="kiSetRank('margen')">Por margen</button></div></div>
+        ${rk.length ? `<div class="ki-tabla"><div class="ki-th ki-rk"><span>Servicio</span><span class="c">Trab.</span><span class="r">Ingresos</span><span class="r ki-oc">Costos</span><span class="r">Margen</span></div>
+        ${rk.map(s => `<div class="ki-fila ki-rk"><span><i style="background:${s.color}"></i>${escapar(s.cat)}</span><span class="c">${s.cant}</span><span class="r">${kiPlata(s.ing)}</span><span class="r ki-oc">${s.costo > 0 ? kiPlata(s.costo) : "—"}</span><span class="r">${s.margen === null ? '<em class="nd" title="Falta cargar costos (egresos vinculados a una orden)">No disponible</em>' : `<b class="${s.margen >= 0 ? "pos" : "neg"}">${kiPlata(s.margen)}</b><small>${s.ing > 0 ? kiDec(s.margen / s.ing * 100) + "%" : ""}</small>`}</span></div>`).join("")}</div>
+        <div class="ki-nota">El margen sale de los egresos que cargues en Caja eligiendo la orden de trabajo. Sin costos cargados no se inventa: figura "No disponible".</div>` : '<div class="ki-vacio">Sin servicios cobrados en este período.</div>'}</div>`;
+
+    // vehículos
+    const fuente = kiVehModo === "marca" ? A.marcas : A.modelos, totV = Object.keys(fuente).reduce((s, k) => s + fuente[k], 0);
+    const lv = Object.keys(fuente).map(k => ({ k, n: fuente[k] })).sort((a, b) => b.n - a.n), lvm = kiVehTodos ? lv : lv.slice(0, 6);
+    const veh = `<div class="ki-panel"><div class="ki-pt"><h3>${KII.car}Vehículos más atendidos</h3><div class="ki-seg"><button class="${kiVehModo === "marca" ? "act" : ""}" onclick="kiSetVeh('marca')">Marca</button><button class="${kiVehModo === "modelo" ? "act" : ""}" onclick="kiSetVeh('modelo')">Modelo</button></div></div>
+        ${lv.length ? `<div class="ki-tabla"><div class="ki-th ki-vh"><span>${kiVehModo === "marca" ? "Marca" : "Marca y modelo"}</span><span class="c">Ingresos</span><span class="r">% del total</span></div>
+        ${lvm.map(x => `<div class="ki-fila ki-vh"><span><u>${escapar(x.k.charAt(0))}</u>${escapar(x.k)}</span><span class="c">${x.n}</span><span class="r">${kiDec(x.n / totV * 100)}%<s style="width:${Math.round(x.n / lv[0].n * 100)}%"></s></span></div>`).join("")}</div>
+        ${lv.length > 6 ? `<div class="ki-mas"><a onclick="kiVerTodos()">${kiVehTodos ? "Ver menos" : "Ver todas (" + lv.length + ")"}</a></div>` : ""}` : '<div class="ki-vacio">No hubo ingresos de vehículos en este período.</div>'}</div>`;
+
+    // indicadores
+    const ind = (ic, t, v) => `<div class="ki-ind"><span>${ic}</span><em>${t}</em><b>${v}</b></div>`;
+    const indp = `<div class="ki-panel"><div class="ki-pt"><h3>${KII.cal}Indicadores del taller</h3></div>
+        ${ind(KII.gear, "Órdenes de trabajo creadas", A.otsCreadas.length)}${ind(KII.doc, "Órdenes finalizadas", A.finalizadas.length)}${ind(KII.cal, "Turnos gestionados", A.turnos.length)}${ind(KII.user, "Clientes atendidos", A.clIds.size)}${ind(KII.car, "Vehículos atendidos", A.vIds.size)}${ind(KII.clock, "Tiempo promedio por OT", kiDur(A.tProm))}
+        ${A.tProm === null ? '<div class="ki-nota">El tiempo se calcula con la fecha de entrada y de finalización de cada orden. Todavía no hay órdenes finalizadas con ambos registros en este período.</div>' : `<div class="ki-nota">Calculado sobre ${A.nTiempos} ${A.nTiempos === 1 ? "orden finalizada" : "órdenes finalizadas"} con entrada y salida registradas.</div>`}</div>`;
+
+    // diferenciación
+    const chip = (t, v, s) => `<div><small>${t}</small><b>${v}</b><span>${s}</span></div>`;
+    const dif = `<div class="ki-dif">${chip("Presupuestos emitidos", A.presup.length, kiPlata(A.presTot) + " (no es ingreso)")}${chip("Facturas emitidas", A.facts.length, kiPlata(A.factTot) + " (no es cobro)")}${chip("Dinero cobrado", kiPlata(A.tIng), "entró a Caja")}${chip("Órdenes finalizadas", A.finalizadas.length, "en el período")}${chip("Trabajos pendientes", A.pend, "en el taller ahora")}</div>`;
+
+    // reportes
+    const rb = (cls, ic, t, f) => `<button class="${cls}" onclick="${f}">${ic}<span>${t}</span></button>`;
+    const reps = `<div class="ki-reps">${rb("roj", KII.doc, "Reporte de Ingresos", "kiPdf('ingresos')")}${rb("", KII.wrench, "Reporte de Servicios", "kiPdf('servicios')")}${rb("", KII.users, "Reporte de Clientes", "kiPdf('clientes')")}${rb("", KII.car, "Reporte de Vehículos", "kiPdf('vehiculos')")}${rb("ver", KII.dl, "Exportar (PDF / Excel)", "kiExportar()")}</div>`;
+
+    cont.innerHTML = `<div class="ki-rango">Período consultado: <b>${kiF(r.d)}</b> al <b>${kiF(r.h)}</b> · comparado con ${kiF(p.d)} al ${kiF(p.h)}</div>` + kpis + dif + `<div class="ki-r1">${evo}${dona}</div><div class="ki-r2">${rank}${veh}${indp}</div>` + reps;
+}
+
+// ---------- reportes descargables ----------
+function kiRep(tipo) {
+    const r = kiR || kiPreset("30d"), A = kiCalc(r), cfg = configuracionActual || {};
+    const cli = id => { const c = clientesCache.find(x => x.id === id); return c ? kmNombreCl(c) : ""; };
+    const G = { Efectivo: 0, Transferencia: 0, Tarjeta: 0, Otros: 0 };
+    if (tipo === "ingresos") {
+        const f = A.ing.slice().sort((a, b) => a.f - b.f);
+        f.forEach(x => { const g = kcGrupo(x.m.medioPago); G[g] = (G[g] || 0) + kiN(x.m.monto); });
+        const rows = f.map(x => { const o = x.m.ordenId ? ordenesTrabajoCache.find(y => y.id === x.m.ordenId) : null; return [kiFH(x.f), cli(x.m.clienteId) || x.m.contraparte || "", x.m.descripcion || "", o ? kotNum(o) : "", x.m.medioPago || "", kiN(x.m.monto)]; });
+        return { titulo: "Reporte de ingresos", cols: [{ h: "Fecha" }, { h: "Cliente" }, { h: "Concepto" }, { h: "Orden" }, { h: "Medio" }, { h: "Importe", m: 1 }], rows, tot: [["Total ingresos cobrados", A.tIng, 1], ["Efectivo", G.Efectivo, 1], ["Transferencias", G.Transferencia, 1], ["Tarjetas", G.Tarjeta, 1], ["Otros medios", G.Otros, 1], ["Egresos del período", A.tEgr, 1], ["Resultado", A.res, 1]] };
+    }
+    if (tipo === "servicios") {
+        const tot = A.servicios.reduce((s, x) => s + x.ing, 0);
+        const rows = A.servicios.slice().sort((a, b) => b.ing - a.ing).map(s => [s.cat, s.cant, s.ing, tot > 0 ? s.ing / tot * 100 : 0, s.costo > 0 ? s.costo : null, s.margen]);
+        return { titulo: "Reporte de servicios", cols: [{ h: "Servicio" }, { h: "Trabajos" }, { h: "Ingresos", m: 1 }, { h: "% del total", p: 1 }, { h: "Costos registrados", m: 1 }, { h: "Margen estimado", m: 1, nd: "No disponible" }], rows, tot: [["Total ingresos", tot, 1]], nota: "El margen solo se calcula si hay egresos vinculados a una orden de trabajo." };
+    }
+    if (tipo === "clientes") {
+        const m = {};
+        A.atendidas.forEach(o => { const c = kiClienteIdDe(o); if (!c) return; (m[c] = m[c] || { ots: 0, v: new Set(), cob: 0 }).ots++; m[c].v.add(kiVehDe(o).patente || o.patente || ""); });
+        A.ing.forEach(x => { const c = x.m.clienteId; if (!c) return; (m[c] = m[c] || { ots: 0, v: new Set(), cob: 0 }).cob += kiN(x.m.monto); });
+        const rows = Object.keys(m).map(id => { const c = clientesCache.find(x => x.id === id) || {}; return [kmNombreCl(c) || "(cliente eliminado)", c.telefono || "", Array.from(m[id].v).filter(Boolean).join(", "), m[id].ots, m[id].cob]; }).sort((a, b) => b[4] - a[4]);
+        return { titulo: "Reporte de clientes", cols: [{ h: "Cliente" }, { h: "Teléfono" }, { h: "Vehículos" }, { h: "Órdenes" }, { h: "Cobrado", m: 1 }], rows, tot: [["Clientes atendidos", rows.length], ["Total cobrado a clientes", rows.reduce((s, x) => s + x[4], 0), 1]] };
+    }
+    const m = {};
+    A.atendidas.forEach(o => { const v = kiVehDe(o), k = o.vehiculoId || o.patente || o.id; const e = m[k] = m[k] || { v, pat: v.patente || o.patente || "", n: 0, ult: null, c: kiClienteIdDe(o) }; e.n++; const d = kiIniDe(o); if (d && (!e.ult || d > e.ult)) e.ult = d; });
+    const rows = Object.keys(m).map(k => m[k]).sort((a, b) => b.n - a.n).map(e => [e.v.marca || "", e.v.modelo || "", e.pat, cli(e.c), e.n, e.ult ? kiF(e.ult) : ""]);
+    return { titulo: "Reporte de vehículos", cols: [{ h: "Marca" }, { h: "Modelo" }, { h: "Patente" }, { h: "Cliente" }, { h: "Ingresos" }, { h: "Última visita" }], rows, tot: [["Vehículos atendidos", rows.length], ["Ingresos al taller", rows.reduce((s, x) => s + x[4], 0)]] };
+}
+function kiCelda(c, v, pdf) {
+    if (v === null || v === undefined || v === "") return c.nd ? (pdf ? c.nd : "") : (pdf ? "—" : "");
+    if (c.m) return pdf ? kiPlata(v) : String(Math.round(v * 100) / 100).replace(".", ",");
+    if (c.p) return pdf ? kiDec(v) + "%" : String(Math.round(v * 10) / 10).replace(".", ",");
+    return String(v);
+}
+window.kiPdf = function (tipo) {
+    if (!kiR) kiAsegurar();
+    const x = kiRep(tipo), r = kiR, w = window.open("", "_blank");
+    if (!w) { alert("El navegador bloqueó la ventana. Permití las ventanas emergentes para este sitio."); return; }
+    const cfg = configuracionActual || {};
+    const th = x.cols.map(c => `<th class="${c.m || c.p ? "r" : ""}">${escapar(c.h)}</th>`).join("");
+    const tr = x.rows.length ? x.rows.map(f => `<tr>${f.map((v, i) => `<td class="${x.cols[i].m || x.cols[i].p ? "r" : ""}">${escapar(kiCelda(x.cols[i], v, true))}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${x.cols.length}" style="text-align:center;color:#666">Sin datos en este período.</td></tr>`;
+    const tt = x.tot.map(t => `<tr><td>${escapar(t[0])}</td><td class="r"><b>${t[2] ? kiPlata(t[1]) : t[1]}</b></td></tr>`).join("");
+    w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${escapar(x.titulo)} - ${kiF(r.d)} al ${kiF(r.h)}</title><style>@page{size:A4 landscape;margin:14mm}body{font-family:Arial,sans-serif;color:#111;margin:0;font-size:13px}h1{margin:0;font-size:22px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #d11a22;padding-bottom:10px;margin-bottom:12px}.top img{height:54px;background:#111;padding:6px 10px;border-radius:6px}.meta{color:#444;margin-top:4px}table{width:100%;border-collapse:collapse;margin-top:8px}th{background:#1c1d21;color:#fff;text-align:left;padding:7px 8px;font-size:12.5px}td{padding:6px 8px;border-bottom:1px solid #ddd}.r{text-align:right}tr:nth-child(even) td{background:#f6f6f7}.tot{width:auto;min-width:340px;margin-top:16px}.tot td{border-bottom:1px solid #ccc}.hint{background:#fff6d6;border:1px solid #e6c84a;padding:6px 10px;border-radius:6px;margin-bottom:10px;font-size:12px}@media print{.hint{display:none}}.pie{margin-top:18px;color:#666;font-size:11.5px}</style></head><body>
+        <div class="hint">Para guardar como PDF: en la ventana de impresión elegí "Guardar como PDF" como destino.</div>
+        <div class="top"><div><h1>${escapar(x.titulo.toUpperCase())}</h1><div class="meta">${escapar(cfg.nombreNegocio || "KM26 Performance")}</div><div class="meta">Período consultado: <b>${kiF(r.d)}</b> al <b>${kiF(r.h)}</b> · Generado el ${kiFH(new Date())}</div></div><img src="${LOGO_KM26_ETIQUETA}" alt="KM26"></div>
+        <table><thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table>
+        <table class="tot"><tbody>${tt}</tbody></table>${x.nota ? `<div class="pie">${escapar(x.nota)}</div>` : ""}
+        <div class="pie">Los ingresos son dinero efectivamente cobrado (Caja). Los presupuestos no se cuentan como ingreso ni las facturas como cobro.</div></body></html>`);
+    w.document.close(); w.focus(); setTimeout(() => w.print(), 450);
+};
+window.kiCsv = function (tipo) {
+    if (!kiR) kiAsegurar();
+    const x = kiRep(tipo), r = kiR, q = s => '"' + String(s).replace(/"/g, '""') + '"';
+    const L = [[x.titulo.toUpperCase()], ["Período consultado", kiF(r.d) + " al " + kiF(r.h)], ["Generado", kiFH(new Date())], [], x.cols.map(c => c.h)];
+    x.rows.forEach(f => L.push(f.map((v, i) => kiCelda(x.cols[i], v, false))));
+    L.push([]); x.tot.forEach(t => L.push([t[0], t[2] ? String(Math.round(t[1] * 100) / 100).replace(".", ",") : t[1]]));
+    const txt = "﻿" + L.map(l => l.map(q).join(";")).join("\r\n");
+    const a = document.createElement("a"), nom = "km26-" + tipo + "-" + kiYmd(r.d) + "_" + kiYmd(r.h) + ".csv";
+    a.href = URL.createObjectURL(new Blob([txt], { type: "text/csv;charset=utf-8" })); a.download = nom; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+    mostrarToastExito("Excel descargado");
+};
+window.kiExportar = function () {
+    const f = (t, k) => `<div class="ki-exp"><span>${t}</span><button class="km-btn-sec" onclick="kiPdf('${k}')">PDF</button><button class="km-btn-sec" onclick="kiCsv('${k}')">Excel</button></div>`;
+    document.getElementById("kiExpLista").innerHTML = f("Reporte de ingresos", "ingresos") + f("Reporte de servicios", "servicios") + f("Reporte de clientes", "clientes") + f("Reporte de vehículos", "vehiculos");
+    document.getElementById("modalInformesExp").classList.add("abierto");
+};
+
+// ---------- egresos vinculados a una orden (para el margen) ----------
+window.kiLlenarOrdenes = function (sel) {
+    const s = document.getElementById("mOrdenCosto"); if (!s) return;
+    const l = ordenesTrabajoCache.slice().sort((a, b) => kotN(b.numero) - kotN(a.numero)).slice(0, 80);
+    s.innerHTML = '<option value="">Sin orden</option>' + l.map(o => { const v = kiVehDe(o); return `<option value="${o.id}">${escapar(kotNum(o) + " · " + (v.patente || o.patente || "") + " " + (v.marca || ""))}</option>`; }).join("");
+    s.value = sel || "";
+};
+
 function renderClientes(lista) {
     try { kmClRender(); } catch (e) { console.error("KM Clientes:", e); }
 
@@ -12013,7 +12463,7 @@ window.cerrarModales = function () {
     document.getElementById("modalFichaVehiculo").classList.remove("abierto");
     document.getElementById("modalQRVehiculo").classList.remove("abierto");
     const mct = document.getElementById("modalCambiarTitular"); if (mct) mct.classList.remove("abierto");
-    ["modalNuevaOT", "modalTurnoKM", "modalAjustesAgenda", "modalPresupuestoKM", "modalFacturaKM", "modalNuevaFactura", "modalFacturasHist", "modalCobroKM"].forEach(i => { const m = document.getElementById(i); if (m) m.classList.remove("abierto"); });
+    ["modalNuevaOT", "modalTurnoKM", "modalAjustesAgenda", "modalPresupuestoKM", "modalFacturaKM", "modalNuevaFactura", "modalFacturasHist", "modalCobroKM", "modalInformesExp"].forEach(i => { const m = document.getElementById(i); if (m) m.classList.remove("abierto"); });
     document.getElementById("modalFirmaEntrega").classList.remove("abierto");
     document.getElementById("modalIngresarVehiculo").classList.remove("abierto");
     document.getElementById("modalVerPresupuesto").classList.remove("abierto");
@@ -12231,6 +12681,7 @@ window.cambiarTab = function (tab) {
     if (tab === "reportes" && typeof calcularReportes === "function") {
         setTimeout(calcularReportes, 30);
     }
+    if (tab === "reportes") { try { kiRender(true); } catch (e) { console.error("KM Informes:", e); } }
 
     if (tab === "configuracion" && typeof renderFormConfiguracion === "function") {
         setTimeout(renderFormConfiguracion, 30);
@@ -14102,6 +14553,7 @@ function escucharCaja() {
         cajaCache = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
         renderCaja();
         try { kcRenderSiActiva(); } catch (e) { console.error(e); }
+        try { kiRenderSiActiva(); } catch (e) { console.error(e); }
 
     });
 
@@ -15476,6 +15928,7 @@ window.abrirModalCaja = function (id) {
         document.getElementById("mCategoria").value = m.categoria || "";
         document.getElementById("mMonto").value = m.monto || "";
         document.getElementById("mMedioPago").value = m.medioPago || "Efectivo";
+        if (window.kiLlenarOrdenes) kiLlenarOrdenes(m.ordenId);
         window.elegirTipo(m.tipo || "Ingreso");
 
         document.getElementById("accionesMovimientoCaja").innerHTML =
@@ -15490,6 +15943,7 @@ window.abrirModalCaja = function (id) {
         document.getElementById("mCategoria").value = "";
         document.getElementById("mMonto").value = "";
         document.getElementById("mMedioPago").value = "Efectivo";
+        if (window.kiLlenarOrdenes) kiLlenarOrdenes("");
         window.elegirTipo("Ingreso");
 
     }
@@ -15541,6 +15995,7 @@ async function ejecutarGuardarMovimiento(id, descripcion, contraparte, categoria
             descripcion, contraparte, categoria, medioPago,
             monto: parseFloat(monto)
         };
+        if (tipoMovimiento === "Egreso") { const so = document.getElementById("mOrdenCosto"); datos.ordenId = (so && so.value) || null; }
 
         if (id) {
             await updateDoc(doc(db, "caja", id), { ...datos, editadoPor: kotUsuario(), editadoEn: new Date().toISOString() });
