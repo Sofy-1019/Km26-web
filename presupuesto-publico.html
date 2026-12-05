@@ -223,7 +223,7 @@ body{
 <script type="module">
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
-import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+import { getFirestore, doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyB8W3x4-b0JEaxwEXBY09qWWFPRc2q98CA",
@@ -289,8 +289,12 @@ async function cargar() {
         const fecha = p.fecha && p.fecha.toDate ? p.fecha.toDate().toLocaleDateString("es-AR") : "";
 
         const filasItems = (p.items || []).map(i => `
-            <div class="item-fila"><span>${escapar(i.descripcion)}${i.cantidad > 1 ? " x" + i.cantidad : ""}</span><span>${formatoPlata(i.monto)}</span></div>
+            <div class="item-fila"><span>${escapar(i.descripcion)}${i.cantidad > 1 ? " x" + i.cantidad : ""}${i.cantidad > 1 && i.precio ? " <small style='color:#999'>(" + formatoPlata(i.precio) + " c/u)</small>" : ""}</span><span>${formatoPlata(i.monto)}</span></div>
         `).join("");
+        let vencTxt = "", vencido = false;
+        if (p.vencimiento) { const q = String(p.vencimiento).split("-"); const dv = new Date(+q[0], +q[1] - 1, +q[2]); const hoy = new Date(); hoy.setHours(0, 0, 0, 0); vencido = dv < hoy; vencTxt = dv.toLocaleDateString("es-AR"); }
+        const estadoTxt = p.ordenId ? "Convertido en orden de trabajo" : (vencido && (p.estado === "Borrador" || p.estado === "Enviado")) ? "Vencido" : p.estado === "Enviado" ? "Pendiente de aprobación" : p.estado;
+        const claseEstado = estadoTxt === "Pendiente de aprobación" ? "Enviado" : estadoTxt === "Convertido en orden de trabajo" ? "Aprobado" : estadoTxt;
 
         const descuentoMonto = (p.subtotal || p.total || 0) - (p.total || 0);
 
@@ -298,7 +302,7 @@ async function cargar() {
             <div class="tarjeta">
                 <div class="numero-presu">Presupuesto ${numeroTexto}</div>
                 <div class="detalle-top">${escapar(p.clienteNombre || "")}${p.vehiculoInfo ? " · " + escapar(p.vehiculoInfo) : ""}<br>${fecha}</div>
-                <span class="badge-estado ${escapar(p.estado)}">${escapar(p.estado)}</span>
+                <span class="badge-estado ${escapar(claseEstado)}">${escapar(estadoTxt)}</span>${vencTxt ? `<div class="detalle-top" style="margin-top:6px;">Válido hasta el ${vencTxt}</div>` : ""}
                 ${filasItems}
                 <div class="totales">
                     <div class="fila"><span>Subtotal</span><span>${formatoPlata(p.subtotal || p.total)}</span></div>
@@ -309,7 +313,7 @@ async function cargar() {
             </div>
         `;
 
-        if (p.estado === "Borrador" || p.estado === "Enviado") {
+        if ((p.estado === "Borrador" || p.estado === "Enviado") && !vencido) {
             html += `
                 <div class="botones-accion" id="botonesAccion">
                     <button class="btn-accion btn-aprobar" onclick="window.avisarDecision('aprobar')">✅ Quiero aprobar este presupuesto</button>
@@ -326,25 +330,37 @@ async function cargar() {
 
 }
 
-// El cliente NUNCA cambia nada del sistema desde acá — esto solo arma un
-// mensaje de WhatsApp prolijo dirigido al taller, para que el dueño lo
-// confirme él mismo adentro del panel. Por eso no hace falta abrir ningún
-// permiso de escritura público en Firestore.
-window.avisarDecision = function (tipo) {
+// El cliente solo puede cambiar el estado (aprobar o rechazar) y dejar
+// registro. Las reglas de Firestore no le permiten tocar importes ni
+// ítems. Si por algún motivo no se puede guardar (reglas sin actualizar),
+// se arma un WhatsApp al taller como antes.
+window.avisarDecision = async function (tipo) {
 
     if (!presupuestoActual) return;
-
+    const aprobar = tipo === "aprobar";
     const numeroTexto = presupuestoActual.numero ? "#" + String(presupuestoActual.numero).padStart(5, "0") : "";
-    const texto = tipo === "aprobar"
+    if (!confirm(aprobar ? "¿Confirmás que aprobás este presupuesto?" : "¿Confirmás que no estás de acuerdo con este presupuesto?")) return;
+
+    const cont = document.getElementById("botonesAccion");
+    try {
+        const ahora = new Date().toISOString();
+        await updateDoc(doc(db, "presupuestos", idActual), {
+            estado: aprobar ? "Aprobado" : "Rechazado",
+            respuestaCliente: aprobar ? "aprobado" : "rechazado",
+            fechaRespuesta: ahora,
+            registro: (presupuestoActual.registro || []).concat([{ texto: aprobar ? "El cliente aprobó el presupuesto desde el enlace" : "El cliente rechazó el presupuesto desde el enlace", fecha: ahora, usuario: "Cliente (enlace)" }])
+        });
+        cont.innerHTML = aprobar
+            ? '<div class="aviso-enviado">✅ ¡Gracias! Registramos tu aprobación. El taller se pone en contacto con vos.</div>'
+            : '<div class="aviso-enviado">Registramos tu respuesta. El taller se va a comunicar con vos para ajustar el presupuesto.</div>';
+        return;
+    } catch (err) { /* sin permiso: se usa el aviso por WhatsApp */ }
+
+    const texto = aprobar
         ? `Hola! Quiero APROBAR el presupuesto ${numeroTexto} (${formatoPlata(presupuestoActual.total)}). Mi nombre: ${presupuestoActual.clienteNombre || ""}`
         : `Hola! No estoy de acuerdo con el presupuesto ${numeroTexto}, ¿podemos hablar? Mi nombre: ${presupuestoActual.clienteNombre || ""}`;
-
-    const url = `https://wa.me/${WHATSAPP_TALLER}?text=${encodeURIComponent(texto)}`;
-    window.open(url, "_blank");
-
-    document.getElementById("botonesAccion").insertAdjacentHTML("afterend",
-        '<div class="aviso-enviado">✅ Se abrió WhatsApp con tu mensaje. Confirmalo ahí y el taller lo va a ver enseguida.</div>'
-    );
+    window.open(`https://wa.me/${WHATSAPP_TALLER}?text=${encodeURIComponent(texto)}`, "_blank");
+    cont.insertAdjacentHTML("afterend", '<div class="aviso-enviado">✅ Se abrió WhatsApp con tu mensaje. Confirmalo ahí y el taller lo va a ver enseguida.</div>');
 
 };
 

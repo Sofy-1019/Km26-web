@@ -4756,6 +4756,52 @@ select.kt-estado.kt-e0{ background:#b86e00 !important; } select.kt-estado.kt-e1{
 @media (max-width:760px){ .kt-fila{ grid-template-columns:70px minmax(0,1fr) 130px; } .kt-serv,.kt-edit{ display:none; } .kt-sem{ grid-template-columns:repeat(7,130px); } .kt-nav-t{ font-size:20px; } .kt-hora{ font-size:21px; } }
 
 @media (max-width:560px){ .kt-tabs{gap:6px;} #tab-turnos .kt-tabs button{font-size:14px !important;padding:10px 4px !important;gap:4px;min-width:0 !important;} #tab-turnos .kt-tabs svg{display:none;} .kt-nav-t{font-size:17px;min-width:0;} .kt-cuenta{font-size:15px;} .kt-filtro{font-size:16px;} }
+
+/* ====== Presupuestos ====== */
+.kp-grid{ display:grid; grid-template-columns:minmax(280px,380px) minmax(0,1fr); gap:16px; align-items:start; }
+.kp-panel{ background:linear-gradient(180deg,#17181b,#0d0e10); border:1px solid #2a2b31; border-radius:16px; padding:12px; box-shadow:0 8px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06); min-width:0; }
+.kp-lh{ display:flex; align-items:center; gap:10px; margin-bottom:10px; font-size:24px; font-weight:700; color:#fff; flex-wrap:wrap; } .kp-lh svg{ width:28px; height:28px; }
+select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !important; padding:6px 8px !important; }
+.kp-ico{ width:34px; height:34px; border:1px solid #3a3b41; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; background:#1c1d21; flex-shrink:0; color:#fff; } .kp-ico svg{ width:20px; height:20px; } .kp-ico.g{ width:42px; height:42px; }
+.kp-item{ display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:12px; border:1px solid #2c2d33; background:linear-gradient(180deg,#1f2024,#121316); margin-bottom:8px; cursor:pointer; }
+.kp-item.sel{ border-color:#ff4545; background:linear-gradient(180deg,#d9121c,#7d0a11); box-shadow:0 0 14px rgba(215,25,32,.4); }
+.kp-item-txt{ flex:1; min-width:0; } .kp-item-txt .n{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; color:#fff; font-size:19px; } .kp-item-txt .s{ color:#e2e2e6; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.kp-item-imp{ color:#fff; font-weight:700; font-size:16px; white-space:nowrap; }
+.kp-badge{ display:inline-block; font-size:13px; font-weight:700; padding:1px 10px; border-radius:7px; color:#fff; } .kp-badge.gr{ font-size:17px; padding:3px 16px; border-radius:9px; }
+.kp-badge.pend{ background:#e0a100; color:#1b1300; } .kp-badge.apr{ background:#15a34a; } .kp-badge.rech{ background:#d11a22; } .kp-badge.venc{ background:#6b7280; } .kp-badge.borr{ background:#52525b; } .kp-badge.ot{ background:#2563eb; }
+.kp-pag{ display:flex; align-items:center; justify-content:center; gap:16px; color:#fff; font-size:18px; margin-top:6px; } .kp-pag button{ background:#1c1d21; border:1px solid #3a3b41; color:#fff; border-radius:8px; width:40px; height:36px; cursor:pointer; font-size:20px; } .kp-pag button:disabled{ opacity:.35; }
+.kp-cab{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:10px; } .kp-cab h3{ margin:0; font-size:32px; color:#fff; } .kp-fechas{ margin-left:auto; display:flex; gap:16px; color:#e2e2e6; font-size:17px; flex-wrap:wrap; } .kp-fechas b{ color:#fff; }
+.kp-nota{ color:#ffd48a; font-size:14px; margin-bottom:8px; }
+.kp-datos{ display:grid; grid-template-columns:1.2fr 1fr; gap:12px; margin-bottom:12px; }
+.kp-card{ display:flex; align-items:center; gap:12px; border:1px solid #2c2d33; background:#111214; border-radius:12px; padding:10px 12px; flex-wrap:wrap; min-width:0; } .kp-card.ir{ cursor:pointer; }
+.kp-card-ico{ width:46px; height:46px; border-radius:50%; background:#1c1d21; border:1px solid #3a3b41; display:flex; align-items:center; justify-content:center; color:#fff; flex-shrink:0; } .kp-card-ico svg{ width:26px; height:26px; }
+.kp-veh{ font-size:22px; font-weight:700; color:#fff; line-height:1.1; } .kp-pat{ display:inline-block; margin-top:4px; background:#fff; color:#111; font-weight:700; font-size:20px; padding:1px 12px; border-radius:6px; letter-spacing:1px; }
+.kp-mini{ color:#e2e2e6; font-size:15px; margin-left:auto; } .kp-mini b{ color:#fff; } .kp-tel{ display:flex; align-items:center; gap:6px; color:#fff; font-size:18px; margin-top:3px; } .kp-tel svg{ width:20px; height:20px; color:#22c55e; } .kp-chev{ margin-left:auto; } .kp-chev svg{ width:22px; height:22px; color:#fff; }
+.kp-tabs{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-bottom:10px; } .kp-tabs button{ display:flex; align-items:center; justify-content:center; gap:8px; padding:10px 6px; border-radius:12px; border:1px solid #3a3b41; background:linear-gradient(180deg,#2a2b30,#141517); color:#fff; font-size:16px; font-weight:600; cursor:pointer; font-family:inherit; min-width:0; } .kp-tabs button svg{ width:20px; height:20px; flex-shrink:0; } .kp-tabs button.act{ background:linear-gradient(180deg,#e0141f,#8d0a12); border-color:#ff5a5a; }
+.kp-det{ display:grid; grid-template-columns:minmax(0,1fr) 270px; gap:12px; align-items:start; }
+.kp-tabla{ border:1px solid #2c2d33; border-radius:12px; background:#111214; padding:6px; min-width:0; }
+.kp-th,.kp-fila{ display:grid; grid-template-columns:118px minmax(120px,1fr) 64px 100px 104px 30px; gap:6px; align-items:center; } .kp-th{ color:#cfcfd4; font-size:14px; padding:2px 4px 6px; border-bottom:1px solid #2c2d33; } .kp-th span:nth-child(n+3){ text-align:right; }
+.kp-fila{ padding:4px; border-bottom:1px solid #1e1f24; }
+.kp-fila input,.kp-fila select{ width:100% !important; min-width:0; padding:7px 8px !important; font-size:15px !important; } .kp-fila .kp-c,.kp-fila .kp-p{ text-align:right; } .kp-imp{ text-align:right; color:#fff; font-weight:700; font-size:16px; }
+.kp-del{ background:none; border:none; color:#ff8a8a; font-size:18px; cursor:pointer; }
+.kp-add{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 4px 2px; } .kp-add-op{ gap:6px; flex-wrap:wrap; } .kp-add-op button{ background:#1c1d21; border:1px solid #3a3b41; color:#fff; border-radius:8px; padding:7px 12px; cursor:pointer; font-size:15px; font-family:inherit; }
+.kp-cat-buscar{ flex:1; min-width:180px; padding:8px 10px !important; font-size:15px !important; }
+.kp-g{ font-size:13.5px; color:#9ae6b4; min-height:18px; padding:4px; }
+.kp-tot{ border:1px solid #2c2d33; border-radius:12px; background:#111214; padding:10px; position:sticky; top:8px; }
+.kp-tot-l{ display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 2px; color:#e2e2e6; font-size:16px; border-bottom:1px solid #1e1f24; } .kp-tot-l b{ color:#fff; font-size:18px; } .kp-tot-l.desc b{ color:#4ade80; }
+.kp-desc{ display:flex; gap:4px; } .kp-desc input{ width:80px !important; padding:6px !important; font-size:15px !important; text-align:right; } .kp-desc select{ width:56px !important; padding:6px 2px !important; font-size:15px !important; }
+.kp-total{ display:flex; justify-content:space-between; align-items:center; margin-top:10px; padding:12px; border-radius:12px; background:linear-gradient(180deg,#e0141f,#8d0a12); color:#fff; font-size:22px; font-weight:700; box-shadow:0 0 16px rgba(215,25,32,.45); } .kp-total b{ font-size:26px; }
+.kp-obs label,.kp-arch label.kp-sub{ display:block; } .kp-obs textarea{ width:100%; }
+.kp-hist>div{ display:grid; grid-template-columns:140px 1fr auto; gap:10px; padding:8px; border-bottom:1px solid #1e1f24; color:#fff; font-size:15px; } .kp-hist span{ color:#bbb; } .kp-hist small{ color:#bbb; }
+.kp-arch-f{ display:flex; justify-content:space-between; gap:8px; padding:8px; border-bottom:1px solid #1e1f24; } .kp-arch-f a{ color:#9ecbff; word-break:break-all; } .kp-arch-f button{ background:none; border:none; color:#ff8a8a; cursor:pointer; }
+#kpAcciones{ grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); } #kpAcciones button:disabled{ opacity:.4; cursor:default; }
+@media (max-width:1250px){ .kp-det{ grid-template-columns:minmax(0,1fr); } .kp-tot{ position:static; } }
+@media (max-width:1000px){ .kp-grid{ grid-template-columns:minmax(0,1fr); } .kp-datos{ grid-template-columns:minmax(0,1fr); } }
+@media (max-width:640px){ .kp-th{ display:none; } .kp-fila{ grid-template-columns:1fr 1fr 1fr 30px; } .kp-fila .kp-cat{ grid-column:1/-1; } .kp-fila .kp-d{ grid-column:1/-1; } .kp-fila{ border:1px solid #1e1f24; border-radius:8px; margin-bottom:6px; } .kp-tabs button span{ display:none; } .kp-tabs button svg{ width:24px; height:24px; } .kp-cab h3{ font-size:26px; } .kp-fechas{ margin-left:0; } .kp-hist>div{ grid-template-columns:1fr; } }
+
+.kp-add .km-btn-sec{ flex-direction:row !important; width:auto !important; height:auto !important; min-height:0 !important; padding:8px 14px !important; gap:8px; font-size:16px !important; } .kp-add .km-btn-sec svg{ width:20px; height:20px; }
+.kp-tot-l b,.kp-tot-l span{ white-space:nowrap; } .kp-det{ grid-template-columns:minmax(0,1fr) 300px; } #kpAcciones{ grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); }
+.kp-sub svg{ width:20px; height:20px; }
 </style>
 </head>
 
@@ -5305,6 +5351,23 @@ select.kt-estado.kt-e0{ background:#b86e00 !important; } select.kt-estado.kt-e1{
     </section>
 
     <section class="seccion" id="tab-presupuestos">
+        <div class="km-cl-titulo">Presupuestos<small>Cotizaciones, aprobación y seguimiento</small></div>
+        <div class="km-cl-barra">
+            <button class="km-cl-nuevo" onclick="kpAbrir()"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nuevo presupuesto</button>
+            <div class="km-cl-buscar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="text" id="kpBuscarIn" placeholder="Buscar por Nº, cliente, patente o vehículo..." oninput="kpBuscar(this.value)" autocomplete="off"></div>
+        </div>
+        <div class="kp-grid">
+            <div class="kp-panel">
+                <div class="kp-lh">Presupuestos (<span id="kpTotal">0</span>)
+                    <select class="kp-filtro" id="kpFiltroEst" onchange="kpFiltrarEst(this.value)"><option value="">Todos</option><option value="pend">Pendientes</option><option value="apr">Aprobados</option><option value="rech">Rechazados</option><option value="venc">Vencidos</option><option value="borr">Borradores</option><option value="ot">Convertidos</option></select></div>
+                <div id="kpItems"></div>
+                <div class="kp-pag"><button id="kpPagA" onclick="kpPagina(-1)">‹</button><span id="kpPagTxt">1 / 1</span><button id="kpPagS" onclick="kpPagina(1)">›</button></div>
+            </div>
+            <div class="kp-panel" id="kpDetalle"></div>
+        </div>
+        <div class="km-cl-acciones" id="kpAcciones"></div>
+
+        <div id="kpViejo" style="display:none;">
 
         <div class="fila-titulo">
             <h2>Presupuestos</h2>
@@ -5384,6 +5447,7 @@ select.kt-estado.kt-e0{ background:#b86e00 !important; } select.kt-estado.kt-e1{
             </div>
         </div>
 
+    </div>
     </section>
 
     <section class="seccion" id="tab-vehiculos">
@@ -7372,6 +7436,28 @@ select.kt-estado.kt-e0{ background:#b86e00 !important; } select.kt-estado.kt-e1{
     </div>
 </div>
 
+<div class="overlay" id="modalPresupuestoKM">
+    <div class="modal" style="max-width:520px;">
+        <button class="modal-cerrar-x" onclick="document.getElementById('modalPresupuestoKM').classList.remove('abierto')" title="Cerrar" aria-label="Cerrar">✕</button>
+        <h3 id="kpmTitulo">Nuevo presupuesto</h3>
+        <label style="margin-top:0;">Cliente o patente</label>
+        <input type="text" id="kpmBuscar" placeholder="Buscá por nombre, teléfono o patente" oninput="kpmLista(this.value)" autocomplete="off">
+        <div id="kpmLista" style="margin-top:6px;max-height:170px;overflow:auto;"></div>
+        <div id="kpmCli"></div>
+        <label>Vehículo</label>
+        <select id="kpmVeh" onchange="kpmVehCambio(this.value)"></select>
+        <input type="text" id="kpmPatente" placeholder="Patente (ej: AB123CD)" style="display:none;margin-top:6px;">
+        <label>Válido hasta</label>
+        <input type="date" id="kpmVenc">
+        <p style="font-size:13px;margin-top:10px;">Después cargás los servicios, la mano de obra y los repuestos directo en el presupuesto.</p>
+        <div class="modal-botones">
+            <button class="btn-cancelar" onclick="document.getElementById('modalPresupuestoKM').classList.remove('abierto')">Cancelar</button>
+            <button class="btn-red" onclick="kpmGuardar()">Continuar</button>
+        </div>
+        <p id="kpmMsg" style="font-size:14px;"></p>
+    </div>
+</div>
+
 <div class="overlay" id="modalQRVehiculo">
     <div class="modal" style="text-align:center;">
         <button class="modal-cerrar-x" onclick="cerrarModales()" title="Cerrar" aria-label="Cerrar">✕</button>
@@ -8759,6 +8845,7 @@ function kmClRenderAhora() {
     try { kvRenderSiActiva(); } catch (e) { console.error("KM Vehículos:", e); }
     try { kotRenderSiActiva(); } catch (e) { console.error("KM Órdenes:", e); }
     try { ktRenderSiActiva(); } catch (e) { console.error("KM Turnos:", e); }
+    try { kpRenderSiActiva(); } catch (e) { console.error("KM Presupuestos:", e); }
     const elItems = document.getElementById("kmClItems");
     if (!elItems) return;
 
@@ -8918,9 +9005,7 @@ window.kmAccion = function (tipo) {
     } else if (tipo === "turno") {
         window.ktAbrir(null, { clienteId: c.id, vehiculoId: vid });
     } else if (tipo === "presu") {
-        window.abrirModalPresupuesto();
-        document.getElementById("presuCliente").value = c.id; window.actualizarVehiculosPresupuesto();
-        if (vid) document.getElementById("presuVehiculo").value = vid;
+        window.kpAbrir(null, { clienteId: c.id, vehiculoId: vid });
     } else if (tipo === "cobro") {
         window.abrirModalCuenta(); window.seleccionarClienteCuenta(c.id);
         const sv = document.getElementById("cuentaVehiculo"); if (sv && vid) sv.value = vid;
@@ -9233,7 +9318,7 @@ window.kvAccion = function (tipo) {
     if (tipo === "turno") {
         window.ktAbrir(null, { clienteId: c.id, vehiculoId: v.id });
     } else if (tipo === "presu") {
-        window.abrirModalPresupuesto(); document.getElementById("presuCliente").value = c.id; window.actualizarVehiculosPresupuesto(); document.getElementById("presuVehiculo").value = v.id;
+        window.kpAbrir(null, { clienteId: c.id, vehiculoId: v.id });
     } else if (tipo === "cobro") {
         window.abrirModalCuenta(); window.seleccionarClienteCuenta(c.id); const sv = document.getElementById("cuentaVehiculo"); if (sv) sv.value = v.id;
     } else if (tipo === "wa") {
@@ -10046,6 +10131,398 @@ window.ktAjustesGuardar = async function () {
     catch (e) { const m = document.getElementById("kajMsg"); m.textContent = "Error: " + e.message; m.style.color = "#ff8a8a"; }
 };
 
+// ====== KM26 · Módulo Presupuestos ======
+const KP_CAT = { servicio: "Servicio", mano_obra: "Mano de obra", repuesto: "Repuesto", insumo: "Insumo", adicional: "Adicional" };
+const KP_POR_PAG = 6;
+let kpSel = null, kpQ = "", kpPag = 1, kpTab = "detalle", kpFiltroEst = "", kpTimer = null, kpSaveTimer = null, kpWork = null, kpWorkId = null, kpEdit = null, kpCli = null, kpAddAbierto = false;
+
+function kpN(x) { x = Number(x); return isFinite(x) && x > 0 ? x : 0; }
+function kpNum(p) { return (configuracionActual.prefijoPresupuesto || "PR-") + String(p.numero || 0).padStart(5, "0"); }
+function kpIso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function kpFmtF(d) { return d ? String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear() : "—"; }
+function kpFmtFH(iso) { const d = new Date(iso); return isNaN(d) ? "—" : kpFmtF(d) + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+function kpDiasDef() { const n = parseInt(configuracionActual.diasValidezPresupuestoDefecto, 10); return n > 0 ? n : 7; }
+function kpFecha(p) { return toDateSegura(p.fecha) || null; }
+function kpVenc(p) {
+    if (p.vencimiento) { const q = String(p.vencimiento).split("-"); return new Date(+q[0], +q[1] - 1, +q[2]); }
+    const f = kpFecha(p); if (!f) return null;
+    const n = /^\d+$/.test(String(p.notas || "").trim()) ? parseInt(p.notas, 10) : kpDiasDef();
+    return new Date(f.getFullYear(), f.getMonth(), f.getDate() + n);
+}
+function kpItems(p) {
+    return (p.items || []).map(i => {
+        const cat = i.categoria || "servicio";
+        const cant = i.cantidad !== undefined && i.cantidad !== null && i.cantidad !== "" ? kpN(i.cantidad) : 1;
+        const precio = i.precio !== undefined && i.precio !== null ? kpN(i.precio) : kpN(i.monto);
+        return { categoria: cat, descripcion: i.descripcion || "", cantidad: cant, precio, servicioId: i.servicioId || null };
+    });
+}
+function kpTot(p, items) {
+    items = items || kpItems(p);
+    let svc = 0, mano = 0, rep = 0;
+    items.forEach(i => { const m = i.cantidad * i.precio; if (i.categoria === "mano_obra") mano += m; else if (i.categoria === "repuesto" || i.categoria === "insumo") rep += m; else svc += m; });
+    const subtotal = svc + mano + rep;
+    const tipo = p.descuentoTipo === "monto" ? "monto" : "porc";
+    let desc = 0;
+    if (tipo === "monto") desc = Math.min(kpN(p.descuentoMonto), subtotal);
+    else desc = subtotal * Math.min(kpN(p.descuentoPorc), 100) / 100;
+    return { svc, mano, rep, subtotal, descuento: desc, total: subtotal - desc, tipo };
+}
+function kpEstado(p) {
+    if (p.ordenId) return { k: "Convertido en OT", cls: "ot" };
+    if (p.estado === "Convertido") return { k: "Cobrado", cls: "ot" };
+    const venc = kpVenc(p), hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    if ((p.estado === "Enviado" || p.estado === "Borrador") && venc && venc < hoy) return { k: "Vencido", cls: "venc" };
+    if (p.estado === "Aprobado") return { k: "Aprobado", cls: "apr" };
+    if (p.estado === "Rechazado") return { k: "Rechazado", cls: "rech" };
+    if (p.estado === "Vencido") return { k: "Vencido", cls: "venc" };
+    if (p.estado === "Enviado") return { k: "Pendiente", cls: "pend" };
+    return { k: "Borrador", cls: "borr" };
+}
+function kpEditable(p) { return !p.ordenId && (p.estado === "Borrador" || p.estado === "Enviado" || !p.estado); }
+function kpInfo(p) {
+    const v = vehiculosCache.find(x => x.id === p.vehiculoId) || {};
+    const c = clientesCache.find(x => x.id === (p.clienteId || v.clienteId)) || {};
+    return { v, c };
+}
+function kpLista() {
+    const q = kpQ.trim().toLowerCase(), qp = q.replace(/[^a-z0-9]/g, "");
+    return presupuestosCache.slice().sort((a, b) => kpN(b.numero) - kpN(a.numero)).filter(p => {
+        if (kpFiltroEst && kpEstado(p).cls !== kpFiltroEst) return false;
+        if (!q) return true;
+        const { v, c } = kpInfo(p);
+        const nm = kpNum(p).toLowerCase();
+        return nm.includes(q) || String(p.numero || "") === q.replace(/\D/g, "") && q.replace(/\D/g, "") !== "" || (qp.length >= 2 && kvNormPat(v.patente).toLowerCase().includes(qp)) || (p.clienteNombre || kmNombreCl(c)).toLowerCase().includes(q) || kmNombreCl(c).toLowerCase().includes(q) || ((v.marca || "") + " " + (v.modelo || "")).toLowerCase().includes(q);
+    });
+}
+function kpLog(p, texto) { return (p.registro || []).concat([{ texto, fecha: new Date().toISOString(), usuario: kotUsuario() }]); }
+function kpUpd(id, datos) { return updateDoc(doc(db, "presupuestos", id), datos); }
+
+window.kpBuscar = function (v) { kpQ = v || ""; kpPag = 1; kpRender(); };
+window.kpFiltrarEst = function (v) { kpFiltroEst = v; kpPag = 1; kpRender(true); };
+window.kpPagina = function (d) { kpPag += d; kpRender(true); };
+window.kpElegir = function (id) { kpFlush(); kpSel = id; kpAddAbierto = false; kpWork = null; kpRender(true); };
+window.kpTabSet = function (t) { kpFlush(); kpTab = t; kpRender(true); };
+
+function kpRender(ahora) { clearTimeout(kpTimer); if (ahora) return kpRenderAhora(); kpTimer = setTimeout(kpRenderAhora, 80); }
+function kpRenderSiActiva() {
+    const t = document.getElementById("tab-presupuestos"); if (!t || !t.classList.contains("activa")) return;
+    const a = document.activeElement;
+    if (a && a.closest && a.closest("#kpDetalle") && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) { kpRenderLista(); return; }
+    kpRenderAhora();
+}
+
+function kpRenderLista() {
+    const l = kpLista();
+    const pags = Math.max(1, Math.ceil(l.length / KP_POR_PAG)); if (kpPag > pags) kpPag = pags; if (kpPag < 1) kpPag = 1;
+    document.getElementById("kpTotal").textContent = l.length;
+    document.getElementById("kpPagTxt").textContent = kpPag + " / " + pags;
+    document.getElementById("kpPagA").disabled = kpPag <= 1; document.getElementById("kpPagS").disabled = kpPag >= pags;
+    document.getElementById("kpItems").innerHTML = l.slice((kpPag - 1) * KP_POR_PAG, kpPag * KP_POR_PAG).map(p => {
+        const { v, c } = kpInfo(p), e = kpEstado(p), T = kpTot(p);
+        return `<div class="kp-item ${p.id === kpSel ? "sel" : ""}" onclick="kpElegir('${p.id}')">
+            <span class="kp-ico">${KMI.doc}</span>
+            <div class="kp-item-txt"><div class="n"><b>${escapar(kpNum(p))}</b><span class="kp-badge ${e.cls}">${e.k}</span></div>
+            <div class="s">${escapar(p.clienteNombre || kmNombreCl(c) || "Sin cliente")}</div>
+            <div class="s">${escapar(v.patente || "Sin patente")}${v.marca || v.modelo ? " – " + escapar(((v.marca || "") + " " + (v.modelo || "")).trim()) : ""}</div></div>
+            <div class="kp-item-imp">${formatoPlata(T.total)}</div></div>`;
+    }).join("") || `<div class="km-vacio" style="padding:24px;text-align:center;">${kpQ || kpFiltroEst ? "No se encontraron presupuestos." : "Todavía no hay presupuestos. Tocá \"Nuevo presupuesto\"."}</div>`;
+}
+
+function kpRenderAhora() {
+    if (!document.getElementById("kpItems")) return;
+    if (!kpSel || !presupuestosCache.some(p => p.id === kpSel)) { const l = kpLista(); kpSel = l.length ? l[0].id : null; }
+    const idx = kpLista().findIndex(p => p.id === kpSel); if (idx >= 0) kpPag = Math.floor(idx / KP_POR_PAG) + 1;
+    kpRenderLista();
+    document.getElementById("kpFiltroEst").value = kpFiltroEst;
+    const p = presupuestosCache.find(x => x.id === kpSel);
+    const det = document.getElementById("kpDetalle"), acc = document.getElementById("kpAcciones");
+    if (!p) { det.innerHTML = `<div class="km-vacio" style="padding:50px;text-align:center;">Elegí un presupuesto de la lista o creá uno nuevo.</div>`; acc.innerHTML = `<button onclick="kpAbrir()">${KMI.plus}Nuevo presupuesto</button>`; return; }
+    if (kpWorkId !== p.id) { kpWork = null; kpWorkId = p.id; }
+    if (!kpWork) kpWork = kpItems(p);
+    const { v, c } = kpInfo(p), e = kpEstado(p), ed = kpEditable(p);
+    const venc = kpVenc(p);
+    const tel = c.telefono || "";
+    det.innerHTML = `
+        <div class="kp-cab"><span class="kp-ico g">${KMI.doc}</span><h3>${escapar(kpNum(p))}</h3><span class="kp-badge ${e.cls} gr">${e.k}</span>
+            <div class="kp-fechas"><span>Fecha: <b>${kpFmtF(kpFecha(p))}</b></span><span>Vencimiento: <b>${kpFmtF(venc)}</b></span></div></div>
+        ${p.versionDe ? `<div class="kp-nota">Nueva versión de ${escapar(kpNum(presupuestosCache.find(x => x.id === p.versionDe) || { numero: 0 }))}</div>` : ""}
+        <div class="kp-datos">
+            <div class="kp-card"><div class="kp-card-ico">${KMI.car}</div><div><div class="kp-veh">${escapar(((v.marca || "") + " " + (v.modelo || "")).trim() || "Sin vehículo")}</div><span class="kp-pat">${escapar(v.patente || "—")}</span></div>
+                <div class="kp-mini">${v.anio ? `<div>Año: <b>${escapar(v.anio)}</b></div>` : ""}${v.motor ? `<div>Motor: <b>${escapar(v.motor)}</b></div>` : ""}${v.kilometraje ? `<div>Km: <b>${Number(v.kilometraje).toLocaleString("es-AR")}</b></div>` : ""}</div></div>
+            <div class="kp-card ir" onclick="kpIrCliente()"><div class="kp-card-ico">${KMI.user}</div><div><div class="kp-veh">${escapar(p.clienteNombre || kmNombreCl(c) || "Sin cliente")}</div><div class="kp-tel">${tel ? KMI.wa + escapar(tel) : "Sin teléfono"}</div></div><span class="kp-chev">${KMI.chev}</span></div>
+        </div>
+        <div class="kp-tabs">${[["detalle", "Detalle", KMI.list], ["obs", "Observaciones", KMI.edit], ["historial", "Historial", KMI.cal], ["archivos", "Archivos", KMI.doc]].map(t => `<button class="${kpTab === t[0] ? "act" : ""}" onclick="kpTabSet('${t[0]}')">${t[2]}<span>${t[1]}</span></button>`).join("")}</div>
+        <div id="kpTabCont">${kpTabHtml(p, ed)}</div>`;
+    kpRenderAcciones(p, e);
+}
+
+function kpTabHtml(p, ed) {
+    if (kpTab === "obs") return `<div class="kp-obs"><label>Observaciones y condiciones (salen en el PDF)</label><textarea id="kpNotas" rows="5" ${ed ? "" : "disabled"} oninput="kpObsCambio()" placeholder="Ej: Precios sujetos a variación de repuestos. Garantía 30 días.">${escapar(/^\d+$/.test(String(p.notas || "").trim()) ? "" : (p.notas || ""))}</textarea>
+        <label>Fecha de vencimiento</label><input type="date" id="kpVencIn" ${ed ? "" : "disabled"} value="${kpVenc(p) ? kpIso(kpVenc(p)) : ""}" onchange="kpObsCambio()"><div id="kpGuardado" class="kp-g"></div></div>`;
+    if (kpTab === "historial") {
+        const ev = [{ texto: "Presupuesto creado", fecha: (kpFecha(p) || new Date()).toISOString(), usuario: p.creadoPor || "" }].concat(p.registro || []).sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+        return `<div class="kp-hist">${ev.map(x => `<div><span>${kpFmtFH(x.fecha)}</span><b>${escapar(x.texto)}</b><small>${escapar(x.usuario || "")}</small></div>`).join("")}</div>`;
+    }
+    if (kpTab === "archivos") return `<div class="kp-arch">${ed || true ? `<label class="km-btn-sec kp-sub">${KMI.plus}Adjuntar archivo<input type="file" accept="image/*,.pdf" multiple style="display:none" onchange="kpSubir(this.files); this.value=''"></label>` : ""}<div id="kpArchMsg" class="kp-g"></div>
+        ${(p.archivos || []).map((a, i) => `<div class="kp-arch-f"><a href="${escapar(a.url)}" target="_blank" rel="noopener">${escapar(a.nombre)}</a><button onclick="kpArchDel(${i})" title="Quitar">✕</button></div>`).join("") || `<div class="km-vacio">Sin archivos adjuntos.</div>`}</div>`;
+    return kpDetalleHtml(p, ed);
+}
+
+function kpDetalleHtml(p, ed) {
+    const T = kpTot(p, kpWork);
+    const filas = kpWork.map((i, n) => `<div class="kp-fila" data-n="${n}">
+        <select class="kp-cat" ${ed ? "" : "disabled"} onchange="kpItemSet(${n},'categoria',this.value)">${Object.keys(KP_CAT).map(k => `<option value="${k}" ${k === i.categoria ? "selected" : ""}>${KP_CAT[k]}</option>`).join("")}</select>
+        <input class="kp-d" list="kpServDL" ${ed ? "" : "disabled"} value="${escapar(i.descripcion)}" placeholder="Descripción" oninput="kpItemSet(${n},'descripcion',this.value)" onchange="kpDescElegida(${n},this.value)">
+        <input class="kp-c" type="number" min="0" step="any" inputmode="decimal" ${ed ? "" : "disabled"} value="${i.cantidad}" oninput="kpItemSet(${n},'cantidad',this.value)">
+        <input class="kp-p" type="number" min="0" step="any" inputmode="decimal" ${ed ? "" : "disabled"} value="${i.precio || ""}" placeholder="0" oninput="kpItemSet(${n},'precio',this.value)">
+        <span class="kp-imp" id="kpImp${n}">${formatoPlata(i.cantidad * i.precio)}</span>
+        ${ed ? `<button class="kp-del" onclick="kpItemDel(${n})" title="Quitar">✕</button>` : "<span></span>"}</div>`).join("");
+    const cat = serviciosCache.slice().sort((a, b) => String(a.nombre).localeCompare(String(b.nombre), "es"));
+    return `<datalist id="kpServDL">${cat.map(s => `<option value="${escapar(s.nombre)}"></option>`).join("")}</datalist>
+    <div class="kp-det">
+        <div class="kp-tabla"><div class="kp-th"><span>Tipo</span><span>Servicio / Trabajo</span><span>Cant.</span><span>Precio unit.</span><span>Importe</span><span></span></div>
+            <div id="kpFilas">${filas || `<div class="km-vacio" style="padding:14px;">Todavía no hay ítems. Agregá el primero.</div>`}</div>
+            ${ed ? `<div class="kp-add"><button class="km-btn-sec" onclick="kpAddToggle()">${KMI.plus}Agregar ítem</button><div class="kp-add-op" style="display:${kpAddAbierto ? "flex" : "none"}">${Object.keys(KP_CAT).map(k => `<button onclick="kpItemAdd('${k}')">${KP_CAT[k]}</button>`).join("")}</div>
+            <input class="kp-cat-buscar" list="kpServDL" placeholder="O buscá un servicio del catálogo..." onchange="kpAddCatalogo(this.value); this.value=''" ${cat.length ? "" : "style='display:none'"}></div>` : `<div class="kp-nota" style="margin:8px">Este presupuesto ya no se puede editar. Usá "Duplicar" para crear una nueva versión.</div>`}
+            <div id="kpGuardado" class="kp-g"></div></div>
+        <div class="kp-tot">
+            <div class="kp-tot-l"><span>Servicios</span><b id="kpTSvc">${formatoPlata(T.svc)}</b></div>
+            <div class="kp-tot-l"><span>Mano de obra</span><b id="kpTMano">${formatoPlata(T.mano)}</b></div>
+            <div class="kp-tot-l"><span>Repuestos</span><b id="kpTRep">${formatoPlata(T.rep)}</b></div>
+            <div class="kp-tot-l"><span>Subtotal</span><b id="kpTSub">${formatoPlata(T.subtotal)}</b></div>
+            <div class="kp-tot-l"><span>Descuento</span><span class="kp-desc"><input type="number" min="0" step="any" inputmode="decimal" id="kpDescIn" ${ed ? "" : "disabled"} value="${(T.tipo === "monto" ? kpN(p.descuentoMonto) : kpN(p.descuentoPorc)) || ""}" placeholder="0" oninput="kpDescSet()"><select id="kpDescTipo" ${ed ? "" : "disabled"} onchange="kpDescSet()"><option value="porc" ${T.tipo === "porc" ? "selected" : ""}>%</option><option value="monto" ${T.tipo === "monto" ? "selected" : ""}>$</option></select></span></div>
+            <div class="kp-tot-l desc"><span>Descuento aplicado</span><b id="kpTDesc">${T.descuento ? "-" + formatoPlata(T.descuento) : "$0"}</b></div>
+            <div class="kp-total"><span>TOTAL</span><b id="kpTTotal">${formatoPlata(T.total)}</b></div>
+        </div></div>`;
+}
+
+// ----- edición con guardado automático -----
+function kpPres() { return presupuestosCache.find(x => x.id === kpSel); }
+function kpRecalc() {
+    const p = kpPres(); if (!p) return null;
+    const tmp = { ...p }; const di = document.getElementById("kpDescIn"), dt = document.getElementById("kpDescTipo");
+    if (di) { tmp.descuentoTipo = dt.value; if (dt.value === "monto") tmp.descuentoMonto = kpN(di.value); else tmp.descuentoPorc = kpN(di.value); }
+    const T = kpTot(tmp, kpWork);
+    const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+    set("kpTSvc", formatoPlata(T.svc)); set("kpTMano", formatoPlata(T.mano)); set("kpTRep", formatoPlata(T.rep)); set("kpTSub", formatoPlata(T.subtotal));
+    set("kpTDesc", T.descuento ? "-" + formatoPlata(T.descuento) : "$0"); set("kpTTotal", formatoPlata(T.total));
+    kpWork.forEach((i, n) => set("kpImp" + n, formatoPlata(i.cantidad * i.precio)));
+    return { tmp, T };
+}
+function kpProgramar() { const g = document.getElementById("kpGuardado"); if (g) g.textContent = "Guardando borrador..."; clearTimeout(kpSaveTimer); kpSaveTimer = setTimeout(kpGuardar, 700); }
+async function kpGuardar() {
+    clearTimeout(kpSaveTimer); kpSaveTimer = null;
+    const p = kpPres(); if (!p || !kpEditable(p) || !kpWork) return;
+    const r = kpRecalc(); if (!r) return;
+    const { tmp, T } = r;
+    const items = kpWork.map(i => ({ categoria: i.categoria, descripcion: String(i.descripcion || "").trim(), cantidad: i.cantidad, precio: i.precio, monto: Math.round(i.cantidad * i.precio * 100) / 100, servicioId: i.servicioId || null }));
+    const tipo = tmp.descuentoTipo === "monto" ? "monto" : "porc";
+    const datos = { items, subtotal: T.subtotal, total: T.total, descuentoTipo: tipo, descuentoMonto: tipo === "monto" ? kpN(tmp.descuentoMonto) : 0, descuentoPorc: tipo === "monto" ? (T.subtotal ? T.descuento * 100 / T.subtotal : 0) : kpN(tmp.descuentoPorc) };
+    if (kpTab === "obs") { const n = document.getElementById("kpNotas"), v = document.getElementById("kpVencIn"); if (n) datos.notas = n.value.trim(); if (v && v.value) datos.vencimiento = v.value; }
+    try { await kpUpd(p.id, datos); const g = document.getElementById("kpGuardado"); if (g) g.textContent = "Borrador guardado"; }
+    catch (e) { const g = document.getElementById("kpGuardado"); if (g) { g.textContent = "No se pudo guardar: " + e.message; g.style.color = "#ff8a8a"; } }
+}
+function kpFlush() { if (kpSaveTimer) kpGuardar(); }
+window.kpItemSet = function (n, campo, valor) {
+    const i = kpWork[n]; if (!i) return;
+    if (campo === "cantidad" || campo === "precio") { let x = Number(valor); if (!isFinite(x) || x < 0) x = 0; i[campo] = x; } else i[campo] = valor;
+    if (campo === "categoria" || campo === "descripcion") { /* sin re-render */ }
+    kpRecalc(); kpProgramar();
+};
+window.kpDescElegida = function (n, valor) {
+    const s = serviciosCache.find(x => String(x.nombre).toLowerCase() === String(valor).toLowerCase()); const i = kpWork[n];
+    if (s && i) { i.descripcion = s.nombre; i.servicioId = s.id; if (!i.precio && kpN(s.precio)) i.precio = kpN(s.precio); kpPintarFilas(); kpRecalc(); kpProgramar(); }
+};
+function kpPintarFilas() { const p = kpPres(); if (p) { const c = document.getElementById("kpTabCont"); if (c) c.innerHTML = kpDetalleHtml(p, kpEditable(p)); } }
+window.kpDescSet = function () {
+    const dt = document.getElementById("kpDescTipo"), di = document.getElementById("kpDescIn"); let v = kpN(di.value);
+    if (dt.value === "porc" && v > 100) { v = 100; di.value = 100; }
+    const max = kpN(configuracionActual.descuentoMaximoPorc);
+    const p = kpPres(); if (p) { p.descuentoTipo = dt.value; if (dt.value === "monto") p.descuentoMonto = v; else p.descuentoPorc = v; }
+    const r = kpRecalc(); if (r && dt.value === "porc" && max && v > max) { const g = document.getElementById("kpGuardado"); if (g) g.textContent = "Atención: supera el descuento máximo configurado (" + max + "%)."; }
+    kpProgramar();
+};
+window.kpAddToggle = function () { kpAddAbierto = !kpAddAbierto; const b = document.querySelector(".kp-add-op"); if (b) b.style.display = kpAddAbierto ? "flex" : "none"; };
+window.kpItemAdd = function (cat) { kpWork.push({ categoria: cat, descripcion: "", cantidad: 1, precio: 0, servicioId: null }); kpPintarFilas(); kpRecalc(); kpProgramar(); const f = document.querySelectorAll("#kpFilas .kp-d"); if (f.length) f[f.length - 1].focus(); };
+window.kpAddCatalogo = function (valor) {
+    const s = serviciosCache.find(x => String(x.nombre).toLowerCase() === String(valor).toLowerCase()); if (!s) return;
+    kpWork.push({ categoria: "servicio", descripcion: s.nombre, cantidad: 1, precio: kpN(s.precio), servicioId: s.id }); kpPintarFilas(); kpRecalc(); kpProgramar();
+};
+window.kpItemDel = function (n) { kpWork.splice(n, 1); kpPintarFilas(); kpRecalc(); kpProgramar(); };
+window.kpObsCambio = function () { kpProgramar(); };
+window.kpIrCliente = function () { const p = kpPres(); if (!p || !p.clienteId) return; window.kmClSel = p.clienteId; window.cambiarTab("clientes"); };
+
+// ----- archivos -----
+window.kpSubir = async function (files) {
+    const p = kpPres(); if (!p || !files || !files.length) return;
+    const msg = document.getElementById("kpArchMsg"), arr = (p.archivos || []).slice();
+    try {
+        for (let i = 0; i < files.length; i++) {
+            const f = files[i]; if (f.size > 15 * 1024 * 1024) { if (msg) msg.textContent = f.name + " pesa más de 15 MB."; continue; }
+            if (msg) msg.textContent = `Subiendo ${i + 1} de ${files.length}...`;
+            const path = `presupuestos/${p.id}/${Date.now()}_${i}_${f.name.replace(/[^\w.\-]/g, "_")}`;
+            const r = ref(storage, path); await uploadBytes(r, f); arr.push({ nombre: f.name, url: await getDownloadURL(r), path });
+        }
+        await kpUpd(p.id, { archivos: arr, registro: kpLog(p, "Archivo adjuntado") });
+    } catch (e) { if (msg) { msg.textContent = "No se pudo subir: " + e.message; msg.style.color = "#ff8a8a"; } }
+};
+window.kpArchDel = async function (i) {
+    const p = kpPres(); if (!p || !(p.archivos || [])[i] || !confirm("¿Quitar este archivo?")) return;
+    const a = p.archivos.slice(), q = a.splice(i, 1)[0];
+    await kpUpd(p.id, { archivos: a }); try { if (q.path) await deleteObject(ref(storage, q.path)); } catch (e) { }
+};
+
+// ----- acciones -----
+function kpRenderAcciones(p, e) {
+    const ed = kpEditable(p), pend = p.estado === "Enviado" || p.estado === "Borrador", apr = p.estado === "Aprobado" && !p.ordenId, puede = kmPuedeGestionar();
+    const b = (txt, fn, ico, cls, off) => `<button class="${cls || ""}" ${off ? "disabled" : ""} onclick="${fn}">${ico || ""}${txt}</button>`;
+    {
+        document.getElementById("kpAcciones").innerHTML =
+            b("Editar", "kpAbrir(kpSel)", KMI.edit, "", !ed) +
+            b("Duplicar", "kpDuplicar()", KMI.doc) +
+            (puede ? b("Convertir en OT", "kpConvertir()", KMI.car, "", !apr && !p.ordenId) : "") +
+            b("Enviar por WhatsApp", "kpWhatsApp()", KMI.wa, "verde") +
+            b("Descargar PDF", "kpImprimir(true)", KMI.doc) +
+            b("Imprimir", "kpImprimir(false)", KMI.doc) +
+            b("Copiar enlace", "kpCopiar()", KMI.list) +
+            (puede ? b("Marcar como aprobado", "kpMarcar('Aprobado')", KMI.ok, "verde", !pend) + b("Rechazar", "kpMarcar('Rechazado')", "✕ ", "", !pend) : "");
+    }
+}
+window.kpMarcar = async function (est) {
+    const p = kpPres(); if (!p) return; kpFlush();
+    if (!confirm(est === "Aprobado" ? "¿Marcar este presupuesto como APROBADO? (por ejemplo, si el cliente aceptó por teléfono o WhatsApp)" : "¿Marcar este presupuesto como RECHAZADO?")) return;
+    try { await kpUpd(p.id, { estado: est, fechaRespuesta: new Date().toISOString(), respuestaPor: kotUsuario(), registro: kpLog(p, est === "Aprobado" ? "Aprobado manualmente" : "Rechazado manualmente") }); window.mostrarToastExito("Presupuesto " + est.toLowerCase()); }
+    catch (e) { alert("No se pudo guardar: " + e.message); }
+};
+window.kpLink = function (p) { return `${window.location.origin}${window.location.pathname.replace(/[^/]*$/, "")}presupuesto-publico.html?id=${p.id}`; };
+window.kpCopiar = async function () {
+    const p = kpPres(); if (!p) return; const l = kpLink(p);
+    try { await navigator.clipboard.writeText(l); window.mostrarToastExito("Enlace copiado"); } catch (e) { prompt("Copiá el enlace:", l); }
+};
+window.kpWhatsApp = async function () {
+    const p = kpPres(); if (!p) return; kpFlush();
+    const { v, c } = kpInfo(p); const tel = String(c.telefono || "").replace(/\D/g, "");
+    if (!tel) { alert("El cliente no tiene teléfono cargado."); return; }
+    const items = kpItems(p); if (!items.length) { alert("Agregá al menos un ítem antes de enviarlo."); return; }
+    const T = kpTot(p, items), neg = configuracionActual.nombreNegocio || "KM26 Performance", link = kpLink(p);
+    const veh = v.patente ? ((v.marca || "") + " " + (v.modelo || "") + " patente " + v.patente).replace(/\s+/g, " ").trim() : "";
+    const lista = items.map(i => `• ${i.descripcion}`).join("\n"), venc = kpVenc(p);
+    const plantilla = (configuracionActual.mensajeWhatsappPresupuesto || "").trim();
+    const texto = plantilla ? plantilla.replace(/\{nombre\}/g, c.nombre || "").replace(/\{items\}/g, lista).replace(/\{total\}/g, formatoPlata(T.total)).replace(/\{notas\}/g, "").replace(/\{link\}/g, link)
+        : `Hola ${c.nombre || ""}! Te pasamos el presupuesto ${kpNum(p)} de ${neg}${veh ? " para " + veh : ""}.\n\n${lista}\n\nTotal: ${formatoPlata(T.total)}\nVálido hasta el ${kpFmtF(venc)}.\n\nMirá el detalle completo y aprobalo (o consultanos) acá:\n${link}`;
+    window.open(`https://wa.me/549${tel}?text=${encodeURIComponent(texto)}`, "_blank");
+    try { const d = { enviadoWhatsApp: true, fechaEnvio: new Date().toISOString(), registro: kpLog(p, "Enviado por WhatsApp") }; if (p.estado === "Borrador" || !p.estado) d.estado = "Enviado"; await kpUpd(p.id, d); } catch (e) { console.warn(e); }
+};
+window.kpDuplicar = async function () {
+    const p = kpPres(); if (!p) return; kpFlush();
+    if (!confirm("¿Crear una copia como nueva versión (Borrador)? El original no se modifica.")) return;
+    try {
+        const numero = presupuestosCache.reduce((m, x) => Math.max(m, kpN(x.numero)), 0) + 1, hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+        const r = await addDoc(collection(db, "presupuestos"), { numero, clienteId: p.clienteId || null, vehiculoId: p.vehiculoId || null, clienteNombre: p.clienteNombre || "", vehiculoInfo: p.vehiculoInfo || "", items: p.items || [], subtotal: p.subtotal || 0, total: p.total || 0, descuentoTipo: p.descuentoTipo || "porc", descuentoMonto: p.descuentoMonto || 0, descuentoPorc: p.descuentoPorc || 0, notas: /^\d+$/.test(String(p.notas || "").trim()) ? "" : (p.notas || ""), vencimiento: kpIso(new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + kpDiasDef())), estado: "Borrador", versionDe: p.id, creadoPor: kotUsuario(), registro: [], fecha: serverTimestamp() });
+        kpSel = r.id; kpWork = null; kpTab = "detalle"; window.mostrarToastExito("Nueva versión creada");
+    } catch (e) { alert("No se pudo duplicar: " + e.message); }
+};
+window.kpConvertir = async function () {
+    const p = kpPres(); if (!p) return;
+    if (p.ordenId && ordenesTrabajoCache.some(o => o.id === p.ordenId)) { kotSel = p.ordenId; window.cambiarTab("ordenes"); return; }
+    if (p.estado !== "Aprobado") { alert("Primero tiene que estar aprobado."); return; }
+    if (!p.vehiculoId) { alert("Este presupuesto no tiene vehículo. Tocá Editar y elegí o cargá la patente."); return; }
+    if (!confirm("¿Convertir este presupuesto aprobado en una orden de trabajo? Se copian los ítems, cantidades y precios aprobados.")) return;
+    try {
+        const items = kpItems(p), T = kpTot(p, items), v = vehiculosCache.find(x => x.id === p.vehiculoId) || {};
+        const trabajos = items.filter(i => i.categoria === "servicio" || i.categoria === "mano_obra" || i.categoria === "adicional").map(i => ({ descripcion: i.descripcion, precio: i.categoria === "mano_obra" ? null : i.precio, manoObra: i.categoria === "mano_obra" ? i.precio : null, cantidad: i.cantidad, hecho: false }));
+        const reps = items.filter(i => i.categoria === "repuesto" || i.categoria === "insumo").map(i => ({ descripcion: i.descripcion, cantidad: i.cantidad, precio: i.precio }));
+        const numero = ordenesTrabajoCache.reduce((m, o) => Math.max(m, kotN(o.numero)), 0) + 1, ahora = new Date().toISOString();
+        const r = await addDoc(collection(db, "ordenesTrabajo"), { clienteId: p.clienteId || v.clienteId || null, vehiculoId: p.vehiculoId, patente: v.patente || "", kilometraje: v.kilometraje || null, trabajos, repuestosOrden: reps, repuestosUsados: [], fotos: [], pagos: [], descuento: Math.round(T.descuento * 100) / 100, diagnostico: { problema: "" }, observaciones: (/^\d+$/.test(String(p.notas || "").trim()) ? "" : (p.notas || "")), estado: "En reparación", numero, presupuestoId: p.id, autorizacion: { estado: "Aprobado", importe: T.total, fechaRespuesta: p.fechaRespuesta || ahora, usuario: kotUsuario() }, estadoHistorial: [{ estado: "En reparación", fecha: ahora, usuario: kotUsuario() }], fechaIngreso: kpIso(new Date()), creado: serverTimestamp() });
+        await kpUpd(p.id, { ordenId: r.id, ordenNumero: numero, registro: kpLog(p, "Convertido en orden de trabajo OT-" + String(numero).padStart(5, "0")) });
+        try { await Promise.race([window.cambiarEstadoTaller(p.vehiculoId, "En reparación"), new Promise(res => setTimeout(res, 4000))]); } catch (e) { }
+        kotSel = r.id; window.mostrarToastExito("Orden de trabajo creada"); window.cambiarTab("ordenes");
+    } catch (e) { alert("No se pudo crear la orden: " + e.message); }
+};
+
+// ----- PDF / imprimir -----
+window.kpImprimir = function (esPdf) {
+    const p = kpPres(); if (!p) return; kpFlush();
+    const { v, c } = kpInfo(p), items = kpItems(p), T = kpTot(p, items), cfg = configuracionActual;
+    const w = window.open("", "_blank"); if (!w) { alert("El navegador bloqueó la ventana. Permití las ventanas emergentes para este sitio."); return; }
+    const filas = items.map(i => `<tr><td>${escapar(i.descripcion)}<br><small>${KP_CAT[i.categoria]}</small></td><td class="r">${i.cantidad}</td><td class="r">${formatoPlata(i.precio)}</td><td class="r">${formatoPlata(i.cantidad * i.precio)}</td></tr>`).join("");
+    const taller = [cfg.direccion, cfg.telefono && ("Tel. " + cfg.telefono), cfg.email, cfg.web, cfg.cuit && ("CUIT " + cfg.cuit)].filter(Boolean).map(escapar).join(" · ");
+    const cond = [(/^\d+$/.test(String(p.notas || "").trim()) ? "" : p.notas), cfg.mostrarCondiciones !== false ? cfg.condicionesComerciales : "", cfg.textoFinalPresupuesto].filter(x => x && String(x).trim()).map(x => `<div>${escapar(x)}</div>`).join("");
+    w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapar(kpNum(p))}</title><style>
+        body{font-family:Arial,sans-serif;color:#111;margin:24px;font-size:14px} h1{font-size:24px;margin:0} .top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:3px solid #d71920;padding-bottom:10px;margin-bottom:12px} .top img{height:58px} .sub{color:#444;font-size:12px;margin-top:4px}
+        .dos{display:flex;gap:16px;flex-wrap:wrap} .dos>div{flex:1;min-width:220px;border:1px solid #ccc;border-radius:6px;padding:8px} h2{font-size:13px;margin:0 0 4px;color:#d71920;text-transform:uppercase}
+        table{width:100%;border-collapse:collapse;margin:12px 0} th{background:#eee;text-align:left} td,th{border:1px solid #ccc;padding:7px} .r{text-align:right} small{color:#666}
+        .tot{margin-left:auto;width:min(320px,100%)} .tot div{display:flex;justify-content:space-between;padding:4px 0} .tot .g{font-size:20px;font-weight:bold;border-top:2px solid #111;margin-top:4px;padding-top:8px} .vig{margin-top:12px;background:#fff4c2;padding:8px;border-radius:6px} .cond{margin-top:12px;font-size:12px;color:#333;white-space:pre-line}
+        .hint{background:#e8f0ff;padding:8px;margin-bottom:10px;border-radius:6px} @media print{.hint{display:none} body{margin:12px}}</style></head><body>
+        ${esPdf ? `<div class="hint">Para guardar como PDF: en la ventana de impresión elegí "Guardar como PDF" como destino.</div>` : ""}
+        <div class="top"><div><h1>PRESUPUESTO ${escapar(kpNum(p))}</h1><div class="sub">${escapar(cfg.nombreNegocio || "KM26 Performance")}<br>${taller}</div></div>${cfg.mostrarLogoPdf === false ? "" : `<img src="${LOGO_KM26_ETIQUETA}" alt="KM26">`}</div>
+        <div class="dos"><div><h2>Cliente</h2>${escapar(p.clienteNombre || kmNombreCl(c) || "—")}<br>${escapar(c.telefono || "")}</div><div><h2>Vehículo</h2>${escapar(((v.marca || "") + " " + (v.modelo || "")).trim() || "—")}<br><b>Patente: ${escapar(v.patente || "—")}</b>${v.anio ? " · Año " + escapar(v.anio) : ""}${v.kilometraje ? " · " + Number(v.kilometraje).toLocaleString("es-AR") + " km" : ""}</div><div><h2>Fechas</h2>Emitido: ${kpFmtF(kpFecha(p))}<br>Vence: <b>${kpFmtF(kpVenc(p))}</b></div></div>
+        <table><tr><th>Descripción</th><th class="r">Cant.</th><th class="r">Precio unit.</th><th class="r">Importe</th></tr>${filas || '<tr><td colspan="4">—</td></tr>'}</table>
+        <div class="tot"><div><span>Subtotal</span><span>${formatoPlata(T.subtotal)}</span></div>${T.descuento ? `<div><span>Descuento${T.tipo === "porc" ? " (" + kpN(p.descuentoPorc) + "%)" : ""}</span><span>-${formatoPlata(T.descuento)}</span></div>` : ""}<div class="g"><span>TOTAL</span><span>${formatoPlata(T.total)}</span></div></div>
+        <div class="vig">Presupuesto válido hasta el <b>${kpFmtF(kpVenc(p))}</b>. Los precios pueden variar luego de esa fecha.</div>
+        ${cond ? `<div class="cond"><h2>Condiciones y observaciones</h2>${cond}</div>` : ""}</body></html>`);
+    w.document.close(); w.focus(); setTimeout(() => w.print(), 400);
+};
+
+// ----- nuevo / editar (cliente + vehículo) -----
+window.kpAbrir = function (id, pre) {
+    const p = id ? presupuestosCache.find(x => x.id === id) : null; pre = pre || {};
+    kpEdit = p ? p.id : null; kpCli = p ? p.clienteId : (pre.clienteId || null);
+    document.getElementById("kpmTitulo").textContent = p ? "Editar presupuesto" : "Nuevo presupuesto";
+    document.getElementById("kpmBuscar").value = ""; document.getElementById("kpmLista").innerHTML = "";
+    const f = p ? kpVenc(p) : new Date(Date.now() + kpDiasDef() * 86400000);
+    document.getElementById("kpmVenc").value = f ? kpIso(f) : "";
+    document.getElementById("kpmPatente").value = "";
+    kpmCliPintar(); kpmVehiculos(p ? p.vehiculoId : (pre.vehiculoId || ""));
+    document.getElementById("kpmMsg").textContent = "";
+    document.getElementById("modalPresupuestoKM").classList.add("abierto");
+    if (!p) setTimeout(() => document.getElementById("kpmBuscar").focus(), 100);
+};
+window.kpmLista = function (q) {
+    q = (q || "").toLowerCase().trim(); const el = document.getElementById("kpmLista"), qp = q.replace(/[^a-z0-9]/g, ""), dig = q.replace(/\D/g, "");
+    if (!q) { el.innerHTML = ""; return; }
+    const vs = qp.length >= 3 ? vehiculosCache.filter(v => kvNormPat(v.patente).toLowerCase().includes(qp)).slice(0, 4) : [];
+    const cs = clientesCache.filter(c => kmNombreCl(c).toLowerCase().includes(q) || (dig.length >= 3 && String(c.telefono || "").replace(/\D/g, "").includes(dig))).slice(0, 5);
+    el.innerHTML = vs.map(v => { const c = clientesCache.find(x => x.id === v.clienteId) || {}; return `<div class="kv-tit-op" onclick="kpmElegir('${v.clienteId}','${v.id}')"><b>${escapar(v.patente || "")}</b> ${escapar(((v.marca || "") + " " + (v.modelo || "")).trim())}<small>${escapar(kmNombreCl(c))}</small></div>`; }).join("") +
+        cs.map(c => `<div class="kv-tit-op" onclick="kpmElegir('${c.id}','')">${escapar(kmNombreCl(c))}<small>${escapar(c.telefono || "")}</small></div>`).join("") ||
+        `<div class="km-vacio">No existe. <a href="#" style="color:#ff8a8a;font-weight:700" onclick="event.preventDefault(); document.getElementById('modalPresupuestoKM').classList.remove('abierto'); abrirModalCliente();">Crear cliente nuevo</a></div>`;
+};
+window.kpmElegir = function (cid, vid) { kpCli = cid; document.getElementById("kpmBuscar").value = ""; document.getElementById("kpmLista").innerHTML = ""; kpmCliPintar(); kpmVehiculos(vid); };
+function kpmCliPintar() { const c = clientesCache.find(x => x.id === kpCli); document.getElementById("kpmCli").innerHTML = c ? `<div class="kn-res"><div><span>Cliente</span><b>${escapar(kmNombreCl(c))}</b></div><div><span>Teléfono</span><b>${escapar(c.telefono || "—")}</b></div></div>` : `<div class="km-vacio">Buscá por nombre, teléfono o patente.</div>`; }
+function kpmVehiculos(sel) {
+    const l = vehiculosCache.filter(v => v.clienteId === kpCli), el = document.getElementById("kpmVeh");
+    el.innerHTML = `<option value="">${l.length ? "Sin especificar" : "El cliente no tiene vehículos"}</option>` + l.map(v => `<option value="${v.id}">${escapar(v.patente || "")} - ${escapar(((v.marca || "") + " " + (v.modelo || "")).trim())}</option>`).join("") + `<option value="__nueva">Cargar otra patente...</option>`;
+    el.value = sel && l.some(v => v.id === sel) ? sel : (l.length === 1 ? l[0].id : ""); document.getElementById("kpmPatente").style.display = "none";
+}
+window.kpmVehCambio = function (v) { document.getElementById("kpmPatente").style.display = v === "__nueva" ? "block" : "none"; };
+window.kpmGuardar = async function () {
+    const msg = document.getElementById("kpmMsg"), err = m => { msg.textContent = m; msg.style.color = "#ff8a8a"; };
+    if (!kpCli) return err("Elegí el cliente.");
+    const venc = document.getElementById("kpmVenc").value;
+    try {
+        let vid = document.getElementById("kpmVeh").value;
+        if (vid === "__nueva") {
+            const pat = document.getElementById("kpmPatente").value.trim().toUpperCase(); if (!pat) return err("Escribí la patente.");
+            const ex = vehiculosCache.find(v => kvNormPat(v.patente) === kvNormPat(pat));
+            if (ex && ex.clienteId !== kpCli) { const d = clientesCache.find(c => c.id === ex.clienteId); return err("Esa patente ya está cargada" + (d ? " a nombre de " + kmNombreCl(d) : "") + "."); }
+            vid = ex ? ex.id : (await addDoc(collection(db, "vehiculos"), { clienteId: kpCli, patente: pat, marca: "", modelo: "", creado: serverTimestamp() })).id;
+        }
+        const c = clientesCache.find(x => x.id === kpCli) || {}, v = vehiculosCache.find(x => x.id === vid) || (vid ? { patente: document.getElementById("kpmPatente").value.trim().toUpperCase() } : {});
+        const snap = { clienteId: kpCli, vehiculoId: vid || null, clienteNombre: kmNombreCl(c), vehiculoInfo: v.patente ? (((v.marca || "") + " " + (v.modelo || "")).trim() + " - " + v.patente).replace(/^ - /, "") : "" };
+        if (venc) snap.vencimiento = venc;
+        if (kpEdit) { const p = presupuestosCache.find(x => x.id === kpEdit); await kpUpd(kpEdit, { ...snap, registro: kpLog(p, "Datos del presupuesto editados") }); }
+        else {
+            const numero = presupuestosCache.reduce((m, x) => Math.max(m, kpN(x.numero)), 0) + 1;
+            const r = await addDoc(collection(db, "presupuestos"), { ...snap, numero, items: [], subtotal: 0, total: 0, descuentoTipo: "porc", descuentoPorc: 0, descuentoMonto: 0, notas: "", estado: "Borrador", creadoPor: kotUsuario(), registro: [], fecha: serverTimestamp() });
+            kpSel = r.id; kpWork = null; kpWorkId = null; kpTab = "detalle";
+        }
+        document.getElementById("modalPresupuestoKM").classList.remove("abierto");
+        const t = document.getElementById("tab-presupuestos"); if (t && !t.classList.contains("activa")) window.cambiarTab("presupuestos");
+        window.mostrarToastExito(kpEdit ? "Presupuesto actualizado" : "Presupuesto creado: cargá los ítems");
+    } catch (e) { err("Error: " + e.message); }
+};
+
 function renderClientes(lista) {
     try { kmClRender(); } catch (e) { console.error("KM Clientes:", e); }
 
@@ -10678,10 +11155,7 @@ window.vpNuevoPresupuesto = function (vehiculoId) {
     const v = vehiculosCache.find(x => x.id === vehiculoId);
     if (!v) return;
     cerrarModales();
-    window.abrirModalPresupuesto();
-    document.getElementById("presuCliente").value = v.clienteId;
-    window.actualizarVehiculosPresupuesto();
-    document.getElementById("presuVehiculo").value = vehiculoId;
+    window.kpAbrir(null, { clienteId: v.clienteId, vehiculoId: vehiculoId });
 };
 
 window.vpCobrar = function (vehiculoId) {
@@ -10814,7 +11288,7 @@ window.cerrarModales = function () {
     document.getElementById("modalFichaVehiculo").classList.remove("abierto");
     document.getElementById("modalQRVehiculo").classList.remove("abierto");
     const mct = document.getElementById("modalCambiarTitular"); if (mct) mct.classList.remove("abierto");
-    ["modalNuevaOT", "modalTurnoKM", "modalAjustesAgenda"].forEach(i => { const m = document.getElementById(i); if (m) m.classList.remove("abierto"); });
+    ["modalNuevaOT", "modalTurnoKM", "modalAjustesAgenda", "modalPresupuestoKM"].forEach(i => { const m = document.getElementById(i); if (m) m.classList.remove("abierto"); });
     document.getElementById("modalFirmaEntrega").classList.remove("abierto");
     document.getElementById("modalIngresarVehiculo").classList.remove("abierto");
     document.getElementById("modalVerPresupuesto").classList.remove("abierto");
@@ -10990,7 +11464,7 @@ window.alternarMasOpcionesSidebar = function () {
 
 window.cambiarTab = function (tab) {
 
-    if (tab === "clientes" || tab === "vehiculos" || tab === "ordenes" || tab === "turnos") { try { kmClRender(); } catch (e) { } }
+    if (tab === "clientes" || tab === "vehiculos" || tab === "ordenes" || tab === "turnos" || tab === "presupuestos") { try { kmClRender(); } catch (e) { } }
 
     // La nav.tabs original (ahora oculta, vive dentro de "Más opciones") solo tiene
     // botones para clientes/vehiculos/turnos/presupuestos/caja/stock/usuarios/reportes.
@@ -18790,6 +19264,7 @@ function escucharPresupuestos() {
     onSnapshot(q, (snapshot) => {
 
         presupuestosCache = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        try { kpRenderSiActiva(); } catch (e) { console.error(e); }
         renderPresupuestos();
         if (typeof renderDashboard === "function") renderDashboard();
         if (typeof renderServicios === "function") renderServicios();
@@ -19123,7 +19598,7 @@ window.exportarPresupuestosFiltrados = function () {
 
 };
 
-window.abrirModalPresupuesto = function () {
+window.abrirModalPresupuestoViejo = function () {
 
     presupuestoItemsTemp = [];
 
