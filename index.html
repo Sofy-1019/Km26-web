@@ -618,22 +618,40 @@
 
     <div class="titulo">
         <h2>Solicitá tu Turno</h2>
-        <p>Elegí el día y el horario que más te convenga, directo en el calendario.</p>
+        <p>Elegí el día y el horario que más te convenga. Te confirmamos por WhatsApp.</p>
     </div>
 
     <div class="contacto-grid">
 
         <div class="formulario" id="calendarioTurno">
-            <div id="calKm26" class="calendario-embed"></div>
-
-            <div class="confirmar-whatsapp">
-                <p>Después de elegir tu día y horario, avisanos por WhatsApp para confirmarlo al toque 👇</p>
-                <a href="https://wa.me/5491138789327?text=Hola%20KM26%20Performance!%20Acabo%20de%20reservar%20un%20turno%20en%20la%20web%2C%20quer%C3%ADa%20confirm%C3%A1rtelo%20por%20ac%C3%A1.%20%C2%A1Gracias!"
-                   target="_blank"
-                   rel="noopener"
-                   class="btn-confirmar-whatsapp">
+            <form id="kmTurnoForm" class="ktw" novalidate>
+                <h3>Reservá tu turno</h3>
+                <div class="ktw-fila">
+                    <label>Nombre y apellido<input id="ktwNombre" type="text" maxlength="80" autocomplete="name" required></label>
+                    <label>WhatsApp<input id="ktwTel" type="tel" maxlength="25" autocomplete="tel" placeholder="11 1234 5678" required></label>
+                </div>
+                <div class="ktw-fila">
+                    <label>Patente<input id="ktwPat" type="text" maxlength="10" placeholder="AB123CD" style="text-transform:uppercase"></label>
+                    <label>Marca y modelo<input id="ktwVeh" type="text" maxlength="60" placeholder="Ej.: Volkswagen Gol"></label>
+                </div>
+                <label>Servicio
+                    <select id="ktwServ">
+                        <option>Service / mantenimiento</option><option>Diagnóstico computarizado</option><option>Frenos</option><option>Suspensión</option><option>Caja automática</option><option>Otro / no sé</option>
+                    </select>
+                </label>
+                <label>Día<select id="ktwFecha" disabled><option>Cargando horarios...</option></select></label>
+                <div class="ktw-lbl">Horario</div>
+                <div class="ktw-horas" id="ktwHoras"><span class="ktw-nota">Elegí un día para ver los horarios.</span></div>
+                <label>Contanos qué necesita tu auto (opcional)<textarea id="ktwObs" rows="3" maxlength="300"></textarea></label>
+                <input type="text" id="ktwHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+                <button type="submit" id="ktwBtn" class="btn-confirmar-whatsapp ktw-enviar">SOLICITAR TURNO</button>
+                <p id="ktwMsg" role="status" aria-live="polite"></p>
+            </form>
+            <div class="confirmar-whatsapp" id="ktwAlt">
+                <p>¿Preferís coordinar directamente? Escribinos por WhatsApp 👇</p>
+                <a href="https://wa.me/5491138789327?text=Hola%20KM26%20Performance.%20Quisiera%20consultar%20por%20un%20turno%20para%20mi%20veh%C3%ADculo." target="_blank" rel="noopener" class="btn-confirmar-whatsapp">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2h-5l-4 4v-4H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-                    YA RESERVÉ, AVISAR POR WHATSAPP
+                    CONSULTAR POR WHATSAPP
                 </a>
             </div>
         </div>
@@ -715,72 +733,7 @@
     <img id="lightboxImg" src="" alt="">
 </div>
 
-<!-- Cal.com: calendario de turnos embebido (modo oscuro, color de marca) -->
-<script type="text/javascript">
-    (function (C, A, L) {
-        let p = function (a, ar) { a.q.push(ar); };
-        let d = C.document;
-        C.Cal = C.Cal || function () {
-            let cal = C.Cal;
-            let ar = arguments;
-            if (!cal.loaded) {
-                cal.ns = {};
-                cal.q = cal.q || [];
-                d.head.appendChild(d.createElement("script")).src = A;
-                cal.loaded = true;
-            }
-            if (ar[0] === L) {
-                const api = function () { p(api, arguments); };
-                const namespace = ar[1];
-                api.q = api.q || [];
-                if (typeof namespace === "string") {
-                    cal.ns[namespace] = cal.ns[namespace] || api;
-                    p(cal.ns[namespace], ar);
-                    p(cal, ["initNamespace", namespace]);
-                } else p(cal, ar);
-                return;
-            }
-            p(cal, ar);
-        };
-    })(window, "https://app.cal.com/embed/embed.js", "init");
 
-    Cal("init", { origin: "https://cal.com" });
-
-    Cal("inline", {
-        elementOrSelector: "#calKm26",
-        calLink: "km-26/30min",
-        layout: "month_view"
-    });
-
-    Cal("ui", {
-        styles: { branding: { brandColor: "#d71920" } },
-        hideEventTypeDetails: false
-    });
-
-    // Cuando la reserva se confirma, bajamos la página para mostrar
-    // el botón de "avisar por WhatsApp" (si no, queda fuera de vista).
-    Cal("on", {
-        action: "bookingSuccessfulV2",
-        callback: () => {
-
-            const boton = document.querySelector(".confirmar-whatsapp");
-
-            if (boton) {
-
-                setTimeout(() => {
-
-                    boton.scrollIntoView({ behavior: "smooth", block: "center" });
-                    boton.classList.add("destacar");
-
-                    setTimeout(() => boton.classList.remove("destacar"), 2600);
-
-                }, 600);
-
-            }
-
-        }
-    });
-</script>
 
 <!-- Vercel Analytics: estadísticas de visitas, gratis en tu plan actual -->
 <script>
@@ -948,5 +901,59 @@
 
 <script src="script.js?v=15"></script>
 
+
+<!-- Reserva de turnos: usa la misma agenda que el panel de gestión (Firebase). Solo muestra horarios libres. -->
+<script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+    import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+    const firebaseConfig = { apiKey: "AIzaSyB8W3x4-b0JEaxwEXBY09qWWFPRc2q98CA", authDomain: "km26-gestion.firebaseapp.com", projectId: "km26-gestion", storageBucket: "km26-gestion.firebasestorage.app", messagingSenderId: "1006314454164", appId: "1:1006314454164:web:7a4e49c99e54d125038881" };
+    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig), db = getFirestore(app);
+    const $ = (i) => document.getElementById(i), WA = "5491138789327", DIAS = 21;
+    let libres = {}, cap = 1, hora = "";
+    const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    const msg = (t, ok) => { const m = $("ktwMsg"); m.textContent = t; m.className = ok === false ? "err" : ok ? "ok" : ""; };
+    async function cargar() {
+        libres = {}; hora = "";
+        try {
+            const c = await getDoc(doc(db, "agendaPublica", "_config")); if (!c.exists()) throw new Error("sin agenda");
+            cap = Math.min(4, Math.max(1, c.data().elevadores || 1));
+            const hoy = new Date(), minimo = Date.now() + 2 * 3600 * 1000; hoy.setHours(0, 0, 0, 0);
+            const dias = []; for (let i = 0; i < DIAS; i++) { const d = new Date(hoy); d.setDate(d.getDate() + i); dias.push(d); }
+            const res = await Promise.all(dias.map(d => getDoc(doc(db, "agendaPublica", iso(d))).catch(() => null)));
+            res.forEach((r, i) => { if (!r || !r.exists()) return; const f = iso(dias[i]), l = (r.data().libres || []).filter(h => new Date(f + "T" + h + ":00").getTime() > minimo); if (l.length) libres[f] = l; });
+            const sel = $("ktwFecha"), fs = Object.keys(libres);
+            if (!fs.length) throw new Error("sin horarios");
+            sel.innerHTML = '<option value="">Elegí un día</option>' + fs.map(f => '<option value="' + f + '">' + new Date(f + "T00:00:00").toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" }) + "</option>").join("");
+            sel.disabled = false; $("ktwHoras").innerHTML = '<span class="ktw-nota">Elegí un día para ver los horarios.</span>';
+        } catch (e) {
+            $("ktwFecha").innerHTML = "<option>No hay horarios online por el momento</option>"; $("ktwFecha").disabled = true; $("ktwBtn").disabled = true;
+            msg("Por ahora no podemos mostrarte horarios online. Escribinos por WhatsApp y te damos turno enseguida.", false);
+        }
+    }
+    $("ktwFecha").addEventListener("change", () => {
+        hora = ""; const f = $("ktwFecha").value, l = libres[f] || [];
+        $("ktwHoras").innerHTML = l.length ? l.map(h => '<button type="button" class="ktw-hora" data-h="' + h + '">' + h + "</button>").join("") : '<span class="ktw-nota">Elegí un día para ver los horarios.</span>';
+    });
+    $("ktwHoras").addEventListener("click", (e) => { const b = e.target.closest(".ktw-hora"); if (!b) return; hora = b.dataset.h; document.querySelectorAll(".ktw-hora").forEach(x => x.classList.toggle("sel", x === b)); });
+    $("kmTurnoForm").addEventListener("submit", async (e) => {
+        e.preventDefault(); if ($("ktwHp").value) return;
+        const nombre = $("ktwNombre").value.trim(), tel = $("ktwTel").value.trim(), fecha = $("ktwFecha").value;
+        if (nombre.length < 2) return msg("Escribí tu nombre y apellido.", false);
+        if (tel.replace(/\D/g, "").length < 8) return msg("Escribí un teléfono válido para confirmarte el turno.", false);
+        if (!fecha || !hora) return msg("Elegí el día y el horario.", false);
+        const ult = Number(localStorage.getItem("km26_ult_turno") || 0); if (Date.now() - ult < 60000) return msg("Esperá un minuto antes de pedir otro turno.", false);
+        $("ktwBtn").disabled = true; msg("Enviando...");
+        const datos = { nombre, telefono: tel, patente: $("ktwPat").value.trim().toUpperCase(), vehiculo: $("ktwVeh").value.trim(), servicio: $("ktwServ").value, fecha, hora, observaciones: $("ktwObs").value.trim(), estado: "Pendiente", creado: serverTimestamp() };
+        let ok = false;
+        for (let n = 1; n <= cap && !ok; n++) { try { await setDoc(doc(db, "solicitudesTurno", fecha + "_" + hora.replace(":", "") + "_" + n), datos); ok = true; } catch (err) { /* ocupado: prueba el siguiente lugar */ } }
+        if (!ok) { await cargar(); $("ktwBtn").disabled = false; return msg("Ese horario se acaba de ocupar. Elegí otro, por favor.", false); }
+        try { localStorage.setItem("km26_ult_turno", String(Date.now())); } catch (e2) { }
+        $("kmTurnoForm").reset(); $("ktwHoras").innerHTML = ""; $("ktwBtn").disabled = false;
+        const txt = encodeURIComponent("Hola KM26 Performance! Soy " + nombre + ". Acabo de pedir turno en la web para el " + new Date(fecha + "T00:00:00").toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" }) + " a las " + hora + ".");
+        msg("¡Listo! Recibimos tu solicitud. Te confirmamos por WhatsApp a la brevedad.", true);
+        $("ktwMsg").insertAdjacentHTML("afterend", '<a class="btn-confirmar-whatsapp" style="margin-top:12px" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + txt + '">AVISAR POR WHATSAPP</a>'); cargar();
+    });
+    cargar();
+</script>
 </body>
 </html>
