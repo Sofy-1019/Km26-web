@@ -1920,3 +1920,7 @@ nav a.activo::after{ content:""; position:absolute; left:-4px; right:-4px; botto
 @media (max-width:600px){ .portada-desc{ padding:12px 16px 12px 22px; font-size:16px; } .portada-desc br{ display:none; } }
 @media (max-width:1100px){ .portada-titulo{ font-size:clamp(28px,5.4vw,46px); } }
 @media (max-width:600px){ .portada-titulo{ font-size:clamp(27px,8vw,38px); } }
+
+
+.svc-card.svc-mas::after{ background:linear-gradient(0deg,rgba(6,6,6,.97) 0%,rgba(6,6,6,.9) 48%,rgba(6,6,6,.15) 88%); }
+.svc-card.svc-mas img{ object-position:50% 20%!important; }
