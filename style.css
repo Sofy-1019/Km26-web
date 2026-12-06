@@ -1909,3 +1909,14 @@ nav a.activo::after{ content:""; position:absolute; left:-4px; right:-4px; botto
 @media (max-width:768px){
     .portada-botones .btn-hero-principal,.portada-botones .btn-hero-secundario{ width:100%; max-width:none; }
 }
+
+
+/* PORTADA V4 (banner "Mecánica integral y diagnóstico avanzado") */
+.portada-titulo{ font-size:clamp(30px,4vw,60px); line-height:1.04; color:#f2f2f2; background:linear-gradient(180deg,#fff 30%,#b9bcc2); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; text-shadow:none; filter:drop-shadow(0 4px 18px rgba(0,0,0,.7)); }
+.portada-desc{ border-left:none; padding:14px 26px 14px 30px; max-width:600px; font-style:italic; font-weight:500; font-size:clamp(16px,1.45vw,22px); line-height:1.3; color:#fff;
+    background:linear-gradient(90deg,rgba(215,25,32,.92),rgba(215,25,32,.35) 70%,rgba(215,25,32,0));
+    clip-path:polygon(16px 0,100% 0,100% 100%,0 100%); margin-bottom:22px; }
+.portada-eyebrow .slash{ color:#e11d24; font-weight:900; }
+@media (max-width:600px){ .portada-desc{ padding:12px 16px 12px 22px; font-size:16px; } .portada-desc br{ display:none; } }
+@media (max-width:1100px){ .portada-titulo{ font-size:clamp(28px,5.4vw,46px); } }
+@media (max-width:600px){ .portada-titulo{ font-size:clamp(27px,8vw,38px); } }
