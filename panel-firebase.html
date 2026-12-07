@@ -5397,7 +5397,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
                 <div class="km-panel">
                     <div class="km-panel-tit"><svg viewBox="0 0 24 24" fill="#ff3b3b" stroke="none"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>Accesos rápidos</div>
                     <div class="km-accesos">
-                <button class="km-acc principal" onclick="abrirModalIngresarVehiculo()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Ingresar<br>vehículo</span></button>
+                <button class="km-acc principal" onclick="abrirRecepcion()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Ingresar<br>vehículo</span></button>
                 <button class="km-acc " onclick="abrirModalTurno()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 13v5M9.5 15.5h5"/></svg><span>Nuevo<br>turno</span></button>
                 <button class="km-acc " onclick="abrirModalCuenta()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9v.01M18 15v.01"/></svg><span>Cobrar</span></button>
                 <button class="km-acc " onclick="abrirModalPresupuesto()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Nuevo<br>presupuesto</span></button>
@@ -5473,7 +5473,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
             <div class="dash-panel-nuevo">
                 <div class="dash-panel-nuevo-titulo">Acciones rápidas</div>
                 <div class="dash-acciones-grid">
-                    <button class="dash-accion-btn azul" onclick="abrirModalIngresarVehiculo()" title="Cargá un vehículo que acaba de llegar al taller"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M5 17a2 2 0 01-2-2v-1.4a2 2 0 01.4-1.2L5.5 9a2 2 0 011.6-.8h9.8a2 2 0 011.6.8l2.1 3.4a2 2 0 01.4 1.2V15a2 2 0 01-2 2"/></svg></span>Ingresar vehículo</button>
+                    <button class="dash-accion-btn azul" onclick="abrirRecepcion()" title="Cargá un vehículo que acaba de llegar al taller"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M5 17a2 2 0 01-2-2v-1.4a2 2 0 01.4-1.2L5.5 9a2 2 0 011.6-.8h9.8a2 2 0 011.6.8l2.1 3.4a2 2 0 01.4 1.2V15a2 2 0 01-2 2"/></svg></span>Ingresar vehículo</button>
                     <button class="dash-accion-btn violeta" onclick="abrirModalTurno()" title="Agendá un turno para otro día"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>Nuevo turno</button>
                     <button class="dash-accion-btn azul" onclick="abrirModalPresupuesto()" title="Armá una cotización para mandarle al cliente"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>Nuevo presupuesto</button>
                     <button class="dash-accion-btn verde" onclick="abrirModalCuenta()" title="Cobrale a un cliente por un trabajo ya hecho"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span>Registrar cobro</button>
@@ -5575,7 +5575,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
                 <input type="text" id="buscadorClientesVeh" placeholder="Buscar por patente, cliente, modelo o teléfono..." onkeydown="if(event.key==='Enter') ejecutarBusqueda(this.value)">
             </div>
             <button class="btn-chico" onclick="ejecutarBusqueda(document.getElementById('buscadorClientesVeh').value)">🔍 Buscar</button>
-            <button class="btn-red" style="white-space:nowrap;" onclick="abrirModalIngresarVehiculo()">+ Ingresar vehículo</button>
+            <button class="btn-red" style="white-space:nowrap;" onclick="abrirRecepcion()">+ Ingresar vehículo</button>
         </div>
 
         <div id="cvVistosRecientemente" style="display:none;margin-bottom:14px;"></div>
@@ -5724,7 +5724,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
 <section class="seccion" id="tab-vehiculos">
         <div class="km-cl-titulo">Vehículos<small>Gestión de vehículos, historial y mantenimientos</small></div>
         <div class="km-cl-barra">
-            <button class="km-cl-nuevo" onclick="abrirModalIngresarVehiculo()"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nuevo vehículo</button>
+            <button class="km-cl-nuevo" onclick="abrirRecepcion()"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nuevo vehículo</button>
             <div class="km-cl-buscar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="text" id="kvBuscar" placeholder="Buscar por patente, marca, modelo, cliente o DNI..." oninput="kvBuscarCambio(this.value)" autocomplete="off"></div>
         </div>
         <div class="km-cl-grid">
@@ -6125,7 +6125,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
         <div class="fila-titulo">
             <div>
                 <h2>Cuentas / Cobros</h2>
-                <p style="font-size:12.5px;color:#999;margin-top:2px;">Gestioná las cuentas de tus clientes y registrá cobros de forma rápida.</p>
+                <p style="font-size:12.5px;color:#999;margin-top:2px;">Cuentas corrientes y cobros sueltos. Para cobrar un trabajo del taller usá la orden de trabajo (botón Cobrar): así queda todo en un solo lugar.</p>
             </div>
             <div style="display:flex;gap:8px;">
                 <button class="btn-chico" onclick="abrirHistorialCobrosCompleto()">🕐 Historial de cobros</button>
@@ -7242,7 +7242,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
     <div class="modal">
         <button class="modal-cerrar-x" onclick="cerrarOverlayRapido()" title="Cerrar" aria-label="Cerrar">✕</button>
         <h3>Acción rápida</h3>
-        <button class="rapido-item" onclick="cerrarOverlayRapido(); abrirModalIngresarVehiculo()">
+        <button class="rapido-item" onclick="cerrarOverlayRapido(); abrirRecepcion()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M5 17a2 2 0 01-2-2v-1.4a2 2 0 01.4-1.2L5.5 9a2 2 0 011.6-.8h9.8a2 2 0 011.6.8l2.1 3.4a2 2 0 01.4 1.2V15a2 2 0 01-2 2"/></svg>
             Ingresar vehículo
         </button>
@@ -7277,6 +7277,47 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
 </div>
 
 <!-- ---------- Modal: ingresar vehículo (busca cliente o crea uno rápido) ---------- -->
+<div class="overlay" id="modalRecepcion">
+    <div class="modal" style="max-width:540px;">
+        <button class="modal-cerrar-x" onclick="document.getElementById('modalRecepcion').classList.remove('abierto')" title="Cerrar" aria-label="Cerrar">✕</button>
+        <h3>Recepción de vehículo</h3>
+        <p style="font-size:13.5px;color:#bbb;margin:0 0 12px;">Escribí la patente. Si el auto ya está cargado, se completa solo. Si es nuevo, cargás todo acá y se crea la orden de trabajo.</p>
+        <label style="margin-top:0;">Patente</label>
+        <input type="text" id="rcPatente" placeholder="AB123CD" autocomplete="off" oninput="rcPatenteCambio()" style="text-transform:uppercase;">
+        <div id="rcConocido" style="display:none;background:#1a2e1f;border:1px solid #2fdb6e;border-radius:10px;padding:12px 14px;margin-top:8px;"></div>
+        <div id="rcBloqueCliente">
+            <label>Cliente</label>
+            <input type="text" id="rcCliBuscar" placeholder="Buscá un cliente que ya existe (nombre o teléfono)" oninput="rcCliLista(this.value)" autocomplete="off">
+            <div id="rcCliLista" style="margin-top:6px;max-height:160px;overflow:auto;"></div>
+            <div id="rcCliSel"></div>
+            <div id="rcCliNuevo">
+                <p style="font-size:13px;color:#bbb;margin:10px 0 6px;">¿Cliente nuevo? Completá estos dos datos:</p>
+                <input type="text" id="rcNombre" placeholder="Nombre y apellido (ej: Juan Pérez)" autocomplete="off">
+                <input type="tel" id="rcTelefono" placeholder="Teléfono / WhatsApp" autocomplete="off" style="margin-top:6px;">
+            </div>
+        </div>
+        <div id="rcBloqueVeh">
+            <label>Marca</label>
+            <select id="rcMarca" onchange="cambioMarcaSelect('rc')"></select>
+            <input type="text" id="rcMarcaOtra" placeholder="Escribí la marca" style="display:none;margin-top:6px;">
+            <label>Modelo</label>
+            <select id="rcModelo" onchange="cambioModeloSelect('rc')"></select>
+            <input type="text" id="rcModeloOtro" placeholder="Escribí el modelo" style="display:none;margin-top:6px;">
+            <label>Año</label>
+            <input type="text" id="rcAnio" placeholder="2020" inputmode="numeric">
+        </div>
+        <label>Kilometraje de ingreso</label>
+        <input type="number" id="rcKm" inputmode="numeric" placeholder="Ej: 127450">
+        <label>¿Qué problema cuenta el cliente? (opcional)</label>
+        <textarea id="rcProblema" rows="2" placeholder="Ruido al frenar, service, etc."></textarea>
+        <div class="modal-botones">
+            <button class="btn-cancelar" onclick="rcGuardar(true)">Guardar borrador</button>
+            <button class="btn-red" onclick="rcGuardar(false)">Crear orden</button>
+        </div>
+        <p id="rcMsg" style="font-size:14px;"></p>
+    </div>
+</div>
+
 <div class="overlay" id="modalIngresarVehiculo">
     <div class="modal">
         <button class="modal-cerrar-x" onclick="cerrarModales()" title="Cerrar" aria-label="Cerrar">✕</button>
@@ -7686,7 +7727,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
         <div class="kv-addveh-row"><button type="button" class="km-btn-sec kv-addveh" onclick="ktmVehNuevo()">+ Agregar vehículo</button></div>
         <div id="ktmNuevoBox" style="display:none;margin-top:6px;">
             <input type="text" id="ktmPatente" placeholder="Patente (ej: AB123CD)" style="margin-bottom:6px;">
-            <div style="display:grid;grid-template-columns:1fr 1fr 90px;gap:6px;"><input type="text" id="ktmMarca" placeholder="Marca"><input type="text" id="ktmModelo" placeholder="Modelo"><input type="number" id="ktmAnio" placeholder="Año"></div>
+            <select id="ktmMarca" onchange="cambioMarcaSelect('ktm')"></select><input type="text" id="ktmMarcaOtra" placeholder="Escribí la marca" style="display:none;margin-top:6px;"><select id="ktmModelo" onchange="cambioModeloSelect('ktm')" style="margin-top:6px;"></select><input type="text" id="ktmModeloOtro" placeholder="Escribí el modelo" style="display:none;margin-top:6px;"><input type="text" id="ktmAnio" placeholder="Año" inputmode="numeric" style="margin-top:6px;">
         </div>
         <label>Servicio solicitado</label>
         <select id="ktmServicio" onchange="ktmServCambio(this.value)"></select>
@@ -7746,7 +7787,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
         <div class="kv-addveh-row"><button type="button" class="km-btn-sec kv-addveh" onclick="kpmVehNuevo()">+ Agregar vehículo</button></div>
         <div id="kpmNuevoBox" style="display:none;margin-top:6px;">
             <input type="text" id="kpmPatente" placeholder="Patente (ej: AB123CD)" style="margin-bottom:6px;">
-            <div style="display:grid;grid-template-columns:1fr 1fr 90px;gap:6px;"><input type="text" id="kpmMarca" placeholder="Marca"><input type="text" id="kpmModelo" placeholder="Modelo"><input type="number" id="kpmAnio" placeholder="Año"></div>
+            <select id="kpmMarca" onchange="cambioMarcaSelect('kpm')"></select><input type="text" id="kpmMarcaOtra" placeholder="Escribí la marca" style="display:none;margin-top:6px;"><select id="kpmModelo" onchange="cambioModeloSelect('kpm')" style="margin-top:6px;"></select><input type="text" id="kpmModeloOtro" placeholder="Escribí el modelo" style="display:none;margin-top:6px;"><input type="text" id="kpmAnio" placeholder="Año" inputmode="numeric" style="margin-top:6px;">
         </div>
         <label>Válido hasta</label>
         <input type="date" id="kpmVenc">
@@ -8711,7 +8752,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
 import {
     getFirestore, collection, doc, addDoc as _addDoc, updateDoc as _updateDoc, deleteDoc as _deleteDoc, setDoc as _setDoc, getDoc, getDocs,
-    onSnapshot, query, orderBy, where, limit, serverTimestamp, Timestamp
+    onSnapshot, query, orderBy, where, limit, serverTimestamp, Timestamp, writeBatch
 } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
 import {
     getStorage, ref, uploadBytes, getDownloadURL, deleteObject
@@ -8806,7 +8847,15 @@ function armarSelectMarcas(idSelect) {
         '<option value="__otra__">Otra marca (escribir)</option>';
 }
 
-["ivMarca", "vMarca", "evMarca"].forEach(armarSelectMarcas);
+["ivMarca", "vMarca", "evMarca", "rcMarca", "ktmMarca", "kpmMarca"].forEach(armarSelectMarcas);
+
+// Deja en blanco los selectores de marca/modelo de un formulario (prefijo ktm, kpm, rc...).
+function resetMarcaModelo(prefijo) {
+    const g = s => document.getElementById(prefijo + s);
+    if (g("Marca")) g("Marca").value = "";
+    if (g("Modelo")) g("Modelo").innerHTML = "";
+    ["MarcaOtra", "ModeloOtro"].forEach(s => { if (g(s)) { g(s).value = ""; g(s).style.display = "none"; } });
+}
 
 // Se dispara al elegir una marca del select: arma el select de Modelo con los
 // modelos de esa marca, o muestra el campo de texto libre si eligió "Otra marca".
@@ -9999,6 +10048,17 @@ window.kotCambiarEstado = async function (nuevo) {
 };
 
 // ---------- pagos ----------
+// Guarda el pago en la orden y el movimiento de Caja en UNA sola operación:
+// o se guardan los dos o no se guarda ninguno (antes podía quedar el pago en la
+// orden y faltar en Caja si fallaba el segundo paso).
+async function kotGuardarPagoYCaja(o, pagosNuevos, movimientos) {
+    const batch = writeBatch(db), ordRef = doc(db, "ordenesTrabajo", o.id), cajaCol = collection(db, "caja");
+    batch.update(ordRef, { pagos: (o.pagos || []).concat(pagosNuevos) });
+    const refs = movimientos.map(m => { const r = doc(cajaCol); batch.set(r, { ...m, usuario: kotUsuario(), fecha: serverTimestamp() }); return r; });
+    await batch.commit();
+    ksLog("modificar", ordRef, { numero: o.numero, estado: "pago registrado" });
+    movimientos.forEach((m, i) => ksLog("crear", refs[i], m, refs[i].id));
+}
 window.kotRegistrarPago = async function () {
     const o = ordenesTrabajoCache.find(x => x.id === kotSel); if (!o) return;
     const monto = parseFloat(document.getElementById("kpMonto").value) || 0;
@@ -10009,9 +10069,8 @@ window.kotRegistrarPago = async function () {
     const v = vehiculosCache.find(x => x.id === o.vehiculoId) || {};
     const c = clientesCache.find(x => x.id === (v.clienteId || o.clienteId));
     try {
-        const pagos = (o.pagos || []).concat([{ monto, medio, tipo, fecha: new Date().toISOString(), usuario: kotUsuario() }]);
-        await updateDoc(doc(db, "ordenesTrabajo", o.id), { pagos });
-        await addDoc(collection(db, "caja"), { tipo: "Ingreso", descripcion: `${tipo} ${kotNum(o)} - ${v.patente || o.patente || ""}${c ? " - " + kmNombreCl(c) : ""}`, monto, medioPago: medio, clienteId: (c && c.id) || null, ordenId: o.id, fecha: serverTimestamp() });
+        await kotGuardarPagoYCaja(o, [{ monto, medio, tipo, fecha: new Date().toISOString(), usuario: kotUsuario() }],
+            [{ tipo: "Ingreso", descripcion: `${tipo} ${kotNum(o)} - ${v.patente || o.patente || ""}${c ? " - " + kmNombreCl(c) : ""}`, monto, medioPago: medio, clienteId: (c && c.id) || null, ordenId: o.id }]);
         window.mostrarToastExito("Pago registrado");
     } catch (e) { alert("No se pudo registrar el pago: " + e.message); }
 };
@@ -10177,25 +10236,120 @@ function knResumen() {
     el.innerHTML = `<div class="kn-res"><div><span>Cliente</span><b>${escapar(kmNombreCl(c) || "Sin titular")}</b></div><div><span>Teléfono</span><b>${escapar(c.telefono || "—")}</b></div>
         <div><span>Patente</span><b>${escapar(v.patente || "")}</b></div><div><span>Vehículo</span><b>${escapar(((v.marca || "") + " " + (v.modelo || "")).trim())}</b></div><div><span>Año</span><b>${escapar(v.anio || "—")}</b></div></div>`;
 }
+// Crea la orden de trabajo de un vehículo (la usan "Nueva orden" y "Recepción"). Devuelve el id de la orden.
+async function kotCrearOrden(v, km, problema, borrador) {
+    const estado = borrador ? "Borrador" : "En diagnóstico";
+    const numero = ordenesTrabajoCache.reduce((m, o) => Math.max(m, kotN(o.numero)), 0) + 1;
+    const ref0 = await addDoc(collection(db, "ordenesTrabajo"), {
+        clienteId: v.clienteId || null, vehiculoId: v.id, patente: v.patente || "", kilometraje: km, trabajos: [], repuestosOrden: [], repuestosUsados: [], fotos: [], pagos: [], descuento: 0,
+        diagnostico: { problema: problema || "" }, observaciones: "", estado, numero,
+        estadoHistorial: [{ estado, fecha: new Date().toISOString(), usuario: kotUsuario() }], fechaIngreso: new Date().toISOString().slice(0, 10), creado: serverTimestamp()
+    });
+    if (km && (!v.kilometraje || km > v.kilometraje)) await updateDoc(doc(db, "vehiculos", v.id), { kilometraje: km });
+    if (KOT_A_TALLER[estado]) { try { await Promise.race([window.cambiarEstadoTaller(v.id, KOT_A_TALLER[estado]), new Promise(r => setTimeout(r, 4000))]); } catch (e) { } }
+    return ref0.id;
+}
+function kotIrAOrden(id, borrador) {
+    kotSel = id; kotTab = "trabajo"; kotFiltro = ""; const inp = document.getElementById("kotBuscar"); if (inp) inp.value = "";
+    window.cambiarTab("ordenes");
+    window.mostrarToastExito("Orden " + (borrador ? "guardada como borrador" : "creada"));
+}
 window.knCrear = async function (borrador) {
     const v = vehiculosCache.find(x => x.id === kotNV), msg = document.getElementById("knMsg");
     if (!v) { msg.textContent = "Elegí el vehículo."; msg.style.color = "#ff8a8a"; return; }
-    const estado = borrador ? "Borrador" : "En diagnóstico";
     const km = parseInt(document.getElementById("knKm").value, 10) || null;
     try {
-        const numero = ordenesTrabajoCache.reduce((m, o) => Math.max(m, kotN(o.numero)), 0) + 1;
-        const ref0 = await addDoc(collection(db, "ordenesTrabajo"), {
-            clienteId: v.clienteId || null, vehiculoId: v.id, patente: v.patente || "", kilometraje: km, trabajos: [], repuestosOrden: [], repuestosUsados: [], fotos: [], pagos: [], descuento: 0,
-            diagnostico: { problema: document.getElementById("knProblema").value.trim() }, observaciones: "", estado, numero,
-            estadoHistorial: [{ estado, fecha: new Date().toISOString(), usuario: kotUsuario() }], fechaIngreso: new Date().toISOString().slice(0, 10), creado: serverTimestamp()
-        });
-        if (km && (!v.kilometraje || km > v.kilometraje)) await updateDoc(doc(db, "vehiculos", v.id), { kilometraje: km });
-        if (KOT_A_TALLER[estado]) { try { await Promise.race([window.cambiarEstadoTaller(v.id, KOT_A_TALLER[estado]), new Promise(r => setTimeout(r, 4000))]); } catch (e) { } }
-        kotSel = ref0.id; kotTab = "trabajo"; kotFiltro = ""; const inp = document.getElementById("kotBuscar"); if (inp) inp.value = "";
+        const id = await kotCrearOrden(v, km, document.getElementById("knProblema").value.trim(), borrador);
         document.getElementById("modalNuevaOT").classList.remove("abierto");
-        window.cambiarTab("ordenes");
-        window.mostrarToastExito("Orden " + (borrador ? "guardada como borrador" : "creada"));
+        kotIrAOrden(id, borrador);
     } catch (e) { msg.textContent = "Error: " + e.message; msg.style.color = "#ff8a8a"; }
+};
+
+// ====== Recepción de vehículo: una sola pantalla (cliente + vehículo + orden) ======
+let rcCliId = null, rcTmp = { cli: null, veh: null }, rcBusy = false;
+const rcEl = id => document.getElementById(id);
+const rcCerrada = o => o.estado === "Finalizada" || o.estado === "Cancelada";
+window.abrirRecepcion = function (clienteId) {
+    rcCliId = null; rcTmp = { cli: null, veh: null }; rcBusy = false;
+    ["rcPatente", "rcCliBuscar", "rcNombre", "rcTelefono", "rcAnio", "rcKm", "rcProblema"].forEach(i => rcEl(i).value = "");
+    rcEl("rcCliLista").innerHTML = ""; resetMarcaModelo("rc"); rcEl("rcMsg").textContent = "";
+    if (clienteId) window.rcCliElegir(clienteId); else rcPintarCliente();
+    window.rcPatenteCambio();
+    rcEl("modalRecepcion").classList.add("abierto");
+    setTimeout(() => rcEl("rcPatente").focus(), 100);
+};
+function rcVehiculoConocido() {
+    const p = kvNormPat(rcEl("rcPatente").value); if (!p) return null;
+    return vehiculosCache.find(x => kvNormPat(x.patente) === p) || (rcTmp.veh && kvNormPat(rcTmp.veh.patente) === p ? rcTmp.veh : null);
+}
+window.rcPatenteCambio = function () {
+    const v = rcVehiculoConocido(), box = rcEl("rcConocido");
+    if (!v) { box.style.display = "none"; rcPintarCliente(); rcEl("rcBloqueVeh").style.display = "block"; rcEl("rcKm").placeholder = "Ej: 127450"; return; }
+    const c = clientesCache.find(x => x.id === v.clienteId);
+    const abierta = ordenesTrabajoCache.find(o => o.vehiculoId === v.id && !rcCerrada(o));
+    box.innerHTML = `<p style="font-size:13.5px;color:#5fd98a;font-weight:700;margin:0 0 4px;">✓ Ya está cargado</p><p style="font-size:13.5px;color:#ddd;margin:0;">${escapar(((v.marca || "") + " " + (v.modelo || "")).trim() || "Vehículo")} · ${c ? escapar(kmNombreCl(c)) + (c.telefono ? " · " + escapar(c.telefono) : "") : "sin cliente asignado"}</p>` +
+        (abierta ? `<p style="font-size:13.5px;color:#ffd166;margin:8px 0 0;">⚠ Ya tiene abierta la orden ${escapar(kotNum(abierta))} (${escapar(abierta.estado || "")}).</p>` : "");
+    box.style.display = "block"; rcEl("rcBloqueVeh").style.display = "none";
+    rcEl("rcKm").placeholder = v.kilometraje ? "Último: " + v.kilometraje : "Ej: 127450";
+    rcPintarCliente();
+};
+function rcPintarCliente() {
+    const v = rcVehiculoConocido(), tieneCli = v && v.clienteId && clientesCache.some(x => x.id === v.clienteId);
+    rcEl("rcBloqueCliente").style.display = tieneCli ? "none" : "block";
+    const c = rcCliId ? clientesCache.find(x => x.id === rcCliId) : null;
+    rcEl("rcCliSel").innerHTML = c ? `<div class="kn-res"><div><span>Cliente</span><b>${escapar(kmNombreCl(c))}</b></div><div><span>Teléfono</span><b>${escapar(c.telefono || "—")}</b></div></div><button type="button" class="km-btn-sec" style="margin-top:6px;" onclick="rcCliQuitar()">Cambiar cliente</button>` : "";
+    rcEl("rcCliNuevo").style.display = c ? "none" : "block"; rcEl("rcCliBuscar").style.display = c ? "none" : "block";
+}
+window.rcCliLista = function (q) {
+    q = (q || "").toLowerCase().trim(); const dig = q.replace(/\D/g, ""), el = rcEl("rcCliLista");
+    if (!q) { el.innerHTML = ""; return; }
+    const l = clientesCache.filter(c => kmNombreCl(c).toLowerCase().includes(q) || (dig.length >= 3 && String(c.telefono || "").replace(/\D/g, "").includes(dig))).slice(0, 6);
+    el.innerHTML = l.map(c => `<div class="kv-tit-op" onclick="rcCliElegir('${c.id}')">${escapar(kmNombreCl(c))}<small>${escapar(c.telefono || "")}</small></div>`).join("") || `<div class="km-vacio">No hay ningún cliente con ese dato. Completá nombre y teléfono abajo.</div>`;
+};
+window.rcCliElegir = function (id) { rcCliId = id; rcEl("rcCliBuscar").value = ""; rcEl("rcCliLista").innerHTML = ""; rcPintarCliente(); };
+window.rcCliQuitar = function () { rcCliId = null; rcPintarCliente(); };
+window.rcGuardar = async function (borrador) {
+    if (rcBusy) return;
+    const msg = rcEl("rcMsg"), err = m => { msg.textContent = m; msg.style.color = "#ff8a8a"; };
+    const patente = kvNormPat(rcEl("rcPatente").value);
+    if (!patente) return err("Escribí la patente.");
+    const km = parseInt(rcEl("rcKm").value, 10) || null, problema = rcEl("rcProblema").value.trim();
+    let veh = rcVehiculoConocido();
+    let clienteId = veh && veh.clienteId && clientesCache.some(c => c.id === veh.clienteId) ? veh.clienteId : (rcCliId || (rcTmp.cli || null));
+    let nuevoCli = null;
+    if (!clienteId) {
+        const partes = rcEl("rcNombre").value.trim().replace(/\s+/g, " ").split(" ").filter(Boolean);
+        const apellido = partes.length > 1 ? partes.pop() : "", nombre = partes.join(" "), telefono = rcEl("rcTelefono").value.trim();
+        if (!nombre || !apellido) return err("Escribí nombre y apellido del cliente (ej: Juan Pérez), o elegí uno de la lista.");
+        if (!telefono) return err("El teléfono es obligatorio.");
+        const rp = clienteRepetido(telefono, "");
+        if (rp && !confirm(`Ya hay un cliente cargado con ese teléfono: ${kmNombreCl(rp.c)}.\n\n¿Cargarlo igual como cliente nuevo?\n(Si es la misma persona, tocá Cancelar y buscala en la lista de arriba.)`)) return;
+        nuevoCli = { nombre, apellido, telefono };
+    }
+    let marca = "", modelo = "", anio = "";
+    if (!veh) { marca = valorFinalMarca("rc"); modelo = valorFinalModelo("rc"); anio = rcEl("rcAnio").value.trim(); if (!marca) return err("Elegí la marca del vehículo."); }
+    if (veh) {
+        const abierta = ordenesTrabajoCache.find(o => o.vehiculoId === veh.id && !rcCerrada(o));
+        if (abierta && !confirm(`Este vehículo ya tiene abierta la orden ${kotNum(abierta)} (${abierta.estado || ""}).\n\n¿Crear otra orden igual?`)) return;
+    }
+    rcBusy = true; msg.textContent = "Guardando..."; msg.style.color = "#999";
+    try {
+        if (nuevoCli) {
+            const r = await addDoc(collection(db, "clientes"), { ...nuevoCli, email: "", cumpleanos: "", cuentaCorriente: false, limiteCredito: null, dni: "", creado: serverTimestamp() });
+            clienteId = r.id; rcTmp.cli = r.id;
+        }
+        if (!veh) {
+            const datos = { clienteId, patente, marca, modelo, anio, creado: serverTimestamp() }; if (km) datos.kilometraje = km;
+            const r = await addDoc(collection(db, "vehiculos"), datos);
+            veh = { id: r.id, clienteId, patente, marca, modelo, kilometraje: km || null }; rcTmp.veh = veh;
+        } else if (!veh.clienteId || !clientesCache.some(c => c.id === veh.clienteId)) {
+            await updateDoc(doc(db, "vehiculos", veh.id), { clienteId }); veh = { ...veh, clienteId };
+        }
+        const id = await kotCrearOrden(veh, km, problema, borrador);
+        rcEl("modalRecepcion").classList.remove("abierto");
+        kotIrAOrden(id, borrador);
+    } catch (e) { err("Error: " + e.message + (rcTmp.cli || rcTmp.veh ? " (lo que ya se guardó no se pierde: volvé a tocar el botón)" : "")); }
+    finally { rcBusy = false; }
 };
 
 // ====== KM26 · Módulo Turnos / Agenda ======
@@ -10491,7 +10645,7 @@ function ktmVehiculos(sel) {
     const el = document.getElementById("ktmVeh");
     el.innerHTML = `<option value="">${l.length ? "Sin especificar" : "El cliente no tiene vehículos"}</option>` + l.map(v => `<option value="${v.id}">${escapar(v.patente || "")} - ${escapar(((v.marca || "") + " " + (v.modelo || "")).trim())}</option>`).join("") + `<option value="__nueva">Cargar otra patente...</option>`;
     el.value = sel && l.some(v => v.id === sel) ? sel : (l.length === 1 ? l[0].id : "");
-    document.getElementById("ktmNuevoBox").style.display = "none";
+    document.getElementById("ktmNuevoBox").style.display = "none"; resetMarcaModelo("ktm");
 }
 window.ktmVehCambio = function (v) { document.getElementById("ktmNuevoBox").style.display = v === "__nueva" ? "block" : "none"; };
 window.ktmServCambio = function (v) {
@@ -10528,7 +10682,7 @@ window.ktmGuardar = async function () {
             if (!pat) return err("Escribí la patente.");
             const ex = vehiculosCache.find(v => kvNormPat(v.patente) === kvNormPat(pat));
             if (ex && ex.clienteId !== ktCli) { const d = clientesCache.find(c => c.id === ex.clienteId); return err(`Esa patente ya está cargada${d ? " a nombre de " + kmNombreCl(d) : ""}.`); }
-            vehId = ex ? ex.id : (await addDoc(collection(db, "vehiculos"), { clienteId: ktCli, patente: pat, marca: document.getElementById("ktmMarca").value.trim(), modelo: document.getElementById("ktmModelo").value.trim(), anio: document.getElementById("ktmAnio").value.trim(), creado: serverTimestamp() })).id;
+            vehId = ex ? ex.id : (await addDoc(collection(db, "vehiculos"), { clienteId: ktCli, patente: pat, marca: valorFinalMarca("ktm"), modelo: valorFinalModelo("ktm"), anio: document.getElementById("ktmAnio").value.trim(), creado: serverTimestamp() })).id;
         }
         const datos = { clienteId: ktCli, vehiculoId: vehId || null, fechaHora: inicio, servicio, servicioId: cat ? cat.id : null, duracion: dur, observaciones: document.getElementById("ktmObs").value.trim(), mecanico: mec };
         if (ktEdit) {
@@ -10919,6 +11073,9 @@ window.kpAbrir = function (id, pre) {
     document.getElementById("modalPresupuestoKM").classList.add("abierto");
     if (!p) setTimeout(() => document.getElementById("kpmBuscar").focus(), 100);
 };
+// El botón "Nuevo presupuesto" del Inicio, de Caja y del "+" rápido llamaba a una función
+// que ya no existía: ahora abre el presupuesto nuevo.
+window.abrirModalPresupuesto = function () { window.cambiarTab("presupuestos"); window.kpAbrir(); };
 window.kpmLista = function (q) {
     q = (q || "").toLowerCase().trim(); const el = document.getElementById("kpmLista"), qp = q.replace(/[^a-z0-9]/g, ""), dig = q.replace(/\D/g, "");
     if (!q) { el.innerHTML = ""; return; }
@@ -10933,7 +11090,7 @@ function kpmCliPintar() { const c = clientesCache.find(x => x.id === kpCli); doc
 function kpmVehiculos(sel) {
     const l = vehiculosCache.filter(v => v.clienteId === kpCli), el = document.getElementById("kpmVeh");
     el.innerHTML = `<option value="">${l.length ? "Sin especificar" : "El cliente no tiene vehículos"}</option>` + l.map(v => `<option value="${v.id}">${escapar(v.patente || "")} - ${escapar(((v.marca || "") + " " + (v.modelo || "")).trim())}</option>`).join("") + `<option value="__nueva">Cargar otra patente...</option>`;
-    el.value = sel && l.some(v => v.id === sel) ? sel : (l.length === 1 ? l[0].id : ""); document.getElementById("kpmNuevoBox").style.display = "none";
+    el.value = sel && l.some(v => v.id === sel) ? sel : (l.length === 1 ? l[0].id : ""); document.getElementById("kpmNuevoBox").style.display = "none"; resetMarcaModelo("kpm");
 }
 window.kpmVehCambio = function (v) { document.getElementById("kpmNuevoBox").style.display = v === "__nueva" ? "block" : "none"; };
 window.kpmGuardar = async function () {
@@ -10946,7 +11103,7 @@ window.kpmGuardar = async function () {
             const pat = document.getElementById("kpmPatente").value.trim().toUpperCase(); if (!pat) return err("Escribí la patente.");
             const ex = vehiculosCache.find(v => kvNormPat(v.patente) === kvNormPat(pat));
             if (ex && ex.clienteId !== kpCli) { const d = clientesCache.find(c => c.id === ex.clienteId); return err("Esa patente ya está cargada" + (d ? " a nombre de " + kmNombreCl(d) : "") + "."); }
-            vid = ex ? ex.id : (await addDoc(collection(db, "vehiculos"), { clienteId: kpCli, patente: pat, marca: document.getElementById("kpmMarca").value.trim(), modelo: document.getElementById("kpmModelo").value.trim(), anio: document.getElementById("kpmAnio").value.trim(), creado: serverTimestamp() })).id;
+            vid = ex ? ex.id : (await addDoc(collection(db, "vehiculos"), { clienteId: kpCli, patente: pat, marca: valorFinalMarca("kpm"), modelo: valorFinalModelo("kpm"), anio: document.getElementById("kpmAnio").value.trim(), creado: serverTimestamp() })).id;
         }
         const c = clientesCache.find(x => x.id === kpCli) || {}, v = vehiculosCache.find(x => x.id === vid) || (vid ? { patente: document.getElementById("kpmPatente").value.trim().toUpperCase() } : {});
         const snap = { clienteId: kpCli, vehiculoId: vid || null, clienteNombre: kmNombreCl(c), vehiculoInfo: v.patente ? (((v.marca || "") + " " + (v.modelo || "")).trim() + " - " + v.patente).replace(/^ - /, "") : "" };
@@ -11488,16 +11645,14 @@ window.kccConfirmar = async function () {
     const btn = document.getElementById("kccGuardar"); if (btn.disabled) return; btn.disabled = true; msg.textContent = "Guardando..."; msg.style.color = "#999";
     const { v, c } = kfInfo(o), tipo = suma >= T.saldo - 0.5 ? "Pago final" : (T.cobrado > 0 ? "Pago parcial" : "Seña"), ahora = new Date().toISOString();
     try {
-        await updateDoc(doc(db, "ordenesTrabajo", o.id), { pagos: (o.pagos || []).concat(lineas.map(l => ({ monto: l.monto, medio: l.medio, tipo, fecha: ahora, usuario: kotUsuario() }))) });
-        try { for (const l of lineas) await addDoc(collection(db, "caja"), { tipo: "Ingreso", descripcion: `${tipo} ${kotNum(o)} - ${v.patente || o.patente || ""}${c.id ? " - " + kmNombreCl(c) : ""}`, monto: l.monto, medioPago: l.medio, clienteId: c.id || null, ordenId: o.id, usuario: kotUsuario(), fecha: serverTimestamp() }); }
-        catch (e) { alert("El pago quedó en la orden pero falló el registro en Caja: " + e.message + "\nRevisá los movimientos antes de volver a cobrar."); }
+        await kotGuardarPagoYCaja(o, lineas.map(l => ({ monto: l.monto, medio: l.medio, tipo, fecha: ahora, usuario: kotUsuario() })),
+            lineas.map(l => ({ tipo: "Ingreso", descripcion: `${tipo} ${kotNum(o)} - ${v.patente || o.patente || ""}${c.id ? " - " + kmNombreCl(c) : ""}`, monto: l.monto, medioPago: l.medio, clienteId: c.id || null, ordenId: o.id })));
         document.getElementById("modalCobroKM").classList.remove("abierto"); btn.disabled = false; window.mostrarToastExito("Cobro registrado");
     } catch (e) { btn.disabled = false; err("No se pudo registrar: " + e.message); }
 };
 window.knAgregarVeh = function () {
     const v = vehiculosCache.find(x => x.id === kotNV);
-    document.getElementById("modalNuevaOT").classList.remove("abierto"); window.abrirModalIngresarVehiculo();
-    if (v && v.clienteId) window.seleccionarClienteIngresarVehiculo(v.clienteId);
+    document.getElementById("modalNuevaOT").classList.remove("abierto"); window.abrirRecepcion(v && v.clienteId ? v.clienteId : null);
 };
 window.ktmVehNuevo = function () { if (!ktCli) { const m = document.getElementById("ktmMsg"); m.textContent = "Elegí primero el cliente."; m.style.color = "#ff8a8a"; return; } document.getElementById("ktmVeh").value = "__nueva"; document.getElementById("ktmNuevoBox").style.display = "block"; document.getElementById("ktmPatente").focus(); };
 window.kpmVehNuevo = function () { if (!kpCli) { const m = document.getElementById("kpmMsg"); m.textContent = "Elegí primero el cliente."; m.style.color = "#ff8a8a"; return; } document.getElementById("kpmVeh").value = "__nueva"; document.getElementById("kpmNuevoBox").style.display = "block"; document.getElementById("kpmPatente").focus(); };
@@ -11990,9 +12145,9 @@ const KH_CONSULTAS = [
     ] },
     { m: "vehiculos", q: "¿Cómo asocio un vehículo a un cliente?", tab: "vehiculos", pasos: [
         { sel: KH_NUEVO("vehiculos"), t: "Ingresar vehículo", x: "Tocá este botón. Si el cliente todavía no existe, primero creálo en Clientes." },
-        { sel: "#ivClienteBuscar", modal: "modalIngresarVehiculo", abre: () => window.abrirModalIngresarVehiculo(), t: "Elegí el cliente", x: "Buscalo por nombre o patente y tocalo: el vehículo queda asociado a él." },
-        { sel: "#ivPatente", modal: "modalIngresarVehiculo", abre: () => window.abrirModalIngresarVehiculo(), t: "Patente", x: "Escribí la patente. Si el vehículo ya existía, te lo avisa." },
-        { sel: "#modalIngresarVehiculo .modal-botones .btn-red", modal: "modalIngresarVehiculo", abre: () => window.abrirModalIngresarVehiculo(), t: "Guardar", x: "Guardá para registrar el ingreso del vehículo." }
+        { sel: "#rcCliBuscar", modal: "modalRecepcion", abre: () => window.abrirRecepcion(), t: "Cliente", x: "Buscalo por nombre o teléfono. Si es nuevo, completá nombre y teléfono debajo: se crea solo." },
+        { sel: "#rcPatente", modal: "modalRecepcion", abre: () => window.abrirRecepcion(), t: "Patente", x: "Escribí la patente. Si el vehículo ya existía, se completan solos el cliente y los datos." },
+        { sel: "#modalRecepcion .modal-botones .btn-red", modal: "modalRecepcion", abre: () => window.abrirRecepcion(), t: "Crear orden", x: "Crea la orden de trabajo del vehículo y te lleva a ella." }
     ] },
     { m: "turnos", q: "¿Cómo agendo un turno?", tab: "turnos", pasos: [
         { sel: KH_NUEVO("turnos"), t: "Nuevo turno", x: "Tocá este botón para agendar un turno." },
@@ -12444,8 +12599,8 @@ window.kxGuardarEsp = async function (tipo) {
         const v = vehiculosCache.find(x => x.id === o.vehiculoId) || {}, c = clientesCache.find(x => x.id === (v.clienteId || o.clienteId));
         if (!confirm("¿Registrar la devolución de " + formatoPlata(monto) + " de " + kotNum(o) + "?")) return;
         try {
-            await updateDoc(doc(db, "ordenesTrabajo", o.id), { pagos: (o.pagos || []).concat([{ monto: -monto, medio, tipo: "Devolución", motivo, fecha: new Date().toISOString(), usuario: kotUsuario() }]) });
-            await addDoc(collection(db, "caja"), { tipo: "Egreso", descripcion: "Devolución " + kotNum(o) + " - " + (v.patente || o.patente || "") + " - " + motivo, contraparte: c ? kmNombreCl(c) : "", categoria: "Devolución a cliente", medioPago: medio, monto, devolucion: true, ordenDevId: o.id, clienteId: (c && c.id) || null, cuentaBancaria: cta, usuario: kotUsuario(), fecha: serverTimestamp() });
+            await kotGuardarPagoYCaja(o, [{ monto: -monto, medio, tipo: "Devolución", motivo, fecha: new Date().toISOString(), usuario: kotUsuario() }],
+                [{ tipo: "Egreso", descripcion: "Devolución " + kotNum(o) + " - " + (v.patente || o.patente || "") + " - " + motivo, contraparte: c ? kmNombreCl(c) : "", categoria: "Devolución a cliente", medioPago: medio, monto, devolucion: true, ordenDevId: o.id, clienteId: (c && c.id) || null, cuentaBancaria: cta }]);
         } catch (e) { return err("No se pudo guardar: " + e.message); }
         window.mostrarToastExito("Devolución registrada");
     } else {
@@ -13379,7 +13534,7 @@ window.cerrarModales = function () {
     document.getElementById("modalFichaVehiculo").classList.remove("abierto");
     document.getElementById("modalQRVehiculo").classList.remove("abierto");
     const mct = document.getElementById("modalCambiarTitular"); if (mct) mct.classList.remove("abierto");
-    ["modalNuevaOT", "modalTurnoKM", "modalAjustesAgenda", "modalPresupuestoKM", "modalFacturaKM", "modalNuevaFactura", "modalFacturasHist", "modalCobroKM", "modalInformesExp"].forEach(i => { const m = document.getElementById(i); if (m) m.classList.remove("abierto"); });
+    ["modalNuevaOT", "modalRecepcion", "modalTurnoKM", "modalAjustesAgenda", "modalPresupuestoKM", "modalFacturaKM", "modalNuevaFactura", "modalFacturasHist", "modalCobroKM", "modalInformesExp"].forEach(i => { const m = document.getElementById(i); if (m) m.classList.remove("abierto"); });
     document.getElementById("modalFirmaEntrega").classList.remove("abierto");
     document.getElementById("modalIngresarVehiculo").classList.remove("abierto");
     document.getElementById("modalVerPresupuesto").classList.remove("abierto");
@@ -13391,6 +13546,15 @@ window.cerrarModales = function () {
     document.getElementById("modalOrdenTrabajo").classList.remove("abierto");
 };
 
+// Devuelve el cliente ya cargado con el mismo teléfono (últimos 8 dígitos) o DNI, si existe.
+function clienteRepetido(telefono, dni) {
+    const t = String(telefono || "").replace(/\D/g, "").slice(-8), d = String(dni || "").replace(/\D/g, "");
+    for (const c of clientesCache) {
+        if (t.length >= 8 && String(c.telefono || "").replace(/\D/g, "").slice(-8) === t) return { c, motivo: "teléfono" };
+        if (d.length >= 7 && String(c.dni || "").replace(/\D/g, "") === d) return { c, motivo: "DNI" };
+    }
+    return null;
+}
 window.guardarCliente = function (boton) {
 
     const inNombre = document.getElementById("cNombre");
@@ -13421,6 +13585,10 @@ window.guardarCliente = function (boton) {
         return;
     }
 
+    if (!editandoId) {
+        const rep = clienteRepetido(telefono, document.getElementById("cDni").value);
+        if (rep && !confirm(`Ya hay un cliente cargado con ese ${rep.motivo}: ${((rep.c.nombre || "") + " " + (rep.c.apellido || "")).trim()}.\n\n¿Cargarlo igual como cliente nuevo?\n(Si es la misma persona, tocá Cancelar y buscala en la lista.)`)) return;
+    }
     bloquearBoton(boton, "Guardando...");
     ejecutarGuardarCliente(nombre, apellido, telefono, email, cumpleanos, cuentaCorriente, limiteCredito, estado, boton);
 
@@ -13653,9 +13821,9 @@ const TOUR_PASOS = [
     },
     {
         tab: "clientes",
-        selector: 'button[onclick="abrirModalIngresarVehiculo()"]',
+        selector: 'button[onclick="abrirRecepcion()"]',
         titulo: "➕ Ingresar vehículo",
-        texto: "Cuando llega un auto al taller, arrancá siempre por acá. Si la patente ya existe, te ofrece un check-in de un solo toque en vez de cargar todo de nuevo."
+        texto: "Cuando llega un auto al taller, arrancá siempre por acá. Escribís la patente: si ya existe, se completa solo; si es nuevo, cargás cliente y vehículo en la misma pantalla y se crea la orden."
     },
     {
         tab: "turnos",
@@ -20831,6 +20999,13 @@ window.cobrarCuenta = function (boton) {
         return;
     }
 
+    // Evita contar dos veces un mismo trabajo: si el cliente (o el vehículo) tiene una orden
+    // abierta con saldo pendiente, avisa antes de cobrar por esta pantalla.
+    const ordenesConSaldo = ordenesTrabajoCache.filter(o => o.estado !== "Finalizada" && o.estado !== "Cancelada" && (vehiculoId ? o.vehiculoId === vehiculoId : o.clienteId === clienteId) && kotTotales(o).saldo > 0.5);
+    if (ordenesConSaldo.length) {
+        const o = ordenesConSaldo[0];
+        if (!confirm(`Ojo: ${kmNombreCl(cliente)} tiene la orden ${kotNum(o)} con ${formatoPlata(kotTotales(o).saldo)} de saldo pendiente.\n\nSi este cobro es de esa orden, tocá Cancelar y cobralo desde la orden (botón Cobrar) para que no se cuente dos veces.\n\n¿Es un cobro aparte y querés cobrarlo igual desde acá?`)) return;
+    }
     bloquearBoton(boton, "Cobrando...");
     ejecutarCobroCuenta(clienteId, vehiculoId, cliente, estado, boton);
 
