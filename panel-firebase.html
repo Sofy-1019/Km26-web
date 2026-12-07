@@ -5314,7 +5314,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
         <button data-tab="turnos" data-roles="admin,recepcion,mecanico" onclick="cambiarTab('turnos')">Turnos</button>
         <button data-tab="presupuestos" data-roles="admin,recepcion" onclick="cambiarTab('presupuestos')">Presupuestos</button>
         <button data-tab="caja" data-roles="admin,recepcion" onclick="cambiarTab('caja')">Caja</button>
-        <button data-tab="cuentas" data-roles="admin,recepcion" onclick="cambiarTab('cuentas')">Cuentas / Cobros</button>
+        <button data-tab="cuentas" data-roles="admin,recepcion" onclick="cambiarTab('cuentas')">Cuentas y saldos</button>
         <button data-tab="usuarios" data-roles="admin" onclick="cambiarTab('usuarios')">👤 Usuarios</button>
         <button data-tab="reportes" data-roles="admin" onclick="cambiarTab('reportes')">📊 Reportes</button>
     </nav>
@@ -5548,6 +5548,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
             <button class="km-cl-nuevo" onclick="abrirModalCliente()"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nuevo cliente</button>
             <div class="km-cl-buscar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="text" id="kmClBuscar" placeholder="Buscar por nombre, DNI, teléfono o patente..." oninput="kmClBuscarCambio(this.value)" autocomplete="off"></div>
             <button class="km-cl-btn-taller" onclick="kmClVer('taller')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 01-2-2v-1.4a2 2 0 01.4-1.2L5.5 9a2 2 0 011.6-.8h9.8a2 2 0 011.6.8l2.1 3.4a2 2 0 01.4 1.2V15a2 2 0 01-2 2"/></svg>En taller (<span id="kmClTallerN">0</span>)</button>
+            <button class="km-cl-btn-taller" id="btnLimpieza" style="display:none" onclick="limpiezaAbrir()">🧹 Limpiar datos</button>
         </div>
         <div class="km-cl-grid">
             <aside class="km-cl-lista">
@@ -9993,8 +9994,9 @@ function kotRenderDetalle() {
     try { koBind(); } catch (e) { }
 
     bar.innerHTML = `<button onclick="kotImprimir(false)">${KMI.doc}Imprimir OT</button><button onclick="kotImprimir(true)">${KMI.doc}Exportar PDF</button>
-        <button class="verde" onclick="kotWhatsApp()">${KMI.wa}Enviar por WhatsApp</button>
-        ${cerrada ? "" : `<button class="verde" onclick="kotFinalizar()">✓ Finalizar orden</button>`}`;
+        <button class="verde" onclick="kotWhatsApp()">${KMI.wa}Enviar presupuesto</button>
+        <button class="verde" onclick="kotAvisarListo()">${KMI.wa}Avisar: listo para retirar</button>
+        ${cerrada ? "" : `<button class="verde" onclick="kotEntregarYCobrar()">💰 Entregar y cobrar</button><button onclick="kotFinalizar()">✓ Finalizar sin cobrar</button>`}`;
 }
 function tab_diag() { return kotTab === "diag"; }
 
@@ -10102,7 +10104,8 @@ window.kotWhatsApp = async function () {
 };
 
 // ---------- finalizar ----------
-window.kotFinalizar = async function () {
+window.kotFinalizar = async function (opts) {
+    const auto = !!(opts && opts.sinConfirmar === true);
     const o = ordenesTrabajoCache.find(x => x.id === kotSel); if (!o) return;
     const v = vehiculosCache.find(x => x.id === o.vehiculoId);
     const T = kotTotales(o);
@@ -10117,7 +10120,7 @@ window.kotFinalizar = async function () {
         if (rolActual !== "admin") { alert(`Hay un saldo pendiente de ${formatoPlata(T.saldo)}. Solo el administrador puede finalizar la orden con saldo pendiente.`); return; }
         msg += "\n\nComo administrador podés autorizar la finalización con saldo pendiente.";
     }
-    if (!confirm(msg)) return;
+    if (!(auto && T.saldo <= 0.5) && !confirm(msg)) return;
     try {
         await kotCambiarEstadoDe(o, "Finalizada");
         const desc = (o.trabajos || []).map(t => t.descripcion).filter(Boolean).join(" + ");
@@ -10132,6 +10135,39 @@ window.kotFinalizar = async function () {
         await updateDoc(doc(db, "ordenesTrabajo", o.id), { historialRegistrado: true, saldoAutorizado: T.saldo > 0.5 ? { monto: T.saldo, por: kotUsuario(), fecha: new Date().toISOString() } : null });
         window.mostrarToastExito("Orden finalizada");
     } catch (e) { alert("No se pudo finalizar: " + e.message); }
+};
+
+// Cierra la orden en un solo paso: cobra el saldo (si hay), la finaliza y la deja en el historial.
+window.kotEntregarYCobrar = async function () {
+    const o = ordenesTrabajoCache.find(x => x.id === kotSel); if (!o) return;
+    const T = kotTotales(o);
+    if (T.saldo > 0.5) {
+        const selMedio = document.getElementById("kpMedio"), medio = selMedio ? selMedio.value : "Efectivo";
+        if (!confirm(`Entregar y cobrar ${kotNum(o)}\n\nSe cobran ${formatoPlata(T.saldo)} en ${medio} (pago final) y la orden queda finalizada.\n\nSi pagó con otro medio, tocá Cancelar y elegilo en el recuadro "Pagos".`)) return;
+        const v = vehiculosCache.find(x => x.id === o.vehiculoId) || {};
+        const c = clientesCache.find(x => x.id === (v.clienteId || o.clienteId));
+        const antes = (o.pagos || []).length;
+        try {
+            await kotGuardarPagoYCaja(o, [{ monto: T.saldo, medio, tipo: "Pago final", fecha: new Date().toISOString(), usuario: kotUsuario() }],
+                [{ tipo: "Ingreso", descripcion: `Pago final ${kotNum(o)} - ${v.patente || o.patente || ""}${c ? " - " + kmNombreCl(c) : ""}`, monto: T.saldo, medioPago: medio, clienteId: (c && c.id) || null, ordenId: o.id }]);
+        } catch (e) { alert("No se pudo registrar el cobro: " + e.message); return; }
+        for (let i = 0; i < 40; i++) { const n = ordenesTrabajoCache.find(x => x.id === o.id); if (n && (n.pagos || []).length > antes) break; await new Promise(r => setTimeout(r, 100)); }
+    }
+    await window.kotFinalizar({ sinConfirmar: true });
+};
+// WhatsApp: "tu vehículo está listo", con el saldo (si queda) y el link al historial.
+window.kotAvisarListo = function () {
+    const o = ordenesTrabajoCache.find(x => x.id === kotSel); if (!o) return;
+    const v = vehiculosCache.find(x => x.id === o.vehiculoId) || {};
+    const c = clientesCache.find(x => x.id === (v.clienteId || o.clienteId));
+    const tel = c ? String(c.telefono || "").replace(/\D/g, "") : "";
+    if (!tel) { alert("El cliente no tiene teléfono cargado."); return; }
+    const T = kotTotales(o), cfg = (typeof configuracionActual !== "undefined" && configuracionActual) || {};
+    const neg = cfg.nombreNegocio || "KM26 Performance", dir = cfg.direccion || "";
+    const link = v.id ? `${window.location.origin}${window.location.pathname.replace(/[^/]*$/, "")}historial-publico.html?id=${v.id}` : "";
+    const texto = `Hola ${c.nombre || ""}! Tu ${((v.marca || "") + " " + (v.modelo || "")).trim() || "vehículo"} (${v.patente || o.patente || ""}) ya está listo para retirar en ${neg}.` +
+        (T.saldo > 0.5 ? `\n\nSaldo a abonar: ${formatoPlata(T.saldo)}.` : "") + (dir ? `\n\nTe esperamos en ${dir}.` : "") + (link ? `\n\nPodés ver lo que le hicimos acá: ${link}` : "") + "\n\n¡Gracias por confiar en nosotros!";
+    window.open(`https://wa.me/549${tel}?text=${encodeURIComponent(texto)}`, "_blank");
 };
 
 // ---------- fotos ----------
@@ -10552,7 +10588,13 @@ window.ktConvertir = async function () {
     const t = turnosCache.find(x => x.id === ktSel); if (!t) return;
     if (t.ordenId && ordenesTrabajoCache.some(o => o.id === t.ordenId)) { kotSel = t.ordenId; window.cambiarTab("ordenes"); return; }
     const { v } = ktTurnoInfo(t);
-    if (!v.id) { alert("Este turno no tiene vehículo. Editá el turno y elegí o cargá la patente."); return; }
+    if (!v.id) {
+        if (confirm("Este turno no tiene vehículo cargado.\n\n¿Abrir Recepción para cargarlo y crear la orden? (el cliente y el servicio ya quedan completados)")) {
+            window.abrirRecepcion(t.clienteId || null);
+            const e = document.getElementById("rcProblema"); if (e) e.value = [t.servicio, t.observaciones].filter(Boolean).join(" · ");
+        }
+        return;
+    }
     if (!confirm("¿Convertir este turno en una orden de trabajo?")) return;
     try {
         const numero = ordenesTrabajoCache.reduce((m, o) => Math.max(m, kotN(o.numero)), 0) + 1;
@@ -12779,7 +12821,87 @@ window.ktSolRechazar = async function (id) {
     try { await deleteDoc(doc(db, "solicitudesTurno", id)); setTimeout(kaSync, 300); window.open("https://wa.me/549" + ktSolTel(s.telefono) + "?text=" + encodeURIComponent("Hola " + (s.nombre || "").split(" ")[0] + "! No pudimos confirmar el turno que pediste en KM26 Performance (" + ktSolFecha(s) + "). ¿Te queda bien otro día u horario?"), "_blank"); } catch (e) { alert("No se pudo rechazar: " + e.message); }
 };
 
+// ====== Limpieza de datos (solo admin): unificar marcas y fusionar clientes repetidos ======
+const LZ_ALIAS = { "vw": "Volkswagen", "v w": "Volkswagen", "chevy": "Chevrolet", "gm": "Chevrolet", "general motors": "Chevrolet", "citroen": "Citroën", "mercedes": "Mercedes-Benz", "mercedes benz": "Mercedes-Benz", "mercedez benz": "Mercedes-Benz", "mercedez": "Mercedes-Benz", "benz": "Mercedes-Benz", "alfa": "Alfa Romeo", "gwm": "Great Wall" };
+const lzNorm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+function lzCanonica(m) { const k = lzNorm(m); if (!k) return null; if (LZ_ALIAS[k]) return LZ_ALIAS[k]; return LISTA_MARCAS.find(x => lzNorm(x) === k) || null; }
+function lzMarcas() {
+    const cambios = [], raras = {};
+    vehiculosCache.forEach(v => { const m = String(v.marca || "").trim(); if (!m) return; const c = lzCanonica(m); if (c) { if (c !== v.marca) cambios.push({ id: v.id, de: v.marca, a: c }); } else raras[m] = (raras[m] || 0) + 1; });
+    return { cambios, raras };
+}
+let lzGrupos = [];
+function lzArmarGrupos() {
+    const padre = {}, f = x => padre[x] === x ? x : (padre[x] = f(padre[x])), un = (a, b) => { padre[f(a)] = f(b); };
+    clientesCache.forEach(c => { padre[c.id] = c.id; });
+    const claves = new Map();
+    clientesCache.forEach(c => {
+        const t = String(c.telefono || "").replace(/\D/g, "").slice(-8), d = String(c.dni || "").replace(/\D/g, "");
+        [t.length >= 8 ? "t" + t : null, d.length >= 7 ? "d" + d : null].filter(Boolean).forEach(k => { if (claves.has(k)) un(claves.get(k), c.id); else claves.set(k, c.id); });
+    });
+    const g = {}; clientesCache.forEach(c => { const r = f(c.id); (g[r] = g[r] || []).push(c.id); });
+    return Object.values(g).filter(a => a.length > 1);
+}
+window.limpiezaCerrar = function () { const d = document.getElementById("modalLimpieza"); if (d) d.remove(); };
+window.limpiezaAbrir = function () {
+    if (rolActual !== "admin") { alert("Solo el administrador puede usar la limpieza de datos."); return; }
+    let d = document.getElementById("modalLimpieza");
+    if (!d) { d = document.createElement("div"); d.className = "overlay abierto"; d.id = "modalLimpieza"; document.body.appendChild(d); }
+    lzGrupos = lzArmarGrupos();
+    const M = lzMarcas();
+    const cuentaV = id => vehiculosCache.filter(v => v.clienteId === id).length, cuentaO = id => ordenesTrabajoCache.filter(o => o.clienteId === id).length;
+    const rar = Object.entries(M.raras);
+    d.innerHTML = `<div class="modal" style="max-width:680px;max-height:88vh;overflow:auto;color:#fff;font-size:16px"><button class="modal-cerrar-x" onclick="limpiezaCerrar()" aria-label="Cerrar">✕</button>
+      <h3>🧹 Limpiar datos</h3>
+      <h4 style="margin:14px 0 6px">1. Marcas escritas distinto</h4>
+      ${M.cambios.length ? `<p style="color:#e4e4e8">Se van a corregir ${M.cambios.length} vehículo(s):</p>
+        <div style="max-height:160px;overflow:auto;background:#1a1a1a;border-radius:8px;padding:8px 12px">${M.cambios.slice(0, 60).map(c => `<div>${escapar(c.de)} → <b>${escapar(c.a)}</b></div>`).join("")}${M.cambios.length > 60 ? `<div>… y ${M.cambios.length - 60} más</div>` : ""}</div>
+        <button class="btn-red" style="margin-top:10px" onclick="lzAplicarMarcas()">Corregir ${M.cambios.length} marca(s)</button>` : `<p style="color:#5fd98a">✓ No hay marcas para corregir.</p>`}
+      ${rar.length ? `<p style="color:#e4e4e8;margin-top:10px">Marcas que no reconozco (no las toco): ${rar.map(([m, n]) => escapar(m) + " (" + n + ")").join(", ")}</p>` : ""}
+      <h4 style="margin:22px 0 6px">2. Clientes repetidos</h4>
+      <p style="color:#e4e4e8;font-size:14px">Se consideran repetidos los que comparten teléfono o DNI.</p>
+      ${lzGrupos.length ? lzGrupos.map((ids, gi) => `<div style="background:#1a1a1a;border-radius:10px;padding:12px;margin:10px 0">
+          ${ids.map((id, k) => { const c = clientesCache.find(x => x.id === id) || {}; return `<label style="display:flex;gap:10px;align-items:center;padding:6px 0;cursor:pointer"><input type="radio" name="lzp${gi}" value="${id}" ${k === 0 ? "checked" : ""}><span><b>${escapar(kmNombreCl(c))}</b> · ${escapar(c.telefono || "sin teléfono")}<br><small style="color:#bbb;font-size:13px">${cuentaV(id)} vehículo(s) · ${cuentaO(id)} orden(es)</small></span></label>`; }).join("")}
+          <div style="color:#bbb;font-size:13px;margin:4px 0 8px">El marcado es el que queda. Los demás se juntan con él.</div>
+          <button class="btn-red" onclick="lzFusionar(${gi})">Juntar en uno</button></div>`).join("") : `<p style="color:#5fd98a">✓ No hay clientes repetidos.</p>`}
+      <div id="lzMsg" style="margin-top:10px;font-size:14px"></div></div>`;
+};
+window.lzAplicarMarcas = async function () {
+    if (rolActual !== "admin") return;
+    const { cambios } = lzMarcas(); if (!cambios.length) return;
+    if (!confirm(`Se corrige la marca de ${cambios.length} vehículo(s). ¿Seguir?`)) return;
+    const msg = document.getElementById("lzMsg");
+    try {
+        for (let i = 0; i < cambios.length; i += 400) { const b = writeBatch(db); cambios.slice(i, i + 400).forEach(c => b.update(doc(db, "vehiculos", c.id), { marca: c.a })); await b.commit(); }
+        ksLogManual("modificar", "vehiculos", "Marcas unificadas: " + cambios.length);
+        window.mostrarToastExito("Marcas corregidas"); setTimeout(window.limpiezaAbrir, 600);
+    } catch (e) { if (msg) { msg.textContent = "No se pudo: " + e.message; msg.style.color = "#ff8a8a"; } }
+};
+window.lzFusionar = async function (gi) {
+    if (rolActual !== "admin") { alert("Solo el administrador puede juntar clientes."); return; }
+    const ids = lzGrupos[gi]; if (!ids) return;
+    const sel = document.querySelector(`input[name="lzp${gi}"]:checked`); if (!sel) { alert("Marcá cuál cliente queda."); return; }
+    const pid = sel.value, otros = ids.filter(x => x !== pid), prin = clientesCache.find(c => c.id === pid); if (!prin) return;
+    if (!confirm(`Se juntan ${ids.length} clientes en "${kmNombreCl(prin)}".\n\nSus vehículos, órdenes, presupuestos, turnos y cobros pasan a este cliente y los otros se borran.\n\nNo se puede deshacer. ¿Seguir?`)) return;
+    const msg = document.getElementById("lzMsg"); if (msg) { msg.textContent = "Juntando..."; msg.style.color = "#e4e4e8"; }
+    try {
+        const cols = ["vehiculos", "ordenesTrabajo", "presupuestos", "turnos", "caja", "cuentas", "pagosCuenta", "facturas", "inspecciones", "entregasFirmadas"], ops = [];
+        for (const oid of otros) for (const col of cols) {
+            const q = await getDocs(query(collection(db, col), where("clienteId", "==", oid)));
+            q.docs.forEach(d => ops.push({ ref: d.ref, data: col === "presupuestos" ? { clienteId: pid, clienteNombre: kmNombreCl(prin) } : { clienteId: pid } }));
+        }
+        for (let i = 0; i < ops.length; i += 400) { const b = writeBatch(db); ops.slice(i, i + 400).forEach(o => b.update(o.ref, o.data)); await b.commit(); }
+        const extra = {};
+        ["email", "dni", "direccion", "cumpleanos"].forEach(k => { if (!prin[k]) { const o = otros.map(id => clientesCache.find(c => c.id === id)).find(c => c && c[k]); if (o) extra[k] = o[k]; } });
+        if (Object.keys(extra).length) await updateDoc(doc(db, "clientes", pid), extra);
+        for (const oid of otros) await deleteDoc(doc(db, "clientes", oid));
+        ksLogManual("modificar", "clientes", "Clientes juntados en " + kmNombreCl(prin) + " (" + otros.length + " repetido/s)");
+        window.mostrarToastExito("Clientes juntados"); setTimeout(window.limpiezaAbrir, 800);
+    } catch (e) { if (msg) { msg.textContent = "No se pudo completar: " + e.message + ". Se puede volver a intentar."; msg.style.color = "#ff8a8a"; } }
+};
+
 function renderClientes(lista) {
+    try { const bl = document.getElementById("btnLimpieza"); if (bl) bl.style.display = rolActual === "admin" ? "" : "none"; } catch (e) { }
     try { kmClRender(); } catch (e) { console.error("KM Clientes:", e); }
 
     const el = document.getElementById("tablaClientes");
@@ -21014,7 +21136,9 @@ window.cobrarCuenta = function (boton) {
     const ordenesConSaldo = ordenesTrabajoCache.filter(o => o.estado !== "Finalizada" && o.estado !== "Cancelada" && (vehiculoId ? o.vehiculoId === vehiculoId : o.clienteId === clienteId) && kotTotales(o).saldo > 0.5);
     if (ordenesConSaldo.length) {
         const o = ordenesConSaldo[0];
-        if (!confirm(`Ojo: ${kmNombreCl(cliente)} tiene la orden ${kotNum(o)} con ${formatoPlata(kotTotales(o).saldo)} de saldo pendiente.\n\nSi este cobro es de esa orden, tocá Cancelar y cobralo desde la orden (botón Cobrar) para que no se cuente dos veces.\n\n¿Es un cobro aparte y querés cobrarlo igual desde acá?`)) return;
+        if (confirm(`${kmNombreCl(cliente)} tiene la orden ${kotNum(o)} con ${formatoPlata(kotTotales(o).saldo)} de saldo pendiente.\n\nLos trabajos del taller se cobran desde la orden, para que no se cuenten dos veces.\n\nAceptar = ir a la orden y cobrar ahí.\nCancelar = seguir cobrando acá (es una deuda aparte).`)) {
+            kotSel = o.id; window.cerrarModales && window.cerrarModales(); window.cambiarTab("ordenes"); return;
+        }
     }
     bloquearBoton(boton, "Cobrando...");
     ejecutarCobroCuenta(clienteId, vehiculoId, cliente, estado, boton);
