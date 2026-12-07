@@ -9178,7 +9178,7 @@ function escucharClientes() {
 
     onSnapshot(q, (snapshot) => {
 
-        clientesCache = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        clientesCache = snapshot.docs.map(d => ({ id: d.id, ...d.data() })); try { if (typeof ksVpProgramar === "function") ksVpProgramar(); } catch (e) { }
         renderClientes(clientesCache);
 
     });
@@ -12382,10 +12382,20 @@ function ksCerrando() { return new Promise(res => { try { ksLogManual("Cerró se
 // ---------- QR: documento público del vehículo (solo datos autorizados) ----------
 let ksVpCache = {}, ksVpUnsub = null, ksVpT = null, ksVpListo = false, ksVpBusy = false, ksVpErr = false;
 const ksEst = (o) => JSON.stringify(o, (k, v) => (v && typeof v === "object" && !Array.isArray(v)) ? Object.keys(v).sort().reduce((a, x) => { a[x] = v[x]; return a; }, {}) : v);
+// Nombre que ve quien escanea el QR: nombre completo + inicial del apellido (no se publica teléfono, DNI ni dirección).
+function ksNombrePublico(v) {
+    try {
+        const c = (typeof clientesCache !== "undefined" ? clientesCache : []).find(x => x.id === v.clienteId);
+        if (!c) return null;
+        const nom = String(c.nombre || "").trim(), ap = String(c.apellido || "").trim();
+        const r = (nom + (ap ? " " + ap.charAt(0).toUpperCase() + "." : "")).trim();
+        return r || null;
+    } catch (e) { return null; }
+}
 function ksVpDe(v) {
     const n = (x) => (x === undefined || x === "" ? null : x);
     return {
-        patente: v.patente || "", marca: v.marca || "", modelo: v.modelo || "", anio: n(v.anio), kilometraje: n(v.kilometraje), combustible: n(v.combustible), color: n(v.color),
+        propietario: ksNombrePublico(v), patente: v.patente || "", marca: v.marca || "", modelo: v.modelo || "", anio: n(v.anio), kilometraje: n(v.kilometraje), combustible: n(v.combustible), color: n(v.color),
         proximoServiceFecha: n(v.proximoServiceFecha), proximoServiceKm: n(v.proximoServiceKm),
         historialResumen: (v.historialResumen || []).slice(0, 30).map(h => ({ fecha: (h.fecha && typeof h.fecha.toDate === "function") ? h.fecha.toDate().toISOString() : (h.fecha || null), descripcion: String(h.descripcion || "") }))
     };

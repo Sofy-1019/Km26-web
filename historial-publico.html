@@ -46,8 +46,8 @@ body{
 }
 
 .logo-sub{
-    font-size:11px;
-    color:#888;
+    font-size:13px;
+    color:#bbb;
 }
 
 .tarjeta-vehiculo{
@@ -57,25 +57,49 @@ body{
     margin-bottom:22px;
 }
 
-.patente{
-    font-family:'Orbitron','Montserrat',sans-serif;
-    font-size:22px;
+.propietario{
+    font-size:13px;
+    color:#bbb;
+    text-transform:uppercase;
+    letter-spacing:.6px;
+    font-weight:600;
+    margin-bottom:2px;
+}
+
+.propietario-nombre{
+    font-size:24px;
+    font-weight:800;
     color:#fff;
-    margin-bottom:4px;
+    margin-bottom:14px;
+    line-height:1.2;
+}
+
+.patente{
+    display:inline-block;
+    font-family:'Orbitron','Montserrat',sans-serif;
+    font-size:24px;
+    color:#fff;
+    background:#2a2a2e;
+    border:2px solid #d71920;
+    border-radius:8px;
+    padding:6px 14px;
+    letter-spacing:2px;
+    margin-bottom:8px;
 }
 
 .detalle-vehiculo{
-    color:#999;
-    font-size:13px;
+    color:#ddd;
+    font-size:16px;
+    font-weight:600;
     margin-bottom:16px;
 }
 
 .dato-fila{
     display:flex;
     justify-content:space-between;
-    padding:8px 0;
-    border-bottom:1px dashed #2a2a2a;
-    font-size:13px;
+    padding:10px 0;
+    border-bottom:1px dashed #3a3a3e;
+    font-size:15px;
 }
 
 .dato-fila:last-child{
@@ -83,13 +107,17 @@ body{
 }
 
 .dato-fila span:first-child{
-    color:#888;
+    color:#bbb;
+}
+.dato-fila span:last-child{
+    color:#fff;
+    font-weight:600;
 }
 
 .seccion-titulo{
-    font-size:12px;
-    font-weight:700;
-    color:#888;
+    font-size:15px;
+    font-weight:800;
+    color:#fff;
     text-transform:uppercase;
     letter-spacing:.5px;
     margin:24px 0 12px;
@@ -97,20 +125,29 @@ body{
 
 .item-historial{
     background:#1a1a1a;
+    border-left:4px solid #d71920;
     border-radius:12px;
     padding:14px 16px;
-    margin-bottom:8px;
+    margin-bottom:10px;
 }
 
 .item-historial-fecha{
-    font-size:11px;
-    color:#777;
-    margin-bottom:4px;
+    font-size:15px;
+    font-weight:700;
+    color:#ff8a8a;
+    margin-bottom:2px;
+}
+
+.item-historial-hace{
+    font-size:13px;
+    color:#bbb;
+    margin-bottom:8px;
 }
 
 .item-historial-desc{
-    font-size:14px;
-    color:#eee;
+    font-size:16px;
+    line-height:1.45;
+    color:#fff;
 }
 
 .item-historial-costo{
@@ -121,17 +158,17 @@ body{
 
 .vacio{
     text-align:center;
-    color:#666;
+    color:#bbb;
     padding:30px;
-    font-size:13px;
+    font-size:15px;
     background:#1a1a1a;
     border-radius:12px;
 }
 
 .footer{
     text-align:center;
-    color:#555;
-    font-size:11px;
+    color:#aaa;
+    font-size:13px;
     margin-top:40px;
 }
 
@@ -187,6 +224,17 @@ function escapar(s) {
     return String(s).replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+function haceCuanto(f) {
+    const d = Math.floor((Date.now() - f.getTime()) / 86400000);
+    if (d < 1) return "Hoy";
+    if (d === 1) return "Ayer";
+    if (d < 30) return "Hace " + d + " días";
+    const m = Math.floor(d / 30);
+    if (m < 12) return "Hace " + m + (m === 1 ? " mes" : " meses");
+    const a = Math.floor(d / 365);
+    return "Hace " + a + (a === 1 ? " año" : " años");
+}
+
 function formatoPlata(n) {
     n = Number(n) || 0;
     return "$" + Math.round(n).toLocaleString("es-AR");
@@ -224,6 +272,7 @@ async function cargar() {
 
         let html = `
             <div class="tarjeta-vehiculo">
+                ${v.propietario ? `<div class="propietario">Titular</div><div class="propietario-nombre">${escapar(v.propietario)}</div>` : ""}
                 <div class="patente">${escapar(v.patente || "-")}</div>
                 <div class="detalle-vehiculo">${escapar(v.marca || "")} ${escapar(v.modelo || "")} ${escapar(v.anio || "")}</div>
                 ${v.kilometraje ? `<div class="dato-fila"><span>Kilometraje</span><span>${Number(v.kilometraje).toLocaleString("es-AR")} km</span></div>` : ""}
@@ -240,10 +289,11 @@ async function cargar() {
         } else {
             html += resumen.map(h => {
                 const f = h.fecha ? new Date(h.fecha) : null;
-                const fechaTexto = f ? f.toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric" }) : "";
-                const horaTexto = f ? f.toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" }) : "";
+                const ok = f && !isNaN(f);
+                const fechaTexto = ok ? f.toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : "";
+                const fechaCap = fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(1);
                 return `<div class="item-historial">
-                    <div class="item-historial-fecha">${fechaTexto}${horaTexto ? " · " + horaTexto + " hs" : ""}</div>
+                    ${ok ? `<div class="item-historial-fecha">${fechaCap}</div><div class="item-historial-hace">${haceCuanto(f)}</div>` : ""}
                     <div class="item-historial-desc">${escapar(h.descripcion || "")}</div>
                 </div>`;
             }).join("");
