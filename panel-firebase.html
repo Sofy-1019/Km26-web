@@ -5250,7 +5250,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
             </div>
 
             <div class="header-acciones">
-                <button class="header-btn-accion" style="background:linear-gradient(180deg,#2fdb6e,#1fa851);border:none;color:#fff;" onclick="abrirModalCuenta()">💲 COBROS</button>
+                <button class="header-btn-accion" style="background:linear-gradient(180deg,#2fdb6e,#1fa851);border:none;color:#fff;" onclick="cobrarAhora()">💲 COBROS</button>
                 <button class="header-btn-accion roja" onclick="abrirModalCliente()">+ Nuevo cliente</button>
 
                 <div class="email-wrap" style="position:relative;">
@@ -5399,7 +5399,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
                     <div class="km-accesos">
                 <button class="km-acc principal" onclick="abrirRecepcion()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Ingresar<br>vehículo</span></button>
                 <button class="km-acc " onclick="abrirModalTurno()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 13v5M9.5 15.5h5"/></svg><span>Nuevo<br>turno</span></button>
-                <button class="km-acc " onclick="abrirModalCuenta()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9v.01M18 15v.01"/></svg><span>Cobrar</span></button>
+                <button class="km-acc " onclick="cobrarAhora()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9v.01M18 15v.01"/></svg><span>Cobrar</span></button>
                 <button class="km-acc " onclick="abrirModalPresupuesto()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Nuevo<br>presupuesto</span></button>
                 <button class="km-acc " onclick="cambiarTab('clientes')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18 14.3c2.2.7 3.5 2.6 3.5 5.7"/></svg><span>Clientes</span></button>
                 <button class="km-acc " onclick="kmBuscarPatente()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Buscar<br>por patente</span></button>
@@ -5476,7 +5476,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
                     <button class="dash-accion-btn azul" onclick="abrirRecepcion()" title="Cargá un vehículo que acaba de llegar al taller"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M5 17a2 2 0 01-2-2v-1.4a2 2 0 01.4-1.2L5.5 9a2 2 0 011.6-.8h9.8a2 2 0 011.6.8l2.1 3.4a2 2 0 01.4 1.2V15a2 2 0 01-2 2"/></svg></span>Ingresar vehículo</button>
                     <button class="dash-accion-btn violeta" onclick="abrirModalTurno()" title="Agendá un turno para otro día"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>Nuevo turno</button>
                     <button class="dash-accion-btn azul" onclick="abrirModalPresupuesto()" title="Armá una cotización para mandarle al cliente"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>Nuevo presupuesto</button>
-                    <button class="dash-accion-btn verde" onclick="abrirModalCuenta()" title="Cobrale a un cliente por un trabajo ya hecho"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span>Registrar cobro</button>
+                    <button class="dash-accion-btn verde" onclick="cobrarAhora()" title="Cobrale a un cliente por un trabajo ya hecho"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span>Registrar cobro</button>
                     <button class="dash-accion-btn naranja" onclick="modoEscaner='venta'; abrirEscaner()" title="Escaneá el código de un producto para venderlo al toque, sin buscarlo a mano"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/></svg></span>Venta rápida</button>
                     <button class="dash-accion-btn whatsapp" onclick="cambiarTab('clientes')" title="Buscá un cliente para escribirle por WhatsApp"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2h-5l-4 4v-4H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></span>WhatsApp</button>
                 </div>
@@ -5998,6 +5998,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
                     <div style="font-size:24px;font-weight:800;color:#fff;font-family:'Montserrat',sans-serif;" id="cajaEfectivoDisponible">$0</div>
                     <div style="font-size:10.5px;color:#666;margin-bottom:14px;" id="cajaActualizadoTexto">-</div>
                     <button class="btn-red" style="width:100%;" onclick="abrirModalCaja()">+ Registrar movimiento</button>
+                    <button class="btn-chico" style="width:100%;margin-top:8px;" onclick="gxAbrir()">💸 Cargar gasto rápido</button>
                 </div>
 
                 <div class="dash-panel-nuevo" style="margin-top:14px;">
@@ -6009,6 +6010,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
                     <div class="dash-panel-nuevo-titulo">Accesos rápidos</div>
                     <div class="caja-accesos-grid">
                         <div class="caja-acceso-item" onclick="abrirModalCajaConTipo('Ingreso')" title="Registrá plata que entró (una venta, un cobro, etc.)"><div class="caja-acceso-icono verde">↓</div>Nuevo ingreso</div>
+                        <div class="caja-acceso-item" onclick="gxAbrir()" title="Cargar un gasto en 3 toques: luz, wifi, comida, bebidas, etc."><div class="caja-acceso-icono rojo">💸</div>Gastos</div>
                         <div class="caja-acceso-item" onclick="abrirModalCajaConTipo('Egreso')" title="Registrá plata que salió (una compra, un gasto, etc.)"><div class="caja-acceso-icono rojo">↑</div>Nuevo egreso</div>
                         <div class="caja-acceso-item" onclick="abrirModalCajaConTipo('Transferencia')" title="Movimiento entre dos medios de pago (ej: sacaste efectivo y lo pasaste a la cuenta bancaria)"><div class="caja-acceso-icono azul">⇄</div>Transferencia</div>
                         <div class="caja-acceso-item" onclick="abrirModalArqueoCaja()" title="Contá el efectivo real que tenés en el cajón y compará contra lo que dice el sistema"><div class="caja-acceso-icono ambar">🧮</div>Arqueo de caja</div>
@@ -7247,7 +7249,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M5 17a2 2 0 01-2-2v-1.4a2 2 0 01.4-1.2L5.5 9a2 2 0 011.6-.8h9.8a2 2 0 011.6.8l2.1 3.4a2 2 0 01.4 1.2V15a2 2 0 01-2 2"/></svg>
             Ingresar vehículo
         </button>
-        <button class="rapido-item" onclick="cerrarOverlayRapido(); abrirModalCuenta()">
+        <button class="rapido-item" onclick="cerrarOverlayRapido(); cobrarAhora()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
             Cobros
         </button>
@@ -7871,6 +7873,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
             </div>
         </div>
         <p id="kccMsg" style="font-size:14px;"></p>
+        <p style="font-size:14px;margin-top:6px"><a style="color:#9fc5ff;cursor:pointer;text-decoration:underline" onclick="document.getElementById('modalCobroKM').classList.remove('abierto'); abrirModalCuenta()">¿Es una venta o trabajo sin orden? Cobrarlo acá</a></p>
     </div>
 </div>
 
@@ -8596,6 +8599,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
 
         <label>Vehículo</label>
         <select id="cuentaVehiculo"></select>
+        <div id="cuentaAvisoOrden"></div>
 
         <div style="margin-top:16px;padding-top:16px;border-top:1px solid #262626;">
             <p style="font-size:12px;color:#999;margin-bottom:10px;">Cobro rápido: escribí el monto y apretá COBRAR</p>
@@ -9480,6 +9484,7 @@ window.kmAccion = function (tipo) {
     } else if (tipo === "presu") {
         window.kpAbrir(null, { clienteId: c.id, vehiculoId: vid });
     } else if (tipo === "cobro") {
+        if (window.cobroInteligente(c.id, vid || null)) return;
         window.abrirModalCuenta(); window.seleccionarClienteCuenta(c.id);
         const sv = document.getElementById("cuentaVehiculo"); if (sv && vid) sv.value = vid;
     } else if (tipo === "wa") {
@@ -9793,6 +9798,7 @@ window.kvAccion = function (tipo) {
     } else if (tipo === "presu") {
         window.kpAbrir(null, { clienteId: c.id, vehiculoId: v.id });
     } else if (tipo === "cobro") {
+        if (window.cobroInteligente(c.id, v.id)) return;
         window.abrirModalCuenta(); window.seleccionarClienteCuenta(c.id); const sv = document.getElementById("cuentaVehiculo"); if (sv) sv.value = v.id;
     } else if (tipo === "wa") {
         const tel = String(c.telefono || "").replace(/\D/g, "");
@@ -11532,6 +11538,7 @@ function kcResumenHtml(dia, ing) {
                 <div class="kc-donut" style="background:conic-gradient(${grad})"><div><b>${formatoPlata(ing)}</b><small>Ingresos</small></div></div></div></div></div></div>
         <div class="kc-acc">
             <button class="ver" onclick="abrirModalCajaConTipo('Ingreso')">${KMI.plus}Registrar Ingreso</button>
+            <button class="roj" onclick="gxAbrir()">💸 Cargar gasto</button>
             <button class="roj" onclick="abrirModalCajaConTipo('Egreso')">${KMI.plus}Registrar Egreso</button>
             <button onclick="kcCobrar()">${KMI.cash}Cobrar Orden</button>
             <button class="rojo2" onclick="kcTabSet('cierre')">${KMI.doc}Cerrar Caja</button>
@@ -11664,7 +11671,7 @@ function kccPintar() {
     if (!o) { res.innerHTML = ""; box.style.display = "none"; lista.style.display = "block"; return; }
     lista.style.display = "none"; lista.innerHTML = ""; box.style.display = "block";
     const { v, c } = kfInfo(o), T = kotTotales(o);
-    res.innerHTML = `<div class="kn-res"><div><span>Orden</span><b>${escapar(kotNum(o))}</b></div><div><span>Cliente</span><b>${escapar(kmNombreCl(c) || "—")}</b></div><div><span>Vehículo</span><b>${escapar(v.patente || o.patente || "")} ${escapar(((v.marca || "") + " " + (v.modelo || "")).trim())}</b></div><div><span>Total</span><b>${formatoPlata(T.total)}</b></div><div><span>Abonado</span><b>${formatoPlata(T.cobrado)}</b></div><div><span>Saldo</span><b style="color:#ff8a8a">${formatoPlata(Math.max(0, T.saldo))}</b></div></div>`;
+    res.innerHTML = `<div class="kn-res"><div><span>Orden</span><b>${escapar(kotNum(o))}</b></div><div><span>Cliente</span><b>${escapar(kmNombreCl(c) || "—")}</b></div><div><span>Vehículo</span><b>${escapar(v.patente || o.patente || "")} ${escapar(((v.marca || "") + " " + (v.modelo || "")).trim())}</b></div><div style="grid-column:1/-1"><span>Reparación</span><b style="font-weight:600">${escapar(((o.trabajos || []).map(t => t.descripcion).filter(Boolean).join(" + ")) || "—")}</b></div><div><span>Total</span><b>${formatoPlata(T.total)}</b></div><div><span>Abonado</span><b>${formatoPlata(T.cobrado)}</b></div><div><span>Saldo</span><b style="color:#ff8a8a">${formatoPlata(Math.max(0, T.saldo))}</b></div></div>`;
     document.getElementById("kccLineas").innerHTML = ""; kccLinea(Math.max(0, T.saldo)); kccTotal();
 }
 window.kccLinea = function (monto) {
@@ -11676,6 +11683,23 @@ window.kccTotal = function () {
     const o = ordenesTrabajoCache.find(x => x.id === kcCobroOt); if (!o) return;
     const s = [...document.querySelectorAll("#kccLineas input")].reduce((a, i) => a + (parseFloat(i.value) || 0), 0), T = kotTotales(o);
     document.getElementById("kccSuma").innerHTML = `Total a registrar: <b>${formatoPlata(s)}</b> · Saldo restante: <b>${formatoPlata(Math.max(0, T.saldo - s))}</b>`;
+};
+// Cobro inteligente: si el cliente / vehículo tiene una orden con saldo, va directo a "Cobrar orden"
+// (ya trae la reparación y el saldo: solo se confirma el monto). Devuelve true si lo manejó.
+window.cobroInteligente = function (clienteId, vehiculoId) {
+    const duenoDe = o => o.clienteId || ((vehiculosCache.find(v => v.id === o.vehiculoId) || {}).clienteId);
+    const l = kcPendientes().filter(x => vehiculoId ? x.o.vehiculoId === vehiculoId : duenoDe(x.o) === clienteId);
+    if (!l.length) return false;
+    if (typeof cerrarModales === "function") cerrarModales();
+    if (l.length === 1) { window.kcCobrar(l[0].o.id); return true; }
+    window.kcCobrar();
+    const x = l[0], { v, c } = kfInfo(x.o), q = (v.patente || x.o.patente || "") || kmNombreCl(c);
+    document.getElementById("kccBuscar").value = q; window.kccLista(q);
+    return true;
+};
+// Botón general "COBROS": se cobra una orden (reparación y saldo ya cargados). Si no hay órdenes con saldo, abre el cobro suelto.
+window.cobrarAhora = function () {
+    if (kcPendientes().length) window.kcCobrar(); else window.abrirModalCuenta();
 };
 window.kccConfirmar = async function () {
     const o = ordenesTrabajoCache.find(x => x.id === kcCobroOt), msg = document.getElementById("kccMsg"), err = m => { msg.textContent = m; msg.style.color = "#ff8a8a"; };
@@ -12900,6 +12924,114 @@ window.lzFusionar = async function (gi) {
     } catch (e) { if (msg) { msg.textContent = "No se pudo completar: " + e.message + ". Se puede volver a intentar."; msg.style.color = "#ff8a8a"; } }
 };
 
+// ====== Gastos: carga rápida, gastos fijos del mes y resumen ======
+const GX_CATS = [["Luz", "💡"], ["Agua", "💧"], ["Internet / Wifi", "📶"], ["Gas", "🔥"], ["Alquiler", "🏠"], ["Comida", "🍔"], ["Bebidas y gaseosas", "🥤"], ["Limpieza", "🧽"], ["Insumos del taller", "🛢️"], ["Herramientas", "🔧"], ["Repuestos", "⚙️"], ["Sueldos", "👷"], ["Impuestos", "🧾"], ["Otros", "📦"]];
+let gxCat = null, gxPagados = new Set();
+const gxN = x => Number(x) || 0;
+function gxMes() { const a = new Date(); return { ini: new Date(a.getFullYear(), a.getMonth(), 1), fin: new Date(a.getFullYear(), a.getMonth() + 1, 1) }; }
+function gxHoyIso() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function gxDelMes() {
+    const { ini, fin } = gxMes();
+    return cajaCache.map(m => ({ m, f: toDateSegura(m.fecha) })).filter(x => x.f && x.f >= ini && x.f < fin);
+}
+function gxFijos() { return (typeof configuracionActual !== "undefined" && configuracionActual && Array.isArray(configuracionActual.gastosFijos)) ? configuracionActual.gastosFijos : []; }
+window.gxCerrar = function () { const d = document.getElementById("modalGastos"); if (d) d.remove(); };
+window.gxAbrir = function (cat) {
+    if (rolActual !== "admin" && rolActual !== "recepcion") { alert("Solo administración y recepción pueden cargar gastos."); return; }
+    gxCat = cat || null; gxPagados = new Set();
+    let d = document.getElementById("modalGastos");
+    if (!d) { d = document.createElement("div"); d.className = "overlay abierto"; d.id = "modalGastos"; document.body.appendChild(d); }
+    gxRender();
+};
+function gxRender(msg, ok) {
+    const d = document.getElementById("modalGastos"); if (!d) return;
+    const guardado = { monto: (document.getElementById("gxMonto") || {}).value || "", detalle: (document.getElementById("gxDetalle") || {}).value || "", medio: (document.getElementById("gxMedio") || {}).value || "Efectivo", fecha: (document.getElementById("gxFecha") || {}).value || gxHoyIso() };
+    const mes = gxDelMes(), gastos = mes.filter(x => x.m.tipo === "Egreso" && !x.m.retiro && !x.m.devolucion), ingresos = mes.filter(x => x.m.tipo === "Ingreso");
+    const tG = gastos.reduce((t, x) => t + gxN(x.m.monto), 0), tI = ingresos.reduce((t, x) => t + gxN(x.m.monto), 0), res = tI - tG;
+    const porCat = {}; gastos.forEach(x => { const k = x.m.categoria || "Sin categoría"; porCat[k] = (porCat[k] || 0) + gxN(x.m.monto); });
+    const filas = Object.entries(porCat).sort((a, b) => b[1] - a[1]);
+    const nombreMes = new Date().toLocaleDateString("es-AR", { month: "long", year: "numeric" });
+    const fijos = gxFijos();
+    const pagoDe = f => gastos.find(x => x.m.gastoFijoId === f.id);
+    d.innerHTML = `<div class="modal" style="max-width:640px;max-height:90vh;overflow:auto;color:#fff;font-size:16px"><button class="modal-cerrar-x" onclick="gxCerrar()" aria-label="Cerrar">✕</button>
+      <h3>💸 Gastos</h3>
+      <div style="background:#1a1a1a;border-radius:12px;padding:14px;margin:8px 0 16px">
+        <div style="font-size:14px;color:#bbb">${nombreMes.charAt(0).toUpperCase() + nombreMes.slice(1)}</div>
+        <div style="display:flex;justify-content:space-between;padding:4px 0"><span>Gastos</span><b style="color:#ff8a8a">${formatoPlata(tG)}</b></div>
+        <div style="display:flex;justify-content:space-between;padding:4px 0"><span>Ingresos</span><b style="color:#5fd98a">${formatoPlata(tI)}</b></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px dashed #444;margin-top:4px;font-size:18px"><span>Resultado</span><b style="color:${res >= 0 ? "#5fd98a" : "#ff8a8a"}">${formatoPlata(res)}</b></div>
+        ${filas.length ? `<div style="margin-top:8px;font-size:14px;color:#ddd">${filas.map(([k, v]) => `<div style="display:flex;justify-content:space-between;padding:2px 0"><span>${escapar(k)}</span><span>${formatoPlata(v)}</span></div>`).join("")}</div>` : `<div style="font-size:14px;color:#bbb;margin-top:6px">Todavía no cargaste gastos este mes.</div>`}
+      </div>
+      <h4 style="margin:6px 0 8px">Cargar un gasto</h4>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px">
+        ${GX_CATS.map(([n, e]) => `<button type="button" onclick="gxElegir('${n.replace(/'/g, "\\'")}')" style="padding:12px 8px;border-radius:10px;border:2px solid ${gxCat === n ? "#d71920" : "#444"};background:${gxCat === n ? "#3a1416" : "#1a1a1a"};color:#fff;font-size:15px;font-weight:600;cursor:pointer">${e}<br>${escapar(n)}</button>`).join("")}
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+        <div><label style="font-size:14px;color:#ddd">Monto</label><input type="number" id="gxMonto" inputmode="decimal" placeholder="Ej: 8500" value="${escapar(guardado.monto)}" style="font-size:20px"></div>
+        <div><label style="font-size:14px;color:#ddd">Pagado con</label><select id="gxMedio"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option><option>Otro</option></select></div>
+      </div>
+      <label style="font-size:14px;color:#ddd">Detalle (opcional)</label><input type="text" id="gxDetalle" placeholder="Ej: bidón de agua, factura de mayo" value="${escapar(guardado.detalle)}">
+      <label style="font-size:14px;color:#ddd">Fecha</label><input type="date" id="gxFecha" value="${guardado.fecha}">
+      <div class="modal-botones" style="margin-top:12px"><button class="btn-red" onclick="gxGuardar(false)">Guardar gasto</button><button class="btn-cancelar" onclick="gxGuardar(true)">Guardar y cargar otro</button></div>
+      <div id="gxMsg" style="margin:6px 0;font-size:15px;color:${ok === false ? "#ff8a8a" : ok ? "#5fd98a" : "#e4e4e8"}">${msg ? escapar(msg) : ""}</div>
+      <h4 style="margin:18px 0 4px">Gastos fijos del mes</h4>
+      <p style="font-size:14px;color:#bbb;margin:0 0 8px">Los que pagás todos los meses (alquiler, wifi, luz…). Los cargás una vez y después los marcás como pagados con un toque.</p>
+      ${fijos.length ? fijos.map(f => { const pg = pagoDe(f) || (gxPagados.has(f.id) ? {} : null); return `<div style="display:flex;gap:8px;align-items:center;background:#1a1a1a;border-radius:10px;padding:8px 10px;margin-bottom:6px">
+          <div style="flex:1"><b>${escapar(f.nombre)}</b><br><small style="color:#bbb">${escapar(f.categoria || "")}</small></div>
+          ${pg ? `<span style="color:#5fd98a;font-weight:700">✓ Pagado</span>` : `<input type="number" id="gxf-${f.id}" value="${gxN(f.monto) || ""}" placeholder="Monto" style="width:110px"><button class="btn-red" style="padding:8px 12px" onclick="gxPagarFijo('${f.id}')">Pagar</button>`}
+          <button type="button" title="Quitar" onclick="gxQuitarFijo('${f.id}')" style="background:none;border:none;color:#bbb;font-size:18px;cursor:pointer">✕</button></div>`; }).join("") : `<div style="color:#bbb;font-size:14px;margin-bottom:6px">No hay gastos fijos cargados.</div>`}
+      <details style="margin-top:8px"><summary style="cursor:pointer;font-size:15px;color:#ddd">+ Agregar gasto fijo</summary>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+          <input type="text" id="gxfNombre" placeholder="Nombre (ej: Wifi)"><select id="gxfCat">${GX_CATS.map(([n]) => `<option>${escapar(n)}</option>`).join("")}</select>
+          <input type="number" id="gxfMonto" placeholder="Monto habitual"><button class="btn-red" onclick="gxAgregarFijo()">Guardar gasto fijo</button></div></details>
+    </div>`;
+    const sm = document.getElementById("gxMedio"); if (sm) sm.value = guardado.medio;
+}
+window.gxElegir = function (n) { gxCat = n; gxRender(); const m = document.getElementById("gxMonto"); if (m) m.focus(); };
+async function gxEscribir(cat, descripcion, monto, medio, fechaIso, extra) {
+    const hoy = fechaIso === gxHoyIso();
+    const fecha = hoy ? serverTimestamp() : Timestamp.fromDate(new Date(fechaIso + "T12:00:00"));
+    await addDoc(collection(db, "caja"), { tipo: "Egreso", descripcion, contraparte: "", categoria: cat, medioPago: medio, monto, ordenId: null, gastoRapido: true, usuario: kotUsuario(), fecha, ...(extra || {}) });
+}
+window.gxGuardar = async function (otro) {
+    const v = id => (document.getElementById(id) || {}).value || "";
+    if (!gxCat) return gxRender("Elegí primero qué tipo de gasto es.", false);
+    const monto = parseFloat(v("gxMonto"));
+    if (!(monto > 0)) return gxRender("Poné un monto mayor a cero.", false);
+    const fechaIso = v("gxFecha") || gxHoyIso();
+    if (fechaIso > gxHoyIso()) return gxRender("La fecha no puede ser futura.", false);
+    const detalle = v("gxDetalle").trim(), medio = v("gxMedio") || "Efectivo";
+    try {
+        await gxEscribir(gxCat, gxCat + (detalle ? " - " + detalle : ""), monto, medio, fechaIso);
+        window.mostrarToastExito("Gasto guardado");
+        if (otro) { const c = gxCat; gxCat = null; const m = document.getElementById("gxMonto"), dt = document.getElementById("gxDetalle"); if (m) m.value = ""; if (dt) dt.value = ""; setTimeout(() => gxRender("✓ Guardado: " + c + " " + formatoPlata(monto) + ". Cargá el siguiente.", true), 500); }
+        else gxCerrar();
+    } catch (e) { gxRender("No se pudo guardar: " + e.message, false); }
+};
+async function gxGuardarFijos(lista) { await setDoc(doc(db, "configuracion", "general"), { gastosFijos: lista }, { merge: true }); }
+window.gxAgregarFijo = async function () {
+    const nombre = (document.getElementById("gxfNombre").value || "").trim(), cat = document.getElementById("gxfCat").value, monto = parseFloat(document.getElementById("gxfMonto").value) || 0;
+    if (!nombre) return gxRender("Escribí el nombre del gasto fijo.", false);
+    try { await gxGuardarFijos(gxFijos().concat([{ id: "f" + Date.now().toString(36), nombre, categoria: cat, monto }])); setTimeout(() => gxRender("✓ Gasto fijo agregado.", true), 400); }
+    catch (e) { gxRender("No se pudo guardar: " + e.message, false); }
+};
+window.gxQuitarFijo = async function (id) {
+    const f = gxFijos().find(x => x.id === id); if (!f || !confirm(`¿Quitar "${f.nombre}" de los gastos fijos? Los pagos ya cargados no se borran.`)) return;
+    try { await gxGuardarFijos(gxFijos().filter(x => x.id !== id)); setTimeout(() => gxRender(), 400); } catch (e) { gxRender("No se pudo quitar: " + e.message, false); }
+};
+window.gxPagarFijo = async function (id) {
+    const f = gxFijos().find(x => x.id === id); if (!f) return;
+    const monto = parseFloat((document.getElementById("gxf-" + id) || {}).value);
+    if (!(monto > 0)) return gxRender("Poné el monto de " + f.nombre + ".", false);
+    const medio = (document.getElementById("gxMedio") || {}).value || "Efectivo";
+    try {
+        await gxEscribir(f.categoria || "Otros", f.nombre, monto, medio, gxHoyIso(), { gastoFijoId: f.id });
+        gxPagados.add(f.id);
+        if (monto !== gxN(f.monto)) { try { await gxGuardarFijos(gxFijos().map(x => x.id === f.id ? { ...x, monto } : x)); } catch (e) { } }
+        window.mostrarToastExito(f.nombre + " pagado"); setTimeout(() => gxRender(f.nombre + ": " + formatoPlata(monto) + " pagado (" + medio + ").", true), 500);
+    } catch (e) { gxRender("No se pudo guardar: " + e.message, false); }
+};
+
 function renderClientes(lista) {
     try { const bl = document.getElementById("btnLimpieza"); if (bl) bl.style.display = rolActual === "admin" ? "" : "none"; } catch (e) { }
     try { kmClRender(); } catch (e) { console.error("KM Clientes:", e); }
@@ -13542,6 +13674,9 @@ window.vpCobrar = function (vehiculoId) {
     if (!v) return;
 
     cerrarModales();
+
+    // Si el vehículo tiene una orden con saldo, se cobra esa orden (ya trae la reparación y el monto).
+    if (window.cobroInteligente(v.clienteId, vehiculoId)) return;
 
     // Si ya hay una cuenta con saldo pendiente para este vehículo, se abre
     // directo para cobrarla — no tiene sentido crear una cuenta nueva.
@@ -20915,6 +21050,7 @@ window.abrirModalCuenta = function () {
     document.getElementById("cuentaCliente").value = "";
     document.getElementById("cuentaClienteResultados").style.display = "none";
     document.getElementById("cuentaVehiculo").innerHTML = '<option value="">Elegí un cliente primero</option>';
+    try { document.getElementById("cuentaAvisoOrden").innerHTML = ""; } catch (e) { }
 
     renderListaCuentaItems();
 
@@ -20982,6 +21118,13 @@ window.seleccionarClienteCuenta = function (clienteId) {
     document.getElementById("cuentaClienteResultados").style.display = "none";
 
     window.actualizarVehiculosCuenta();
+
+    // Si el cliente ya tiene órdenes con saldo, se ofrece cobrarlas directo (sin volver a escribir la reparación).
+    try {
+        const av = document.getElementById("cuentaAvisoOrden");
+        const l = kcPendientes().filter(x => x.o.clienteId === clienteId || ((vehiculosCache.find(v => v.id === x.o.vehiculoId) || {}).clienteId) === clienteId);
+        av.innerHTML = l.length ? `<div style="background:#3a2a0a;border:1px solid #f5a623;border-radius:10px;padding:10px 12px;margin-top:10px;color:#fff;font-size:15px">Este cliente tiene ${l.length === 1 ? "una orden" : l.length + " órdenes"} con saldo. No hace falta escribir nada de nuevo:${l.map(x => `<button type="button" class="btn-red" style="display:block;width:100%;margin-top:8px" onclick="cerrarModalCuenta(); kcCobrar('${x.o.id}')">Cobrar ${escapar(kotNum(x.o))} · ${escapar((x.o.trabajos || []).map(t => t.descripcion).filter(Boolean).join(" + ").slice(0, 40) || "")} · saldo ${formatoPlata(x.T.saldo)}</button>`).join("")}</div>` : "";
+    } catch (e) { }
 
 };
 
