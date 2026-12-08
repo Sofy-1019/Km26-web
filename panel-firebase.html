@@ -5762,6 +5762,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
         <div class="km-cl-barra">
             <button class="km-cl-nuevo" onclick="ktAbrir()"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nuevo turno</button>
             <div class="km-cl-buscar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="text" id="ktBuscarIn" placeholder="Buscar por patente, cliente o vehículo..." oninput="ktBuscar(this.value)" autocomplete="off"></div>
+            <button class="kt-btn-aj" id="ktBtnPublicar" onclick="kaPublicarAhora()" title="Actualiza ahora los días y horarios que ve el cliente en la web">🌐 Publicar agenda en la web</button>
             <button class="kt-btn-aj" onclick="ktAjustes()" title="Días, horarios, elevadores y capacidad">⚙ Ajustes de agenda</button>
         </div>
         <div class="kt-grid">
@@ -12887,21 +12888,36 @@ function kaLibres(fecha) {
     }
     return out;
 }
-async function kaSync() {
-    if (!kaPubListo || !rolActual || !(rolActual === "admin" || rolActual === "recepcion")) return;
+async function kaSync(forzar) {
+    if (!kaPubListo || !rolActual || !(rolActual === "admin" || rolActual === "recepcion")) return { ok: 0, fallo: 0, motivo: "sin permiso o sin conexión" };
+    const res = { ok: 0, fallo: 0, errores: [], dias: 0 };
     try {
         const ag = ktAgenda(), hoy = new Date(), cap = Math.min(4, Math.max(1, ag.elevadores || 1)); hoy.setHours(0, 0, 0, 0);
         const cfg = { elevadores: cap, duracion: ag.duracion || 60 };
-        if (ksEst(cfg) !== ksEst(kaPub._config ? { elevadores: kaPub._config.elevadores, duracion: kaPub._config.duracion } : null)) await _setDoc(doc(db, "agendaPublica", "_config"), Object.assign({ actualizado: serverTimestamp() }, cfg));
-        const vistos = new Set(["_config"]);
+        try {
+            if (forzar || ksEst(cfg) !== ksEst(kaPub._config ? { elevadores: kaPub._config.elevadores, duracion: kaPub._config.duracion } : null)) await _setDoc(doc(db, "agendaPublica", "_config"), Object.assign({ actualizado: serverTimestamp() }, cfg));
+        } catch (e) { res.fallo++; res.errores.push("config: " + e.message); }
         for (let i = 0; i < 31; i++) {
-            const d = new Date(hoy); d.setDate(d.getDate() + i); const f = kaIso(d), libres = kaLibres(f); vistos.add(f);
-            if (ksEst(libres) !== ksEst(kaPub[f] ? kaPub[f].libres : null)) await _setDoc(doc(db, "agendaPublica", f), { libres, actualizado: serverTimestamp() });
+            const d = new Date(hoy); d.setDate(d.getDate() + i); const f = kaIso(d), libres = kaLibres(f);
+            if (libres.length) res.dias++;
+            if (!forzar && ksEst(libres) === ksEst(kaPub[f] ? kaPub[f].libres : null)) continue;
+            try { await _setDoc(doc(db, "agendaPublica", f), { libres, actualizado: serverTimestamp() }); res.ok++; }
+            catch (e) { res.fallo++; if (res.errores.length < 3) res.errores.push(f + ": " + e.message); }
         }
         const hoyIso = kaIso(hoy);
-        for (const id of Object.keys(kaPub)) if (id !== "_config" && id < hoyIso) await _deleteDoc(doc(db, "agendaPublica", id));
-    } catch (e) { console.warn("Agenda pública:", e.message); }
+        for (const id of Object.keys(kaPub)) if (id !== "_config" && id < hoyIso) { try { await _deleteDoc(doc(db, "agendaPublica", id)); } catch (e) { } }
+    } catch (e) { res.fallo++; res.errores.push(e.message); }
+    window.kaUltimo = res;
+    if (res.fallo) console.warn("Agenda pública:", res.errores.join(" | "));
+    return res;
 }
+window.kaPublicarAhora = async function () {
+    const btn = document.getElementById("ktBtnPublicar"); if (btn) { btn.disabled = true; btn.textContent = "Publicando..."; }
+    let r; try { r = await kaSync(true); } catch (e) { r = { fallo: 1, errores: [e.message] }; }
+    if (btn) { btn.disabled = false; btn.textContent = "🌐 Publicar agenda en la web"; }
+    if (r.fallo) alert("No se pudo publicar bien la agenda en la web.\n\n" + (r.motivo || (r.errores || []).join("\n")) + "\n\nSi dice 'permission-denied', hay que publicar las reglas de Firebase (archivo firestore.rules).");
+    else window.mostrarToastExito("Agenda publicada: " + r.dias + " días con horarios libres en los próximos 30 días");
+};
 function kaIniciar() {
     kaDetener();
     try { kaUnsubs.push(onSnapshot(collection(db, "agendaPublica"), (s) => { kaPub = {}; s.docs.forEach(d => { kaPub[d.id] = d.data(); }); kaPubListo = true; }, () => { })); } catch (e) { }
