@@ -4749,6 +4749,9 @@ select.kt-estado.kt-e0{ background:#b86e00 !important; } select.kt-estado.kt-e1{
 .kt-mini{ border-left:4px solid var(--c); background:#1c1d21; color:#fff; font-size:12.5px; padding:1px 4px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .kt-mes-c small{ color:#bbb; font-size:12px; }
 #ktAcciones{ grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); } #ktAcciones button:disabled{ opacity:.4; cursor:default; }
 .kt-adv{ margin-top:8px; border:1px solid #b86e00; background:#2e1f05; border-radius:10px; padding:8px 12px; color:#ffd48a; font-size:14.5px; } .kt-adv ul{ margin:4px 0 0 18px; }
+/* Casillas de tildar y botones de opción: se ven y se pueden marcar (antes quedaban vacías aunque estuvieran tildadas) */
+input[type="checkbox"]:not(.kl-chk input), input[type="radio"]{ -webkit-appearance:auto !important; appearance:auto !important; accent-color:#ff2d36; width:22px !important; height:22px !important; min-width:22px; padding:0 !important; cursor:pointer; flex:none; }
+.kaj-dia{ font-size:16px; font-weight:700; color:#fff; cursor:pointer; }
 .kaj-dia{ display:inline-flex !important; align-items:center; gap:6px; margin:4px 10px 0 0 !important; } .kaj-dia input{ width:auto !important; }
 .kaj-serv{ display:flex; align-items:center; gap:8px; padding:4px 0; color:#fff; } .kaj-serv span{ flex:1; } .kaj-serv input{ width:90px !important; }
 .kt-btn-aj{ background:none; border:1px solid #3a3b41; color:#fff; border-radius:10px; padding:10px 14px; cursor:pointer; font-family:inherit; font-size:17px; }
