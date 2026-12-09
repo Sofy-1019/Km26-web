@@ -269,6 +269,22 @@ gtag("config", "G-3Z8SGF17Z4");
 
 </style>
 
+<style id="logo-racing">
+/* Logo del menú con movimiento "racing": arranque, brillo que pasa como un destello y estela roja al apoyar el mouse */
+.nav-logo{ isolation:isolate; }
+.nav-logo img{ transform-origin:left center; animation:kmArranque .75s cubic-bezier(.2,.9,.25,1) both, kmLatido 6s ease-in-out 2s infinite; will-change:transform; }
+.nav-logo::after{ content:""; position:absolute; top:-10%; bottom:-10%; left:0; width:38%; pointer-events:none; z-index:2;
+  background:linear-gradient(100deg, transparent 0%, rgba(255,255,255,.0) 20%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 80%, transparent 100%);
+  transform:translateX(-160%) skewX(-22deg); mix-blend-mode:normal; animation:kmBrillo 5.5s ease-in-out 1.4s infinite; }
+.nav-logo::before{ content:""; position:absolute; left:0; bottom:0; height:3px; width:100%; background:linear-gradient(90deg,#ff1e27,#d71920 60%,transparent); z-index:3; pointer-events:none;
+  transform:scaleX(0); transform-origin:left; animation:kmLinea .9s ease-out .5s forwards; }
+.nav-logo:hover img, .nav-logo:focus-visible img{ animation:kmArranque .75s both; transform:translateX(4px) skewX(-4deg); filter:drop-shadow(0 0 8px rgba(255,40,48,.75)); transition:transform .25s, filter .25s; }
+@keyframes kmArranque{ 0%{ opacity:0; transform:translateX(-46px) skewX(-18deg); filter:blur(5px); } 60%{ opacity:1; transform:translateX(4px) skewX(-4deg); filter:blur(0); } 100%{ opacity:1; transform:none; } }
+@keyframes kmBrillo{ 0%,62%{ transform:translateX(-160%) skewX(-22deg); } 82%,100%{ transform:translateX(420%) skewX(-22deg); } }
+@keyframes kmLatido{ 0%,92%,100%{ transform:none; } 95%{ transform:translateX(2px) scale(1.02); } }
+@keyframes kmLinea{ to{ transform:scaleX(1); } }
+@media (prefers-reduced-motion: reduce){ .nav-logo img, .nav-logo::after, .nav-logo::before{ animation:none !important; } .nav-logo::before{ transform:scaleX(1); } }
+</style>
 </head>
 
 <body>
