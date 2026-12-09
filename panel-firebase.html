@@ -4757,6 +4757,8 @@ input[type="checkbox"]:not(.kl-chk input), input[type="radio"]{ -webkit-appearan
 .ka-logo{ width:56px; height:56px; border-radius:12px; background:#fff; display:flex; align-items:center; justify-content:center; overflow:hidden; flex:none; } .ka-logo.gr{ width:92px; height:92px; padding:5px; border-radius:14px; } .ka-logo.red{ background:transparent; border-radius:50%; } .ka-logo img{ width:100%; height:100%; object-fit:contain; } .ka-ini{ width:100%; height:100%; align-items:center; justify-content:center; font-weight:900; font-size:22px; color:#fff; background:var(--c); display:flex; }
 .ka-dat{ display:flex; flex-direction:column; gap:2px; flex:1; min-width:150px; } .ka-dat b{ font-size:17px; color:#fff; } .ka-dat small{ color:#cfd3da; font-size:13px; } .ka-dat code{ font-size:20px; font-weight:800; color:#fff; letter-spacing:.3px; user-select:all; }
 .ka-bt{ display:flex; gap:8px; flex-wrap:wrap; } .ka-bt button{ padding:11px 16px; border-radius:10px; border:2px solid var(--c); background:#1f2025; color:#fff; font-size:15px; font-weight:800; cursor:pointer; } .ka-bt .wa{ background:var(--c); color:#fff; }
+.kcc-alias{ margin:10px 0; padding:12px; border:2px solid #3a3d45; border-radius:12px; background:#15161a; } .kcc-alias-t{ font-size:15px; font-weight:800; color:#fff; margin-bottom:8px; }
+.kcc-alias-b{ display:flex; gap:8px; flex-wrap:wrap; } .kcc-alias-b button{ flex:1; min-width:170px; padding:12px 10px; border-radius:10px; border:2px solid #25d366; background:#1f2025; color:#fff; font-size:15px; font-weight:800; cursor:pointer; } .kcc-alias-b .img{ border-color:#d71920; }
 .kaj-dia{ display:inline-flex !important; align-items:center; gap:6px; margin:4px 10px 0 0 !important; } .kaj-dia input{ width:auto !important; }
 .kaj-serv{ display:flex; align-items:center; gap:8px; padding:4px 0; color:#fff; } .kaj-serv span{ flex:1; } .kaj-serv input{ width:90px !important; }
 .kt-btn-aj{ background:none; border:1px solid #3a3b41; color:#fff; border-radius:10px; padding:10px 14px; cursor:pointer; font-family:inherit; font-size:17px; }
@@ -7875,6 +7877,7 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
         <input type="text" id="kccBuscar" placeholder="Buscar orden por N°, cliente o patente" oninput="kccLista(this.value)" autocomplete="off">
         <div id="kccLista" style="margin-top:8px;max-height:240px;overflow:auto;"></div>
         <div id="kccResumen"></div>
+        <div id="kccAlias" class="kcc-alias"></div>
         <div id="kccForm" style="display:none;">
             <label>Medio de pago (podés combinar varios)</label>
             <div id="kccLineas"></div>
@@ -11807,6 +11810,8 @@ function kccPintar() {
     const { v, c } = kfInfo(o), T = kotTotales(o);
     res.innerHTML = `<div class="kn-res"><div><span>Orden</span><b>${escapar(kotNum(o))}</b></div><div><span>Cliente</span><b>${escapar(kmNombreCl(c) || "—")}</b></div><div><span>Vehículo</span><b>${escapar(v.patente || o.patente || "")} ${escapar(((v.marca || "") + " " + (v.modelo || "")).trim())}</b></div><div style="grid-column:1/-1"><span>Reparación</span><b style="font-weight:600">${escapar(((o.trabajos || []).map(t => t.descripcion).filter(Boolean).join(" + ")) || "—")}</b></div><div><span>Total</span><b>${formatoPlata(T.total)}</b></div><div><span>Abonado</span><b>${formatoPlata(T.cobrado)}</b></div><div><span>Saldo</span><b style="color:#ff8a8a">${formatoPlata(Math.max(0, T.saldo))}</b></div></div>`;
     document.getElementById("kccLineas").innerHTML = ""; kccLinea(Math.max(0, T.saldo)); kccTotal();
+    const ba = document.getElementById("kccAlias");
+    if (ba) ba.innerHTML = `<div class="kcc-alias-t">Que el cliente pague por transferencia</div><div class="kcc-alias-b"><button onclick="kaCobroWhatsapp('${o.id}')">Enviar alias por WhatsApp</button><button class="img" onclick="kaCobroImagen('${o.id}')">Compartir imagen con logo</button></div>`;
 }
 window.kccLinea = function (monto) {
     const d = document.createElement("div"); d.className = "kcc-l";
@@ -13086,6 +13091,67 @@ const KA_CUENTAS = [
     { id: "galicia", banco: "Banco Galicia", alias: "km26marcos", img: "/images/pago-galicia.png", ini: "G", color: "#ff6a13", redondo: true }
 ];
 function kaAliasTexto(c) { return "Hola! Para pagar en KM26 Performance por transferencia:\n" + c.banco + "\nAlias: " + c.alias + "\nCuando transfieras, mandanos el comprobante por este chat. Gracias!"; }
+// ---- Comprobante de pago para el cliente (texto por WhatsApp o imagen con logo) ----
+function kaCobroDatos(ordenId) {
+    const o = ordenesTrabajoCache.find(x => x.id === ordenId); if (!o) return null;
+    const { v, c } = kfInfo(o), T = kotTotales(o);
+    return { o, c, v, saldo: Math.max(0, T.saldo), num: kotNum(o), pat: String(v.patente || o.patente || ""), nombre: kmNombreCl(c), pila: String(c.nombre || "").trim() };
+}
+function kaTelWa(tel) {
+    let d = String(tel || "").replace(/\D/g, ""); if (!d) return "";
+    d = d.replace(/^0+/, "");
+    if (d.startsWith("549")) return d;
+    if (d.startsWith("54")) return "549" + d.slice(2);
+    if (d.length === 10) return "549" + d;
+    return "";
+}
+function kaCobroTexto(D) {
+    const l = ["Hola" + (D.pila ? " " + D.pila : "") + "! Para pagar en KM26 Performance por transferencia:", "Orden: " + D.num + (D.pat ? " · " + D.pat : "")];
+    if (D.saldo > 0) l.push("Total a pagar: " + formatoPlata(D.saldo));
+    KA_CUENTAS.forEach(c => l.push("", c.banco, "Alias: " + c.alias));
+    l.push("", "Cuando transfieras, mandanos el comprobante por este chat. Gracias!");
+    return l.join("\n");
+}
+window.kaCobroWhatsapp = function (ordenId) {
+    const D = kaCobroDatos(ordenId); if (!D) return;
+    const n = kaTelWa(D.c.telefono), t = encodeURIComponent(kaCobroTexto(D));
+    window.open("https://wa.me/" + n + "?text=" + t, "_blank");
+    if (!n) window.mostrarToastExito("El cliente no tiene teléfono cargado: elegí el chat en WhatsApp");
+};
+function kaCargarImg(src) { return new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; }); }
+window.kaCobroImagen = async function (ordenId) {
+    const D = kaCobroDatos(ordenId); if (!D) return;
+    const W = 760, S = 2, logo = await kaCargarImg("/images/logo-km26.png");
+    const imgs = await Promise.all(KA_CUENTAS.map(c => kaCargarImg(c.img)));
+    const H = 520 + KA_CUENTAS.length * 130, cv = document.createElement("canvas"); cv.width = W * S; cv.height = H * S;
+    const g = cv.getContext("2d"); g.scale(S, S);
+    const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+    g.fillStyle = "#ffffff"; g.fillRect(0, 0, W, H);
+    let y = 24;
+    if (logo) { const h = 96, w = logo.width * h / logo.height; g.drawImage(logo, (W - w) / 2, y, w, h); y += h + 14; } else { g.fillStyle = "#111"; g.font = "bold 36px Arial"; g.textAlign = "center"; g.fillText("KM26 PERFORMANCE", W / 2, y + 40); y += 70; }
+    g.fillStyle = "#d71920"; g.fillRect(30, y, W - 60, 4); y += 40;
+    g.textAlign = "left"; g.fillStyle = "#111"; g.font = "24px Arial"; g.fillText("Hola" + (D.pila ? " " + D.pila : "") + "! Para pagar por transferencia:", 40, y); y += 44;
+    g.font = "24px Arial"; g.fillText("Orden", 40, y); g.font = "bold 26px Arial"; g.textAlign = "right"; g.fillText(D.num + (D.pat ? " · " + D.pat : ""), W - 40, y); y += 42;
+    if (D.saldo > 0) { g.textAlign = "left"; g.font = "24px Arial"; g.fillText("Total a pagar", 40, y); g.font = "bold 30px Arial"; g.textAlign = "right"; g.fillText(formatoPlata(D.saldo), W - 40, y); y += 24; }
+    y += 14;
+    KA_CUENTAS.forEach((c, i) => {
+        g.lineWidth = 4; g.strokeStyle = c.color; rr(40, y, W - 80, 112, 16); g.stroke();
+        const im = imgs[i];
+        if (im) { const bx = 56, by = y + 10, sz = 92, r = Math.min(sz / im.width, sz / im.height), w = im.width * r, h = im.height * r; g.drawImage(im, bx + (sz - w) / 2, by + (sz - h) / 2, w, h); }
+        else { g.fillStyle = c.color; g.beginPath(); g.arc(102, y + 56, 40, 0, 7); g.fill(); g.fillStyle = "#fff"; g.font = "bold 28px Arial"; g.textAlign = "center"; g.fillText(c.ini, 102, y + 66); }
+        g.textAlign = "left"; g.fillStyle = "#333"; g.font = "22px Arial"; g.fillText(c.banco + " · Alias", 170, y + 45);
+        g.fillStyle = "#000"; g.font = "bold 34px Arial"; g.fillText(c.alias, 170, y + 88);
+        y += 130;
+    });
+    g.fillStyle = "#111"; g.font = "22px Arial"; g.textAlign = "left"; g.fillText("Cuando transfieras, mandanos el comprobante", 40, y + 20); g.fillText("por este chat. ¡Gracias!", 40, y + 50);
+    const cv2 = document.createElement("canvas"); cv2.width = W * S; cv2.height = Math.min(cv.height, (y + 80) * S); cv2.getContext("2d").drawImage(cv, 0, 0);
+    const blob = await new Promise(r => cv2.toBlob(r, "image/png")); if (!blob) { alert("No se pudo armar la imagen."); return; }
+    const nombre = "Pago-" + D.num.replace(/[^A-Za-z0-9-]/g, "") + ".png", file = new File([blob], nombre, { type: "image/png" });
+    try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: "Datos para pagar por transferencia - KM26 Performance" }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
+    const n = kaTelWa(D.c.telefono); window.mostrarToastExito("Imagen descargada: adjuntala en el chat de WhatsApp");
+    window.open("https://wa.me/" + n + "?text=" + encodeURIComponent("Hola" + (D.pila ? " " + D.pila : "") + "! Te mando los datos para pagar por transferencia:"), "_blank");
+};
 window.kaAliasCopiar = async function (id) {
     const c = KA_CUENTAS.find(x => x.id === id); if (!c) return;
     try { await navigator.clipboard.writeText(c.alias); window.mostrarToastExito("Alias copiado: " + c.alias); } catch (e) { prompt("Copiá el alias:", c.alias); }
