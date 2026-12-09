@@ -937,7 +937,7 @@ gtag("config", "G-3Z8SGF17Z4");
     import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
     const firebaseConfig = { apiKey: "AIzaSyB8W3x4-b0JEaxwEXBY09qWWFPRc2q98CA", authDomain: "km26-gestion.firebaseapp.com", projectId: "km26-gestion", storageBucket: "km26-gestion.firebasestorage.app", messagingSenderId: "1006314454164", appId: "1:1006314454164:web:7a4e49c99e54d125038881" };
     const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig), db = getFirestore(app);
-    const $ = (i) => document.getElementById(i), WA = "5491138789327", DIAS = 21;
+    const $ = (i) => document.getElementById(i), WA = "5491138789327", DIAS = 60;
     let libres = {}, cap = 1, hora = "";
     const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     const msg = (t, ok) => { const m = $("ktwMsg"); m.textContent = t; m.className = ok === false ? "err" : ok ? "ok" : ""; };

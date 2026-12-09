@@ -12908,7 +12908,7 @@ async function kaSync(forzar) {
         try {
             if (forzar || ksEst(cfg) !== ksEst(kaPub._config ? { elevadores: kaPub._config.elevadores, duracion: kaPub._config.duracion, dias: kaPub._config.dias, horas: kaPub._config.horas, horasPorDia: kaPub._config.horasPorDia } : null)) await _setDoc(doc(db, "agendaPublica", "_config"), Object.assign({ actualizado: serverTimestamp() }, cfg));
         } catch (e) { res.fallo++; res.errores.push("config: " + e.message); }
-        for (let i = 0; i < 31; i++) {
+        for (let i = 0; i < 60; i++) {
             const d = new Date(hoy); d.setDate(d.getDate() + i); const f = kaIso(d), libres = kaLibres(f);
             if (libres.length) res.dias++;
             const act = kaPub[f] && kaPub[f].actualizado && kaPub[f].actualizado.toMillis ? kaPub[f].actualizado.toMillis() : 0;
@@ -12928,7 +12928,7 @@ window.kaPublicarAhora = async function () {
     let r; try { r = await kaSync(true); } catch (e) { r = { fallo: 1, errores: [e.message] }; }
     if (btn) { btn.disabled = false; btn.textContent = "🌐 Publicar agenda en la web"; }
     if (r.fallo) alert("No se pudo publicar bien la agenda en la web.\n\n" + (r.motivo || (r.errores || []).join("\n")) + "\n\nSi dice 'permission-denied', hay que publicar las reglas de Firebase (archivo firestore.rules).");
-    else window.mostrarToastExito("Agenda publicada: " + r.dias + " días con horarios libres en los próximos 30 días");
+    else window.mostrarToastExito("Agenda publicada: " + r.dias + " días con horarios libres en los próximos 60 días");
 };
 function kaIniciar() {
     kaDetener();
