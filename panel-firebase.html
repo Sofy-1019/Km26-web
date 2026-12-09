@@ -4754,7 +4754,7 @@ input[type="checkbox"]:not(.kl-chk input), input[type="radio"]{ -webkit-appearan
 .kaj-dia{ font-size:16px; font-weight:700; color:#fff; cursor:pointer; }
 .ka-alias{ margin:14px 0 4px; display:grid; gap:10px; } .ka-alias-t{ font-size:15px; font-weight:800; color:#fff; }
 .ka-card{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; background:#15161a; border:2px solid var(--c); border-radius:14px; padding:12px 14px; }
-.ka-logo{ width:56px; height:56px; border-radius:12px; background:#fff; display:flex; align-items:center; justify-content:center; overflow:hidden; flex:none; } .ka-logo img{ width:100%; height:100%; object-fit:contain; } .ka-ini{ width:100%; height:100%; align-items:center; justify-content:center; font-weight:900; font-size:22px; color:#fff; background:var(--c); display:flex; }
+.ka-logo{ width:56px; height:56px; border-radius:12px; background:#fff; display:flex; align-items:center; justify-content:center; overflow:hidden; flex:none; } .ka-logo.gr{ width:92px; height:92px; padding:5px; border-radius:14px; } .ka-logo.red{ background:transparent; border-radius:50%; } .ka-logo img{ width:100%; height:100%; object-fit:contain; } .ka-ini{ width:100%; height:100%; align-items:center; justify-content:center; font-weight:900; font-size:22px; color:#fff; background:var(--c); display:flex; }
 .ka-dat{ display:flex; flex-direction:column; gap:2px; flex:1; min-width:150px; } .ka-dat b{ font-size:17px; color:#fff; } .ka-dat small{ color:#cfd3da; font-size:13px; } .ka-dat code{ font-size:20px; font-weight:800; color:#fff; letter-spacing:.3px; user-select:all; }
 .ka-bt{ display:flex; gap:8px; flex-wrap:wrap; } .ka-bt button{ padding:11px 16px; border-radius:10px; border:2px solid var(--c); background:#1f2025; color:#fff; font-size:15px; font-weight:800; cursor:pointer; } .ka-bt .wa{ background:var(--c); color:#fff; }
 .kaj-dia{ display:inline-flex !important; align-items:center; gap:6px; margin:4px 10px 0 0 !important; } .kaj-dia input{ width:auto !important; }
@@ -11674,7 +11674,7 @@ function kcResumenHtml(dia, ing) {
         <div class="ka-alias">
             <div class="ka-alias-t">Datos para que te paguen por transferencia</div>
             ${KA_CUENTAS.map(c => `<div class="ka-card" style="--c:${c.color}">
-                <div class="ka-logo">${c.img ? `<img src="${c.img}" alt="${c.banco}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">` : ""}<span class="ka-ini" ${c.img ? 'style="display:none"' : ""}>${c.ini}</span></div>
+                <div class="ka-logo${c.redondo ? " red" : ""}${c.grande ? " gr" : ""}">${c.img ? `<img src="${c.img}" alt="${c.banco}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">` : ""}<span class="ka-ini" ${c.img ? 'style="display:none"' : ""}>${c.ini}</span></div>
                 <div class="ka-dat"><b>${c.banco}</b><small>Alias</small><code>${c.alias}</code></div>
                 <div class="ka-bt"><button onclick="kaAliasCopiar('${c.id}')">Copiar alias</button><button class="wa" onclick="kaAliasCompartir('${c.id}')">Compartir</button></div>
             </div>`).join("")}
@@ -13082,8 +13082,8 @@ window.lzFusionar = async function (gi) {
 // ====== Gastos: carga rápida, gastos fijos del mes y resumen ======
 // ---- Alias para cobrar por transferencia (botones en Caja) ----
 const KA_CUENTAS = [
-    { id: "mp", banco: "Mercado Pago", alias: "km26marcos480", img: "/images/pago-mercadopago.png", ini: "MP", color: "#00b1ea" },
-    { id: "galicia", banco: "Banco Galicia", alias: "km26marcos", img: "/images/pago-galicia.png", ini: "G", color: "#ff6a13" }
+    { id: "mp", banco: "Mercado Pago", alias: "km26marcos480", img: "/images/logo-mercadopago.png", ini: "MP", color: "#00b1ea", grande: true },
+    { id: "galicia", banco: "Banco Galicia", alias: "km26marcos", img: "/images/pago-galicia.png", ini: "G", color: "#ff6a13", redondo: true }
 ];
 function kaAliasTexto(c) { return "Hola! Para pagar en KM26 Performance por transferencia:\n" + c.banco + "\nAlias: " + c.alias + "\nCuando transfieras, mandanos el comprobante por este chat. Gracias!"; }
 window.kaAliasCopiar = async function (id) {
