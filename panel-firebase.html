@@ -10540,7 +10540,7 @@ function ktHora(d) { return String(d.getHours()).padStart(2, "0") + ":" + String
 function ktLunes(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
 function ktAgenda() {
     const a = (typeof configuracionActual !== "undefined" && configuracionActual.agenda) || {};
-    return { dias: a.dias || [1, 2, 3, 4, 5, 6], apertura: a.apertura || "08:00", cierre: a.cierre || "18:00", pausaDesde: a.pausaDesde || "", pausaHasta: a.pausaHasta || "", elevadores: a.elevadores || 2, capacidad: a.capacidad || 12, duracion: a.duracion || 60, duraciones: a.duraciones || {} };
+    return { dias: (Array.isArray(a.dias) && a.dias.length) ? a.dias : [1, 2, 3, 4, 5, 6], apertura: a.apertura || "08:00", cierre: a.cierre || "18:00", pausaDesde: a.pausaDesde || "", pausaHasta: a.pausaHasta || "", elevadores: a.elevadores || 2, capacidad: a.capacidad || 12, duracion: a.duracion || 60, duraciones: a.duraciones || {} };
 }
 function ktMin(hhmm) { const p = String(hhmm || "0:0").split(":"); return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0); }
 
@@ -10878,6 +10878,7 @@ window.ktAjustes = function () {
 };
 window.ktAjustesGuardar = async function () {
     const dias = [...document.querySelectorAll("#kajDias input:checked")].map(i => parseInt(i.value, 10));
+    if (!dias.length) { const m0 = document.getElementById("kajMsg"); m0.textContent = "Tildá al menos un día laboral (por ejemplo Lun a Sáb)."; m0.style.color = "#ff8a8a"; return; }
     const duraciones = {}; document.querySelectorAll("#kajServ input").forEach(i => { const v = parseInt(i.value, 10); if (v > 0) duraciones[i.dataset.sid] = v; });
     const agenda = { dias, apertura: document.getElementById("kajApertura").value || "08:00", cierre: document.getElementById("kajCierre").value || "18:00", pausaDesde: document.getElementById("kajPausaD").value, pausaHasta: document.getElementById("kajPausaH").value, elevadores: parseInt(document.getElementById("kajElev").value, 10) || 1, capacidad: parseInt(document.getElementById("kajCap").value, 10) || 1, duracion: parseInt(document.getElementById("kajDur").value, 10) || 60, duraciones };
     try { await setDoc(doc(db, "configuracion", "general"), { agenda }, { merge: true }); document.getElementById("modalAjustesAgenda").classList.remove("abierto"); window.mostrarToastExito("Ajustes de agenda guardados"); setTimeout(function () { try { kaSync(true); } catch (e) { } }, 1500); }
