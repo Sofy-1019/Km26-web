@@ -7768,7 +7768,8 @@ select.kp-filtro{ margin-left:auto; width:auto !important; font-size:15px !impor
         <label style="margin-top:0;">Días laborales</label>
         <div id="kajDias"></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div><label>Apertura</label><input type="time" id="kajApertura"></div><div><label>Cierre</label><input type="time" id="kajCierre"></div>
+            <div><label>Apertura (Lun a Vie)</label><input type="time" id="kajApertura"></div><div><label>Cierre (Lun a Vie)</label><input type="time" id="kajCierre"></div>
+            <div><label>Apertura Sábado</label><input type="time" id="kajAperturaSab"></div><div><label>Cierre Sábado</label><input type="time" id="kajCierreSab"></div>
             <div><label>Pausa desde</label><input type="time" id="kajPausaD"></div><div><label>Pausa hasta</label><input type="time" id="kajPausaH"></div>
             <div><label>Elevadores</label><input type="number" id="kajElev" min="1"></div><div><label>Capacidad diaria (turnos)</label><input type="number" id="kajCap" min="1"></div>
         </div>
@@ -10543,8 +10544,9 @@ function ktHora(d) { return String(d.getHours()).padStart(2, "0") + ":" + String
 function ktLunes(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
 function ktAgenda() {
     const a = (typeof configuracionActual !== "undefined" && configuracionActual.agenda) || {};
-    return { dias: (Array.isArray(a.dias) && a.dias.length) ? a.dias : [1, 2, 3, 4, 5, 6], apertura: a.apertura || "08:00", cierre: a.cierre || "18:00", pausaDesde: a.pausaDesde || "", pausaHasta: a.pausaHasta || "", elevadores: a.elevadores || 2, capacidad: a.capacidad || 12, duracion: a.duracion || 60, duraciones: a.duraciones || {} };
+    return { aperturaSab: a.aperturaSab || "", cierreSab: a.cierreSab || "", dias: (Array.isArray(a.dias) && a.dias.length) ? a.dias : [1, 2, 3, 4, 5, 6], apertura: a.apertura || "08:00", cierre: a.cierre || "18:00", pausaDesde: a.pausaDesde || "", pausaHasta: a.pausaHasta || "", elevadores: a.elevadores || 2, capacidad: a.capacidad || 12, duracion: a.duracion || 60, duraciones: a.duraciones || {} };
 }
+function ktHorarioDia(ag, dow) { return (dow === 6 && ag.aperturaSab && ag.cierreSab) ? { apertura: ag.aperturaSab, cierre: ag.cierreSab } : { apertura: ag.apertura, cierre: ag.cierre }; }
 function ktMin(hhmm) { const p = String(hhmm || "0:0").split(":"); return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0); }
 
 function ktTurnoInfo(t) {
@@ -10751,7 +10753,8 @@ function ktAdvertencias(inicio, dur, excluirId, mecanico) {
     if (!inicio || isNaN(inicio)) return w;
     const d = inicio.getDay(), ini = inicio.getHours() * 60 + inicio.getMinutes(), fin = ini + dur;
     if (!a.dias.includes(d)) w.push("El taller no trabaja ese día.");
-    if (ini < ktMin(a.apertura) || fin > ktMin(a.cierre)) w.push(`Queda fuera del horario de atención (${a.apertura} a ${a.cierre}).`);
+    const hd = ktHorarioDia(a, d);
+    if (ini < ktMin(hd.apertura) || fin > ktMin(hd.cierre)) w.push(`Queda fuera del horario de atención (${hd.apertura} a ${hd.cierre}).`);
     if (a.pausaDesde && a.pausaHasta && ini < ktMin(a.pausaHasta) && fin > ktMin(a.pausaDesde)) w.push(`Coincide con la pausa (${a.pausaDesde} a ${a.pausaHasta}).`);
     const activos = turnosCache.filter(t => t.id !== excluirId && !["Cancelado", "No asistió", "Finalizado"].includes(t.estado) && toDateSegura(t.fechaHora) && ktSameDay(toDateSegura(t.fechaHora), inicio));
     const solapan = activos.filter(t => { const f = toDateSegura(t.fechaHora), i2 = f.getHours() * 60 + f.getMinutes(), f2 = i2 + (t.duracion || a.duracion); return ini < f2 && fin > i2; });
@@ -10872,7 +10875,7 @@ window.ktmEliminar = function () { document.getElementById("modalTurnoKM").class
 window.ktAjustes = function () {
     const a = ktAgenda();
     document.getElementById("kajDias").innerHTML = KT_DIAS.map((d, i) => { const n = (i + 1) % 7; return `<label class="kaj-dia"><input type="checkbox" value="${n}" ${a.dias.includes(n) ? "checked" : ""}>${KT_DIAS_C[i]}</label>`; }).join("");
-    document.getElementById("kajApertura").value = a.apertura; document.getElementById("kajCierre").value = a.cierre;
+    document.getElementById("kajApertura").value = a.apertura; document.getElementById("kajCierre").value = a.cierre; document.getElementById("kajAperturaSab").value = a.aperturaSab; document.getElementById("kajCierreSab").value = a.cierreSab;
     document.getElementById("kajPausaD").value = a.pausaDesde; document.getElementById("kajPausaH").value = a.pausaHasta;
     document.getElementById("kajElev").value = a.elevadores; document.getElementById("kajCap").value = a.capacidad; document.getElementById("kajDur").value = a.duracion;
     document.getElementById("kajServ").innerHTML = serviciosCache.slice().sort((x, y) => String(x.nombre).localeCompare(String(y.nombre), "es")).map(s => `<div class="kaj-serv"><span>${escapar(s.nombre)}</span><input type="number" min="15" step="15" data-sid="${s.id}" value="${a.duraciones[s.id] || ""}" placeholder="${a.duracion}"> min</div>`).join("") || `<div class="km-vacio">Todavía no cargaste servicios. Agregalos en Configuración → Servicios.</div>`;
@@ -10883,7 +10886,7 @@ window.ktAjustesGuardar = async function () {
     const dias = [...document.querySelectorAll("#kajDias input:checked")].map(i => parseInt(i.value, 10));
     if (!dias.length) { const m0 = document.getElementById("kajMsg"); m0.textContent = "Tildá al menos un día laboral (por ejemplo Lun a Sáb)."; m0.style.color = "#ff8a8a"; return; }
     const duraciones = {}; document.querySelectorAll("#kajServ input").forEach(i => { const v = parseInt(i.value, 10); if (v > 0) duraciones[i.dataset.sid] = v; });
-    const agenda = { dias, apertura: document.getElementById("kajApertura").value || "08:00", cierre: document.getElementById("kajCierre").value || "18:00", pausaDesde: document.getElementById("kajPausaD").value, pausaHasta: document.getElementById("kajPausaH").value, elevadores: parseInt(document.getElementById("kajElev").value, 10) || 1, capacidad: parseInt(document.getElementById("kajCap").value, 10) || 1, duracion: parseInt(document.getElementById("kajDur").value, 10) || 60, duraciones };
+    const agenda = { aperturaSab: document.getElementById("kajAperturaSab").value || "", cierreSab: document.getElementById("kajCierreSab").value || "", dias, apertura: document.getElementById("kajApertura").value || "08:00", cierre: document.getElementById("kajCierre").value || "18:00", pausaDesde: document.getElementById("kajPausaD").value, pausaHasta: document.getElementById("kajPausaH").value, elevadores: parseInt(document.getElementById("kajElev").value, 10) || 1, capacidad: parseInt(document.getElementById("kajCap").value, 10) || 1, duracion: parseInt(document.getElementById("kajDur").value, 10) || 60, duraciones };
     try { await setDoc(doc(db, "configuracion", "general"), { agenda }, { merge: true }); document.getElementById("modalAjustesAgenda").classList.remove("abierto"); window.mostrarToastExito("Ajustes de agenda guardados"); setTimeout(function () { try { kaSync(true); } catch (e) { } }, 1500); }
     catch (e) { const m = document.getElementById("kajMsg"); m.textContent = "Error: " + e.message; m.style.color = "#ff8a8a"; }
 };
@@ -12881,7 +12884,7 @@ let solicitudesCache = [], kaPub = {}, kaPubListo = false, kaInt = null, kaPrime
 function kaIso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function kaLibres(fecha) {
     const ag = ktAgenda(), d = new Date(fecha + "T00:00:00"); if (!ag.dias.includes(d.getDay())) return [];
-    const ap = ktMin(ag.apertura), ci = ktMin(ag.cierre), dur = ag.duracion || 60, cap = Math.min(4, Math.max(1, ag.elevadores || 1));
+    const hd = ktHorarioDia(ag, d.getDay()), ap = ktMin(hd.apertura), ci = ktMin(hd.cierre), dur = ag.duracion || 60, cap = Math.min(4, Math.max(1, ag.elevadores || 1));
     const pd = ag.pausaDesde ? ktMin(ag.pausaDesde) : null, ph = ag.pausaHasta ? ktMin(ag.pausaHasta) : null, out = [];
     const tur = turnosCache.filter(t => !["Cancelado", "No asistió"].includes(t.estado)).map(t => { const f = toDateSegura(t.fechaHora); return f ? { a: f.getHours() * 60 + f.getMinutes(), dia: kaIso(f), dur: t.duracion || dur } : null; }).filter(x => x && x.dia === fecha);
     const pen = solicitudesCache.filter(s => s.estado === "Pendiente" && s.fecha === fecha).map(s => ktMin(s.hora));
@@ -12897,11 +12900,13 @@ async function kaSync(forzar) {
     const res = { ok: 0, fallo: 0, errores: [], dias: 0 };
     try {
         const ag = ktAgenda(), hoy = new Date(), cap = Math.min(4, Math.max(1, ag.elevadores || 1)); hoy.setHours(0, 0, 0, 0);
-        const dur0 = ag.duracion || 60, horas = [], ap0 = ktMin(ag.apertura), ci0 = ktMin(ag.cierre), pd0 = ag.pausaDesde ? ktMin(ag.pausaDesde) : null, ph0 = ag.pausaHasta ? ktMin(ag.pausaHasta) : null;
-        for (let m = ap0; m + dur0 <= ci0; m += dur0) { if (pd0 !== null && ph0 !== null && m < ph0 && m + dur0 > pd0) continue; horas.push(String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0")); }
-        const cfg = { elevadores: cap, duracion: dur0, dias: ag.dias.slice().sort(), horas };
+        const dur0 = ag.duracion || 60, pd0 = ag.pausaDesde ? ktMin(ag.pausaDesde) : null, ph0 = ag.pausaHasta ? ktMin(ag.pausaHasta) : null, horasPorDia = {}, union = new Set();
+        const horasDe = (hd) => { const out = [], ap0 = ktMin(hd.apertura), ci0 = ktMin(hd.cierre); for (let m = ap0; m + dur0 <= ci0; m += dur0) { if (pd0 !== null && ph0 !== null && m < ph0 && m + dur0 > pd0) continue; out.push(String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0")); } return out; };
+        for (const dw of ag.dias) { const l = horasDe(ktHorarioDia(ag, dw)); horasPorDia[String(dw)] = l; l.forEach(h => union.add(h)); }
+        const horas = [...union].sort();
+        const cfg = { elevadores: cap, duracion: dur0, dias: ag.dias.slice().sort(), horas, horasPorDia };
         try {
-            if (forzar || ksEst(cfg) !== ksEst(kaPub._config ? { elevadores: kaPub._config.elevadores, duracion: kaPub._config.duracion, dias: kaPub._config.dias, horas: kaPub._config.horas } : null)) await _setDoc(doc(db, "agendaPublica", "_config"), Object.assign({ actualizado: serverTimestamp() }, cfg));
+            if (forzar || ksEst(cfg) !== ksEst(kaPub._config ? { elevadores: kaPub._config.elevadores, duracion: kaPub._config.duracion, dias: kaPub._config.dias, horas: kaPub._config.horas, horasPorDia: kaPub._config.horasPorDia } : null)) await _setDoc(doc(db, "agendaPublica", "_config"), Object.assign({ actualizado: serverTimestamp() }, cfg));
         } catch (e) { res.fallo++; res.errores.push("config: " + e.message); }
         for (let i = 0; i < 31; i++) {
             const d = new Date(hoy); d.setDate(d.getDate() + i); const f = kaIso(d), libres = kaLibres(f);

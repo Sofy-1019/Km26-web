@@ -954,7 +954,8 @@ gtag("config", "G-3Z8SGF17Z4");
             res.forEach((r, i) => {
                 const f = iso(dias[i]), dd = r && r.exists() ? r.data() : null;
                 const fresco = dd && dd.actualizado && typeof dd.actualizado.toMillis === "function" && (Date.now() - dd.actualizado.toMillis()) < 36 * 3600 * 1000;
-                const base = fresco ? (dd.libres || []) : (diasTaller.includes(dias[i].getDay()) ? horasTaller : []);
+                const hpd = cfg.horasPorDia && Array.isArray(cfg.horasPorDia[String(dias[i].getDay())]) ? cfg.horasPorDia[String(dias[i].getDay())] : horasTaller;
+                const base = fresco ? (dd.libres || []) : (diasTaller.includes(dias[i].getDay()) ? hpd : []);
                 const l = base.filter(h => new Date(f + "T" + h + ":00").getTime() > minimo);
                 if (l.length) libres[f] = l;
             });
