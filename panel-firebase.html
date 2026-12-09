@@ -10880,7 +10880,7 @@ window.ktAjustesGuardar = async function () {
     const dias = [...document.querySelectorAll("#kajDias input:checked")].map(i => parseInt(i.value, 10));
     const duraciones = {}; document.querySelectorAll("#kajServ input").forEach(i => { const v = parseInt(i.value, 10); if (v > 0) duraciones[i.dataset.sid] = v; });
     const agenda = { dias, apertura: document.getElementById("kajApertura").value || "08:00", cierre: document.getElementById("kajCierre").value || "18:00", pausaDesde: document.getElementById("kajPausaD").value, pausaHasta: document.getElementById("kajPausaH").value, elevadores: parseInt(document.getElementById("kajElev").value, 10) || 1, capacidad: parseInt(document.getElementById("kajCap").value, 10) || 1, duracion: parseInt(document.getElementById("kajDur").value, 10) || 60, duraciones };
-    try { await setDoc(doc(db, "configuracion", "general"), { agenda }, { merge: true }); document.getElementById("modalAjustesAgenda").classList.remove("abierto"); window.mostrarToastExito("Ajustes de agenda guardados"); }
+    try { await setDoc(doc(db, "configuracion", "general"), { agenda }, { merge: true }); document.getElementById("modalAjustesAgenda").classList.remove("abierto"); window.mostrarToastExito("Ajustes de agenda guardados"); setTimeout(function () { try { kaSync(true); } catch (e) { } }, 1500); }
     catch (e) { const m = document.getElementById("kajMsg"); m.textContent = "Error: " + e.message; m.style.color = "#ff8a8a"; }
 };
 
@@ -12893,14 +12893,17 @@ async function kaSync(forzar) {
     const res = { ok: 0, fallo: 0, errores: [], dias: 0 };
     try {
         const ag = ktAgenda(), hoy = new Date(), cap = Math.min(4, Math.max(1, ag.elevadores || 1)); hoy.setHours(0, 0, 0, 0);
-        const cfg = { elevadores: cap, duracion: ag.duracion || 60 };
+        const dur0 = ag.duracion || 60, horas = [], ap0 = ktMin(ag.apertura), ci0 = ktMin(ag.cierre), pd0 = ag.pausaDesde ? ktMin(ag.pausaDesde) : null, ph0 = ag.pausaHasta ? ktMin(ag.pausaHasta) : null;
+        for (let m = ap0; m + dur0 <= ci0; m += dur0) { if (pd0 !== null && ph0 !== null && m < ph0 && m + dur0 > pd0) continue; horas.push(String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0")); }
+        const cfg = { elevadores: cap, duracion: dur0, dias: ag.dias.slice().sort(), horas };
         try {
-            if (forzar || ksEst(cfg) !== ksEst(kaPub._config ? { elevadores: kaPub._config.elevadores, duracion: kaPub._config.duracion } : null)) await _setDoc(doc(db, "agendaPublica", "_config"), Object.assign({ actualizado: serverTimestamp() }, cfg));
+            if (forzar || ksEst(cfg) !== ksEst(kaPub._config ? { elevadores: kaPub._config.elevadores, duracion: kaPub._config.duracion, dias: kaPub._config.dias, horas: kaPub._config.horas } : null)) await _setDoc(doc(db, "agendaPublica", "_config"), Object.assign({ actualizado: serverTimestamp() }, cfg));
         } catch (e) { res.fallo++; res.errores.push("config: " + e.message); }
         for (let i = 0; i < 31; i++) {
             const d = new Date(hoy); d.setDate(d.getDate() + i); const f = kaIso(d), libres = kaLibres(f);
             if (libres.length) res.dias++;
-            if (!forzar && ksEst(libres) === ksEst(kaPub[f] ? kaPub[f].libres : null)) continue;
+            const act = kaPub[f] && kaPub[f].actualizado && kaPub[f].actualizado.toMillis ? kaPub[f].actualizado.toMillis() : 0;
+            if (!forzar && ksEst(libres) === ksEst(kaPub[f] ? kaPub[f].libres : null) && Date.now() - act < 12 * 3600 * 1000) continue;
             try { await _setDoc(doc(db, "agendaPublica", f), { libres, actualizado: serverTimestamp() }); res.ok++; }
             catch (e) { res.fallo++; if (res.errores.length < 3) res.errores.push(f + ": " + e.message); }
         }

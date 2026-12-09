@@ -944,12 +944,20 @@ gtag("config", "G-3Z8SGF17Z4");
     async function cargar() {
         libres = {}; hora = "";
         try {
-            const c = await getDoc(doc(db, "agendaPublica", "_config")); if (!c.exists()) throw new Error("sin agenda");
-            cap = Math.min(4, Math.max(1, c.data().elevadores || 1));
+            let cfg = {}; try { const c = await getDoc(doc(db, "agendaPublica", "_config")); if (c.exists()) cfg = c.data(); } catch (e0) { }
+            cap = Math.min(4, Math.max(1, cfg.elevadores || 2));
+            const HORAS_DEF = ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"];
+            const diasTaller = Array.isArray(cfg.dias) ? cfg.dias : [1, 2, 3, 4, 5, 6], horasTaller = Array.isArray(cfg.horas) ? cfg.horas : HORAS_DEF;
             const hoy = new Date(), minimo = Date.now() + 2 * 3600 * 1000; hoy.setHours(0, 0, 0, 0);
             const dias = []; for (let i = 0; i < DIAS; i++) { const d = new Date(hoy); d.setDate(d.getDate() + i); dias.push(d); }
             const res = await Promise.all(dias.map(d => getDoc(doc(db, "agendaPublica", iso(d))).catch(() => null)));
-            res.forEach((r, i) => { if (!r || !r.exists()) return; const f = iso(dias[i]), l = (r.data().libres || []).filter(h => new Date(f + "T" + h + ":00").getTime() > minimo); if (l.length) libres[f] = l; });
+            res.forEach((r, i) => {
+                const f = iso(dias[i]), dd = r && r.exists() ? r.data() : null;
+                const fresco = dd && dd.actualizado && typeof dd.actualizado.toMillis === "function" && (Date.now() - dd.actualizado.toMillis()) < 36 * 3600 * 1000;
+                const base = fresco ? (dd.libres || []) : (diasTaller.includes(dias[i].getDay()) ? horasTaller : []);
+                const l = base.filter(h => new Date(f + "T" + h + ":00").getTime() > minimo);
+                if (l.length) libres[f] = l;
+            });
             const sel = $("ktwFecha"), fs = Object.keys(libres);
             if (!fs.length) throw new Error("sin horarios");
             sel.innerHTML = '<option value="">Elegí un día</option>' + fs.map(f => '<option value="' + f + '">' + new Date(f + "T00:00:00").toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" }) + "</option>").join("");
